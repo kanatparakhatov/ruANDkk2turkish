@@ -453,9 +453,8 @@ function chosen(lang) {
   const want = CFG['v' + lang];
   if (want === 'claude' && T) return 'claude';
   if (want && want !== 'claude') { const v = voicesFor(lang).find(x => x.voiceURI === want || x.name === want); if (v) return v; }
-  const b = bestVoice(lang);
-  if (b) return b;
-  return T ? 'claude' : null;
+  if (T) return 'claude';
+  return bestVoice(lang) || null;
 }
 function loadV() { try { VO = synth ? (synth.getVoices() || []) : []; } catch (e) { VO = []; } fillVoiceSel(); voiceNote(); }
 if (synth) { try { synth.addEventListener('voiceschanged', loadV); } catch (e) { try { synth.onvoiceschanged = loadV; } catch (e2) {} } }
@@ -468,7 +467,7 @@ function fillVoiceSel() {
     const sel = $('v' + lang[0].toUpperCase() + lang[1]); if (!sel) continue;
     const L = voicesFor(lang).slice().sort((a, b) => score(b) - score(a));
     const b = L[0];
-    let h = `<option value="">${ui('vAuto')}${b ? ': ' + esc(b.name) : ''}</option>`;
+    let h = `<option value="">${ui('vAuto')}${T ? ': ' + ui('vClaudeLow') : b ? ': ' + esc(b.name) : ''}</option>`;
     if (T) h += '<option value="claude">' + ui('vClaude') + '</option>';
     h += L.map(v => `<option value="${esc(v.voiceURI || v.name)}">${esc(v.name)}${v.localService === false ? ' · ' + ui('vOnline') : ''}</option>`).join('');
     sel.innerHTML = h;
