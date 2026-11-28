@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yeni İstanbul словарь</title>
+<meta name="description" content="Повторение словаря Yeni İstanbul A1–B2: турецкий, русский, каракалпакский — карточки с озвучкой и примерами.">
+<meta name="author" content="Парахатов Канат">
+<meta name="theme-color" content="#1d49b8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yeni İstanbul">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday study tool: calm, focused and friendly for a tutor and students
+   IDEA an İznik tile panel: every word is a glazed tile you turn over
+   PICTURE the large word tile with cobalt-turquoise corner rosettes; the example card under it; a tri-colour result bar
+   COLOUR cobalt wall with a tile pattern, white panel, turquoise for Karakalpak and highlights, tomato-red accent
+   TYPE Rubik 700 for the words, Rubik 400–600 for the interface (Latin-ext + Cyrillic)
+   LAYOUT one 640px column on the cobalt wall; phone: header, tile, example, answer buttons pinned to the bottom */
+:root{--wall:#1d49b8;--pat:#ffffff;--bg:#ffffff;--ink:#14214a;--mute:#5a6587;--line:#d9e0f1;--soft:#eef2fb;--tile:#ffffff;--cob:#1d49b8;--cobB:#1d49b8;--tq:#087a75;--tqB:#087a75;--red:#c93a24;--redB:#c93a24;--warn:#8a4b00;--mk:#c9eeea;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--wall:#0a1640;--pat:#86a8ff;--bg:#0e1838;--ink:#e9efff;--mute:#a5b1d4;--line:#26366b;--soft:#16244e;--tile:#122049;--cob:#8aa9ff;--cobB:#2f5de0;--tq:#45cbc1;--tqB:#0f7f79;--red:#ff8a73;--redB:#c4402b;--warn:#f2c46b;--mk:#1f5560;color-scheme:dark}}
+:root[data-theme=dark]{--wall:#0a1640;--pat:#86a8ff;--bg:#0e1838;--ink:#e9efff;--mute:#a5b1d4;--line:#26366b;--soft:#16244e;--tile:#122049;--cob:#8aa9ff;--cobB:#2f5de0;--tq:#45cbc1;--tqB:#0f7f79;--red:#ff8a73;--redB:#c4402b;--warn:#f2c46b;--mk:#1f5560;color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button,input,select,textarea{font-family:inherit}
+button{-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.pat{position:fixed;inset:0;width:100%;height:100%;color:var(--pat);opacity:.13;pointer-events:none;z-index:0}
+.hdr{position:relative;z-index:1;width:100%;max-width:640px;margin:0 auto;padding:20px 16px 16px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hdr h1{margin:0;font-size:32px;line-height:1.05;letter-spacing:-.02em;font-weight:700}
+.hdr p{margin:4px 0 0;font-size:14px;opacity:.88}
+.emb{width:52px;height:52px;flex:none}
+body[data-view=vCard] .hdr{padding-top:12px;padding-bottom:12px}
+body[data-view=vCard] .hdr p{display:none}
+body[data-view=vCard] .hdr h1{font-size:24px}
+body[data-view=vCard] .emb{width:36px;height:36px}
+.panel{position:relative;z-index:1;flex:1 0 auto;width:100%;max-width:640px;margin:0 auto;background:var(--bg);border-radius:24px 24px 0 0;padding:18px 16px 0}
+@media (min-width:700px){.panel{flex:0 0 auto;border-radius:24px;margin:0 auto 40px;padding:28px 32px 12px}.hdr{padding:32px 8px 20px}}
+.grp{margin:0 0 18px}
+.lbl{font-size:14px;font-weight:500;color:var(--mute);margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+.lbl button{background:none;border:0;color:var(--cob);font-size:14px;cursor:pointer;padding:0;min-height:24px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:8px}
+.chip{min-height:56px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:4px}
+.chip b{font-size:17px;font-weight:600;line-height:1.2}
+.chip small,.pill small,.uchip small{font-size:13px;color:var(--mute);line-height:1.2}
+.uchips{display:flex;flex-wrap:wrap;gap:6px}
+.uchip{min-width:52px;min-height:48px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;padding:2px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.uchip small{font-weight:400}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:44px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:0 16px;font-size:16px;cursor:pointer}
+.pill small{margin-left:4px}
+.seg{display:grid;gap:4px;background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:4px}
+.seg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg button{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:15px;cursor:pointer;white-space:nowrap;padding:0 4px}
+.chip.on,.pill.on,.uchip.on,.seg button.on{background:var(--cobB);border-color:var(--cobB);color:#fff}
+.chip.on small,.pill.on small,.uchip.on small{color:#fff;opacity:.85}
+.vbox{border:1.5px solid var(--line);border-radius:14px;padding:0 14px}
+.vbox summary{min-height:50px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500;list-style:none}
+.vbox summary::-webkit-details-marker{display:none}
+.vbox summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-3px) rotate(45deg)}
+.vbox[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.vbox summary span{color:var(--mute);font-weight:400;font-size:14px}
+.vin{display:grid;gap:12px;padding:2px 0 14px}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--cobB);flex:none;margin:0}
+.rg{display:flex;justify-content:space-between;font-size:15px}
+.rg output{color:var(--mute);white-space:nowrap}
+.vsel{display:grid;gap:4px;font-size:15px}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cobB)}
+.note{font-size:14px;color:var(--mute);margin:0;padding:10px 12px;background:var(--soft);border-radius:12px}
+.note.warn{color:var(--warn)}
+.note:empty{display:none}
+.small{font-size:13px;color:var(--mute);margin:12px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.big{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--cobB);color:#fff;font-size:18px;font-weight:600;line-height:1.2;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 16px}
+.gh{min-height:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:0 14px;font-size:15px;cursor:pointer}
+.gh b{color:var(--cob);margin-left:4px;font-weight:600}
+.gh.sm{min-height:40px;padding:0 12px;font-size:14px}
+.pri{min-height:44px;border:0;background:var(--cobB);color:#fff;border-radius:12px;padding:0 18px;font-size:16px;font-weight:600;cursor:pointer}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;min-height:44px;padding:0;cursor:pointer}
+.go{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));margin:0 0 6px}
+.resume{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 18px}
+.resume p{margin:0 0 10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.cnt{font-size:15px;color:var(--mute);white-space:nowrap;text-align:center}
+.cnt b{color:var(--ink);font-weight:600}
+.prog{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin:0 0 16px}
+.prog i{display:block;height:100%;width:0;background:var(--tqB);border-radius:3px;transition:width .3s}
+.tile{position:relative;background:var(--tile);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:46px 22px 34px;cursor:pointer}
+.tile:not(.rev){min-height:270px;min-height:clamp(250px,44svh,420px)}
+.tile.rev{cursor:default}
+.tile::before{content:"";position:absolute;inset:8px;border:1.5px solid var(--cob);border-radius:15px;opacity:.3;pointer-events:none}
+.orn{position:absolute;width:52px;height:52px;pointer-events:none}
+.orn.tl{top:8px;left:8px}
+.orn.tr{top:8px;right:8px;transform:scaleX(-1)}
+.orn.bl{bottom:8px;left:8px;transform:scaleY(-1)}
+.orn.br{bottom:8px;right:8px;transform:scale(-1,-1)}
+.meta{position:absolute;top:16px;left:64px;right:64px;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side{width:100%;display:flex;flex-direction:column;align-items:center}
+.ln+.ln{margin-top:12px}
+.ln{display:flex;flex-direction:column;align-items:center;width:100%}
+.lh{display:flex;align-items:center;gap:8px;margin:0 0 2px;min-height:44px}
+.lang{font-size:14px;color:var(--mute)}
+.word{font-size:30px;font-size:clamp(30px,8.5vw,48px);line-height:1.08;letter-spacing:-.02em;font-weight:700;text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
+.word.l{font-size:clamp(25px,6.4vw,38px)}
+.word.xl{font-size:clamp(21px,5.2vw,30px)}
+.ln.sub .word{font-size:clamp(24px,6.6vw,36px);color:var(--tq)}
+.ln.sub .word.l,.ln.sub .word.xl{font-size:clamp(20px,5vw,28px)}
+.tile.rev .qside .word{font-size:clamp(19px,5vw,26px)}
+.tile.rev .qside .lh{min-height:32px}
+.ans{margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line)}
+.ans .ln:not(.sub) .word{color:var(--cob)}
+.say{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--cob);display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.tile.rev .qside .say{width:34px;height:34px}
+.say.on{background:var(--cobB);border-color:var(--cobB);color:#fff}
+body.mute .say{display:none}
+.ex{margin-top:14px;border:1.5px solid var(--line);border-radius:18px;padding:8px 12px 6px;background:var(--soft)}
+.exh{font-size:14px;color:var(--mute);margin:2px 0 2px;font-weight:500}
+.exl{display:grid;grid-template-columns:30px minmax(0,1fr) 44px;gap:8px;align-items:center;margin:0;padding:6px 0;border-top:1px solid var(--line)}
+.exl.nos{grid-template-columns:30px minmax(0,1fr)}
+.exl:first-of-type{border-top:0}
+.tag{font-size:13px;font-weight:600;color:var(--mute)}
+.ext{font-size:17px;line-height:1.4}
+mark{background:var(--mk);color:inherit;font-weight:600;border-radius:4px;padding:0 3px}
+.acts{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px))}
+.acts.st{position:static;padding:4px 0 0}
+.acts.st > *+*{margin-top:8px}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.r3 button{min-height:58px;border:0;border-radius:16px;color:#fff;font-size:17px;font-weight:600;line-height:1.15;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px}
+.r3 .f{background:var(--redB)}
+.r3 .s{background:var(--tqB)}
+.r3 .p{background:var(--cobB)}
+kbd{display:none;font-family:inherit;font-size:12px;font-weight:400;opacity:.8;margin-top:3px}
+@media (hover:hover) and (pointer:fine){kbd{display:block}}
+.h2{font-size:32px;line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:4px 0 6px;text-wrap:balance}
+.lead{margin:0 0 6px;color:var(--mute)}
+.sbar{display:flex;height:24px;border-radius:12px;overflow:hidden;background:var(--soft);margin:14px 0 10px}
+.sbar i{display:block;height:100%}
+.sbar .p,.hb i{background:var(--cobB)}
+.sbar .s{background:var(--tqB)}
+.sbar .f{background:var(--redB)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.figs div{background:var(--soft);border-radius:14px;padding:10px 12px}
+.figs b{display:block;font-size:32px;line-height:1.05;font-weight:700}
+.figs span{font-size:14px;color:var(--mute)}
+.figs .p b{color:var(--cob)}
+.figs .s b{color:var(--tq)}
+.figs .f b{color:var(--red)}
+.h3{font-size:16px;font-weight:600;margin:22px 0 6px}
+.hr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.hb{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.hb i{display:block;height:100%}
+.num{white-space:nowrap;color:var(--mute)}
+.wl{list-style:none;margin:0;padding:0}
+.wl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.wl.own li{grid-template-columns:minmax(0,1fr) 44px}
+.wl b{font-weight:600;font-size:17px}
+.wl span{display:block;color:var(--mute);font-size:15px}
+.wl i{font-style:normal;color:var(--tq)}
+.x{width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer;border-radius:50%}
+.oh{font-size:16px;font-weight:600;margin:20px 0 2px}
+.oh small{color:var(--mute);font-weight:400}
+textarea,select{font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{width:100%;resize:vertical;margin:10px 0;display:block}
+select{min-height:44px;flex:1;width:100%}
+.load{padding:28px 0;text-align:center;color:var(--mute)}
+.go2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px}
+.big.alt{background:var(--soft);color:var(--cob);border:1.5px solid var(--line)}
+.big small{display:block;font-size:13px;font-weight:400;opacity:.85;margin-top:2px}
+.rdbar{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0 10px;display:grid;gap:8px}
+.rdbar input[type=search]{width:100%;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+.rdrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.rdrow .tg{min-height:40px;font-size:15px}
+.uh{font-size:15px;font-weight:600;color:var(--mute);margin:16px 0 2px}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:10px}
+.rl li.now{background:var(--soft)}
+.rw .t{display:block;font-size:19px;font-weight:600;line-height:1.25}
+.rw .r{display:block;font-size:15px}
+.rw .q{display:block;font-size:15px;color:var(--tq)}
+.rl.hide li:not(.shown) .t{filter:blur(7px);user-select:none;-webkit-user-select:none}
+.rex{grid-column:2;background:var(--soft);border-radius:12px;padding:4px 10px;margin-top:4px;cursor:default}
+.rex p{margin:0;padding:5px 0;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px;border-top:1px solid var(--line)}
+.rex p:first-child{border-top:0}
+.rex .say{width:40px;height:40px}
+.foot{margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);line-height:1.6}
+.foot a{color:var(--cob);text-decoration:none;font-weight:500}
+@media (prefers-reduced-motion:no-preference){.ans:not([hidden]),.ex:not([hidden]){animation:rise .3s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body data-view="vSetup">
+<svg class="pat" aria-hidden="true" focusable="false"><defs><pattern id="tp" width="80" height="80" patternUnits="userSpaceOnUse"><g fill="currentColor"><path d="M40 23 44.6 35.4 57 40 44.6 44.6 40 57 35.4 44.6 23 40 35.4 35.4Z"/><circle cx="40" cy="40" r="19" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="0" cy="0" r="6"/><circle cx="80" cy="0" r="6"/><circle cx="0" cy="80" r="6"/><circle cx="80" cy="80" r="6"/><path d="M40-6 45 0 40 6 35 0ZM40 74 45 80 40 86 35 80ZM-6 40 0 35 6 40 0 45ZM74 40 80 35 86 40 80 45Z"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#tp)"/></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="orn" viewBox="0 0 64 64"><path d="M56 0A56 56 0 0 1 0 56" style="fill:none;stroke:var(--cob);stroke-width:1.6;opacity:.55"/><circle r="21" style="fill:var(--cob)"/><circle r="14" style="fill:var(--tile)"/><circle r="8" style="fill:var(--tq)"/><g style="fill:var(--tq)"><ellipse rx="10" ry="4.6" transform="rotate(16) translate(33 0)"/><ellipse rx="10" ry="4.6" transform="rotate(45) translate(34 0)"/><ellipse rx="10" ry="4.6" transform="rotate(74) translate(33 0)"/></g><g style="fill:var(--red)"><circle r="3.2" transform="rotate(30.5) translate(47 0)"/><circle r="3.2" transform="rotate(59.5) translate(47 0)"/></g></symbol>
+<symbol id="ros" viewBox="-32 -32 64 64"><g style="fill:#fff"><ellipse rx="10" ry="5" transform="translate(18 0)"/><ellipse rx="10" ry="5" transform="rotate(45) translate(18 0)"/><ellipse rx="10" ry="5" transform="rotate(90) translate(18 0)"/><ellipse rx="10" ry="5" transform="rotate(135) translate(18 0)"/><ellipse rx="10" ry="5" transform="rotate(180) translate(18 0)"/><ellipse rx="10" ry="5" transform="rotate(225) translate(18 0)"/><ellipse rx="10" ry="5" transform="rotate(270) translate(18 0)"/><ellipse rx="10" ry="5" transform="rotate(315) translate(18 0)"/></g><circle r="9" style="fill:#7fe0d6"/><circle r="4" style="fill:#ff8a70"/></symbol>
+<symbol id="spk" viewBox="0 0 24 24"><path d="M3.5 9.2v5.6h3.9l5 4.2V5l-5 4.2z" style="fill:currentColor"/><path d="M16 8.6a4.8 4.8 0 0 1 0 6.8M18.6 6a8.4 8.4 0 0 1 0 12" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div><h1>Yeni İstanbul</h1><p>Словарь по юнитам · турецкий · русский · qaraqalpaqsha</p></div>
+  <svg class="emb" aria-hidden="true" focusable="false"><use href="#ros"/></svg>
+</header>
+
+<main class="panel">
+<section id="vSetup">
+  <div class="resume" id="resume" hidden>
+    <p id="resumeT"></p>
+    <div class="row"><button type="button" class="pri" id="resumeGo">Продолжить</button><button type="button" class="gh" id="resumeDrop">Сбросить</button></div>
+  </div>
+  <div class="grp"><div class="lbl">Уровень</div><div class="chips" id="lvChips"></div></div>
+  <div class="grp"><div class="lbl"><span>Юниты</span><button type="button" id="uAll">Выбрать все</button></div><div class="uchips" id="uChips"><div class="load">Загружаю словарь…</div></div></div>
+  <div class="grp"><div class="lbl">Раздел</div><div class="pills" id="catChips"></div></div>
+  <div class="grp"><div class="lbl">Вопрос → ответ</div>
+    <div class="seg c3" id="dirSeg"><button type="button" data-v="ru">RU+QQ → TR</button><button type="button" data-v="tr">TR → RU+QQ</button><button type="button" data-v="mix">Вперемешку</button></div>
+  </div>
+  <div class="grp"><div class="lbl">Слов в круге</div>
+    <div class="seg c4" id="sizeSeg"><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button><button type="button" data-v="30">30</button><button type="button" data-v="0">Все</button></div>
+  </div>
+  <details class="grp vbox" id="vbox">
+    <summary>Озвучка <span id="vState"></span></summary>
+    <div class="vin">
+      <label class="tg"><input type="checkbox" id="sayQ"> Читать вопрос вслух</label>
+      <label class="tg"><input type="checkbox" id="sayA"> Читать ответ после «Показать ответ»</label>
+      <label class="tg"><input type="checkbox" id="sayEx"> Читать турецкий пример после ответа</label>
+      <label class="vsel" for="vTr">Турецкий голос<select id="vTr"></select></label>
+      <label class="vsel" for="vRu">Русский голос<select id="vRu"></select></label>
+      <div><label class="rg" for="rate">Скорость речи <output id="rateV">1.0×</output></label><input type="range" id="rate" min="0.7" max="1.2" step="0.05" value="1"></div>
+      <div class="row"><button type="button" class="gh" id="tTr">Проверить: Merhaba!</button><button type="button" class="gh" id="tRu">Проверить: Привет!</button></div>
+      <p class="note" id="vNote"></p>
+      <p class="small" style="margin:0">Голос зависит от устройства. Самые живые: на компьютере — браузер Microsoft Edge (голоса «Online (Natural)»); на iPhone — Настройки → Универсальный доступ → Устный контент → Голоса → скачайте турецкий голос «улучшенный»; на Android — Настройки → Синтез речи → Google → скачайте турецкий. Для каракалпакского языка голосов нет, он только показывается.</p>
+    </div>
+  </details>
+  <div class="go go2"><button type="button" class="big alt" id="readBtn" disabled>Подготовка<small id="readN">…</small></button><button type="button" class="big" id="start" disabled>Загрузка…</button></div>
+  <div class="row2"><button type="button" class="gh" id="hardBtn">Трудные слова<b id="hardN">0</b></button><button type="button" class="gh" id="ownBtn">Свои слова<b id="ownN">0</b></button></div>
+  <p class="small">Слова и каракалпакский перевод — из словаря UMU Mektebi к учебнику Yeni İstanbul. Русский перевод и примеры составлены с помощью ИИ: в них возможны неточности. Прогресс хранится в этом браузере.</p>
+  <button type="button" class="link" id="resetSt">Сбросить статистику</button>
+  <div class="foot">Автор: <b>Парахатов Канат</b><br>Telegram: <a href="https://t.me/kanat_parakhatov" target="_blank" rel="noopener">@kanat_parakhatov</a></div>
+</section>
+
+<section id="vCard" hidden>
+  <div class="top">
+    <button type="button" class="gh sm" id="exit">Выйти</button>
+    <div class="cnt" aria-live="polite"><b id="pRound">Круг 1</b> · <span id="pCount">1 / 20</span></div>
+    <button type="button" class="gh sm" id="undo">Отменить</button>
+  </div>
+  <div class="prog"><i id="pFill"></i></div>
+  <article class="tile" id="tile">
+    <svg class="orn tl" aria-hidden="true" focusable="false"><use href="#orn"/></svg>
+    <svg class="orn tr" aria-hidden="true" focusable="false"><use href="#orn"/></svg>
+    <svg class="orn bl" aria-hidden="true" focusable="false"><use href="#orn"/></svg>
+    <svg class="orn br" aria-hidden="true" focusable="false"><use href="#orn"/></svg>
+    <div class="meta" id="cMeta"></div>
+    <div class="side qside" id="qBox"></div>
+    <div class="side ans" id="aBox" hidden></div>
+  </article>
+  <div class="ex" id="exBox" hidden></div>
+  <div class="acts">
+    <button type="button" class="big" id="reveal">Показать ответ<kbd>пробел</kbd></button>
+    <div class="r3" id="rate3" hidden>
+      <button type="button" class="f" data-r="f">Не сдал<kbd>1</kbd></button>
+      <button type="button" class="s" data-r="s">Синоним<kbd>2</kbd></button>
+      <button type="button" class="p" data-r="p">Сдал<kbd>3</kbd></button>
+    </div>
+  </div>
+</section>
+
+<section id="vRes" hidden>
+  <h2 class="h2" id="rTitle"></h2>
+  <p class="lead" id="rLead" hidden></p>
+  <div class="sbar" id="rBar"></div>
+  <div class="figs"><div class="p"><b id="rP">0</b><span>сдал</span></div><div class="s"><b id="rS">0</b><span>синоним</span></div><div class="f"><b id="rF">0</b><span>не сдал</span></div></div>
+  <div class="acts st">
+    <label class="tg" id="synWrap"><input type="checkbox" id="incSyn"> Повторить и слова-синонимы</label>
+    <button type="button" class="big" id="again"></button>
+    <div class="row2"><button type="button" class="gh" id="rUndo">Отменить отметку</button><button type="button" class="gh" id="rNew">Новая сессия</button></div>
+  </div>
+  <div id="rHist"></div>
+  <div id="rLists"></div>
+  <div style="height:24px"></div>
+</section>
+
+<section id="vRead" hidden>
+  <div class="top"><button type="button" class="gh sm" id="rdBack">Назад</button><b>Подготовка</b><span style="width:60px"></span></div>
+  <p class="small" id="rdSub" style="margin-top:0"></p>
+  <div class="rdbar">
+    <input type="search" id="rdQ" placeholder="Поиск: türkçe, русский, qaraqalpaqsha" aria-label="Поиск по словарю" autocomplete="off">
+    <div class="rdrow"><label class="tg"><input type="checkbox" id="rdHide"> Прятать турецкий</label><button type="button" class="gh sm" id="rdPlay">Слушать подряд</button></div>
+  </div>
+  <div id="rdList"></div>
+  <div class="acts"><button type="button" class="big" id="rdGo">Сдача словаря</button></div>
+</section>
+
+<section id="vOwn" hidden>
+  <div class="top"><button type="button" class="gh sm" id="oBack">Назад</button><b>Свои слова · <span id="oCount">0</span></b><span style="width:60px"></span></div>
+  <p class="small" style="margin-top:0">По одному слову на строке: <b>турецкий - русский - каракалпакский</b>, например <b>kitap - книга - kitap</b>. Каракалпакский можно не писать. Строка «# A2 · Глаголы» переключает уровень и раздел для строк под ней.</p>
+  <div class="row" style="margin-top:12px"><select id="oLvl" aria-label="Уровень" style="width:auto"></select><select id="oCat" aria-label="Раздел" style="width:auto"></select></div>
+  <textarea id="oText" rows="6" placeholder="kitap - книга - kitap&#10;okumak - читать - oqıw"></textarea>
+  <div class="row"><button type="button" class="pri" id="oAdd">Добавить</button><button type="button" class="gh" id="oCopy">Скопировать список</button></div>
+  <p class="note" id="oMsg" aria-live="polite" style="margin-top:10px"></p>
+  <textarea id="oOut" rows="5" readonly hidden aria-label="Список своих слов"></textarea>
+  <div id="oList"></div>
+  <p class="small">Свои слова хранятся только в этом браузере и появляются в выбранном уровне как юнит «Свои». Скопируйте список и отправьте ученикам: они вставят его в это же поле у себя.</p>
+  <div style="height:24px"></div>
+</section>
+</main>
+
+<script>
+{
+const CATS = ['n', 'v', 'a', 'o'];
+const CAT = {n: 'Существительные', v: 'Глаголы', a: 'Прилагательные', o: 'Фразы и другое'};
+const CAT1 = {n: 'существительное', v: 'глагол', a: 'прилагательное', x: 'выражение', o: 'другое'};
+const LANG = {tr: 'Türkçe', ru: 'Русский', kaa: 'Qaraqalpaqsha'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const hl = s => esc(s).replace(/\{([^{}]+)\}/g, '<mark>$1</mark>');
+const plain = s => String(s).replace(/[{}]/g, '');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('yi2:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('yi2:' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem('yi2:' + k); } catch (e) {} }
+};
+function plural(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : (m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); }
+function words(n) { return n + ' ' + plural(n, 'слово', 'слова', 'слов'); }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function tog(a, v) { const i = a.indexOf(v); if (i < 0) a.push(v); else a.splice(i, 1); }
+const catOf = c => (c === 'x' ? 'o' : c);
+
+let INDEX = [], IXFAIL = false;            // [{l, units:[[u,n]], n}]
+const DATA = {};           // level -> [word]
+const LOADING = {};
+let MAP = new Map();
+let OWN = store.get('own', null);
+if (!Array.isArray(OWN)) {
+  OWN = [];
+  try { const old = JSON.parse(localStorage.getItem('yi1:own') || '[]'); if (Array.isArray(old)) OWN = old.filter(w => w && w.tr && w.ru).map(w => ({l: w.l || 'A1', c: w.c === 'a' || w.c === 'v' ? w.c : 'n', tr: w.tr, ru: w.ru, kaa: ''})); } catch (e) {}
+}
+let ST = store.get('stats', {});
+if (!ST || typeof ST !== 'object' || Array.isArray(ST)) ST = {};
+const CFG = Object.assign({lv: 'A1', units: {}, cats: ['n', 'v', 'a', 'o'], dir: 'ru', size: 20, sayQ: false, sayA: false, sayEx: false, rate: 1, vtr: '', vru: '', syn: false}, store.get('cfg', {}) || {});
+if (!CFG.units || typeof CFG.units !== 'object') CFG.units = {};
+CFG.cats = (Array.isArray(CFG.cats) ? CFG.cats : []).filter(c => CATS.includes(c));
+if (!['tr', 'ru', 'mix'].includes(CFG.dir)) CFG.dir = 'ru';
+if (![10, 20, 30, 0].includes(CFG.size)) CFG.size = 20;
+CFG.rate = Math.min(1.2, Math.max(0.7, Number(CFG.rate) || 1));
+const saveCfg = () => store.set('cfg', CFG);
+/* v2: звук только по кнопке — один раз выключаем автоозвучку и у тех, кто уже заходил */
+if (CFG.cv !== 2) { CFG.sayQ = false; CFG.sayA = false; CFG.sayEx = false; CFG.cv = 2; saveCfg(); }
+
+function addWord(w) { if (!MAP.has(w.k)) MAP.set(w.k, w); }
+function ownWords(l) { return OWN.map((w, i) => ({k: l + '|own|' + w.tr, l: w.l, u: 0, tr: w.tr, ru: w.ru, kaa: w.kaa || '', c: w.c, ex: [], own: true, i})).filter(w => w.l === l); }
+function rebuildOwn() {
+  for (const [k, w] of MAP) if (w.own) MAP.delete(k);
+  for (const l of INDEX.map(x => x.l)) ownWords(l).forEach(addWord);
+}
+function loadLevel(l) {
+  if (DATA[l]) return Promise.resolve(DATA[l]);
+  if (LOADING[l]) return LOADING[l];
+  LOADING[l] = (window.__YI && window.__YI[l] ? Promise.resolve(window.__YI[l]) : fetch('data/' + l + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })).then(arr => {
+    DATA[l] = arr.map(w => Object.assign(w, {l, k: l + '|' + w.u + '|' + w.tr}));
+    DATA[l].forEach(addWord);
+    return DATA[l];
+  }).catch(e => { delete LOADING[l]; throw e; });
+  return LOADING[l];
+}
+function levelWords(l) { return (DATA[l] || []).concat(ownWords(l)); }
+function selUnits() { const u = CFG.units[CFG.lv]; return Array.isArray(u) ? u : [1]; }
+function pool() { const us = selUnits(); return levelWords(CFG.lv).filter(w => us.includes(w.u) && CFG.cats.includes(catOf(w.c))); }
+function hardList() { return levelWords(CFG.lv).filter(w => { const s = ST[w.k]; return s && (s.last === 'f' || (s.f >= 2 && s.f > s.p)); }); }
+
+/* ---------- голос ---------- */
+const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+let VO = [], T = null, tok = 0, curBtn = null;
+const BAD = /eloquence|compact|reed|rocko|shelley|grandma|grandpa|sandy|flo\b|eddy|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|fred|kathy/i;
+function voicesFor(lang) { return VO.filter(v => String(v.lang || '').toLowerCase().replace('_', '-').indexOf(lang) === 0); }
+function score(v) {
+  const n = v.name || ''; let s = 0;
+  if (/natural|neural|online|premium|enhanced|wavenet|network|studio|journey|улучш|высок/i.test(n)) s += 6;
+  if (/google/i.test(n)) s += 3;
+  if (/microsoft/i.test(n)) s += 2;
+  if (/yelda|cem|milena|yuri|katya|svetlana|dmitry|emel|ahmet|filiz/i.test(n)) s += 1;
+  if (v.localService === false) s += 1;
+  if (BAD.test(n)) s -= 8;
+  return s;
+}
+function bestVoice(lang) { const L = voicesFor(lang); return L.length ? L.slice().sort((a, b) => score(b) - score(a))[0] : null; }
+function chosen(lang) {
+  const want = CFG['v' + lang];
+  if (want === 'claude' && T) return 'claude';
+  if (want && want !== 'claude') { const v = voicesFor(lang).find(x => x.voiceURI === want || x.name === want); if (v) return v; }
+  const b = bestVoice(lang);
+  if (b) return b;
+  return T ? 'claude' : null;
+}
+function loadV() { try { VO = synth ? (synth.getVoices() || []) : []; } catch (e) { VO = []; } fillVoiceSel(); voiceNote(); }
+if (synth) { try { synth.addEventListener('voiceschanged', loadV); } catch (e) { try { synth.onvoiceschanged = loadV; } catch (e2) {} } }
+try {
+  const p = window.claude && typeof window.claude.use === 'function' ? window.claude.use('tts') : null;
+  if (p && typeof p.then === 'function') p.then(t => { T = t || null; fillVoiceSel(); voiceNote(); }, () => {});
+} catch (e) {}
+function fillVoiceSel() {
+  for (const lang of ['tr', 'ru']) {
+    const sel = $('v' + lang[0].toUpperCase() + lang[1]); if (!sel) continue;
+    const L = voicesFor(lang).slice().sort((a, b) => score(b) - score(a));
+    const b = L[0];
+    let h = `<option value="">Авто${b ? ': ' + esc(b.name) : ''}</option>`;
+    if (T) h += '<option value="claude">Голос Claude</option>';
+    h += L.map(v => `<option value="${esc(v.voiceURI || v.name)}">${esc(v.name)}${v.localService === false ? ' · онлайн' : ''}</option>`).join('');
+    sel.innerHTML = h;
+    sel.value = CFG['v' + lang] || '';
+    if (sel.value !== (CFG['v' + lang] || '')) sel.value = '';
+  }
+}
+function unmark() { if (curBtn) curBtn.classList.remove('on'); curBtn = null; }
+function cleanSay(t) { return plain(t).replace(/\([^)]*\)/g, ' ').replace(/\s+([,;.!?])/g, '$1').replace(/\s+/g, ' ').trim(); }
+function stopSpeech() { tok++; unmark(); if (synth) { try { synth.cancel(); } catch (e) {} } if (T) { try { T.stop(); } catch (e) {} } }
+function speakOne(it, my) {
+  return new Promise(res => {
+    const text = cleanSay(it.text); if (!text || my !== tok) return res();
+    const v = chosen(it.lang);
+    const done = () => { clearTimeout(to); if (my === tok && curBtn === it.btn) unmark(); res(); };
+    const to = setTimeout(done, 4000 + text.length * 180);
+    if (my === tok) { unmark(); if (it.btn) { curBtn = it.btn; it.btn.classList.add('on'); } }
+    if (v === 'claude') {
+      Promise.resolve().then(() => T.speak(text, {language: it.lang, rate: Math.min(1.5, Math.max(0.7, CFG.rate))})).then(done, done);
+      return;
+    }
+    if (!synth) return done();
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = it.lang === 'tr' ? 'tr-TR' : 'ru-RU';
+      if (v) u.voice = v;
+      u.rate = CFG.rate; u.pitch = 1;
+      u.onend = u.onerror = done;
+      window.__yiU = u;
+      if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(() => { if (my === tok) { try { synth.speak(u); } catch (e) { done(); } } else done(); }, 90); }
+      else synth.speak(u);
+    } catch (e) { done(); }
+  });
+}
+async function speakSeq(items) {
+  stopSpeech(); const my = tok;
+  for (const it of items) { if (my !== tok) return; await speakOne(it, my); if (my !== tok) return; await new Promise(r => setTimeout(r, 250)); }
+}
+const speak = (text, lang, btn) => speakSeq([{text, lang, btn}]);
+let autoOpened = false;
+function voiceNote() {
+  const el = $('vNote'); if (!el) return;
+  document.body.classList.toggle('mute', !synth && !T);
+  let s = '', warn = false;
+  if (!synth && !T) { s = 'В этом окне озвучка недоступна. Откройте ссылку в браузере Chrome, Safari или Edge.'; warn = true; }
+  else if (synth && !VO.length && !T) { s = 'Нажмите «Проверить», чтобы услышать голос.'; }
+  else {
+    const nm = lang => { const v = chosen(lang); return v === 'claude' ? 'голос Claude' : v ? v.name : 'нет голоса'; };
+    s = 'Сейчас: турецкий — ' + nm('tr') + '; русский — ' + nm('ru') + '.';
+    if (!chosen('tr')) { warn = true; s += ' Турецкого голоса на устройстве нет — установите его (см. ниже).'; }
+  }
+  el.textContent = s; el.className = 'note' + (warn ? ' warn' : '');
+  if (warn && !autoOpened) { autoOpened = true; $('vbox').open = true; }
+}
+
+/* ---------- экраны ---------- */
+function show(v) {
+  for (const id of ['vSetup', 'vCard', 'vRes', 'vOwn', 'vRead']) $(id).hidden = id !== v;
+  if (v !== 'vRead') { rdPlaying = false; setPlayBtn(); }
+  document.body.dataset.view = v;
+  try { window.scrollTo(0, 0); } catch (e) {}
+  if (v !== 'vCard') stopSpeech();
+}
+function setSeg(id, v) { for (const b of $(id).querySelectorAll('button')) { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } }
+function vStateText() { const a = []; if (CFG.sayQ) a.push('вопрос'); if (CFG.sayA) a.push('ответ'); if (CFG.sayEx) a.push('пример'); return (a.length ? 'авто: ' + a.join(', ') : 'по кнопке') + ' · ' + CFG.rate.toFixed(2).replace(/0$/, '') + '×'; }
+
+function renderSetup() {
+  $('lvChips').innerHTML = INDEX.map(x => `<button type="button" class="chip${x.l === CFG.lv ? ' on' : ''}" data-lv="${x.l}" aria-pressed="${x.l === CFG.lv}"><b>${x.l}</b><small>${x.n}</small></button>`).join('');
+  const lvInfo = INDEX.find(x => x.l === CFG.lv);
+  const loaded = !!DATA[CFG.lv];
+  const us = selUnits();
+  if (!lvInfo) { $('uChips').innerHTML = IXFAIL ? '<div class="load">Словарь не загрузился. Обновите страницу.</div>' : '<div class="load">Загружаю словарь…</div>'; }
+  else {
+    const own = ownWords(CFG.lv).length;
+    $('uChips').innerHTML = lvInfo.units.map(([u, n]) => `<button type="button" class="uchip${us.includes(u) ? ' on' : ''}" data-u="${u}" aria-pressed="${us.includes(u)}">${u}<small>${n}</small></button>`).join('') +
+      (own ? `<button type="button" class="uchip${us.includes(0) ? ' on' : ''}" data-u="0" aria-pressed="${us.includes(0)}">Свои<small>${own}</small></button>` : '');
+  }
+  const lw = levelWords(CFG.lv).filter(w => us.includes(w.u));
+  $('catChips').innerHTML = CATS.map(c => { const on = CFG.cats.includes(c), n = lw.filter(w => catOf(w.c) === c).length; return `<button type="button" class="pill${on ? ' on' : ''}" data-cat="${c}" aria-pressed="${on}">${CAT[c]}<small>${loaded ? n : '…'}</small></button>`; }).join('');
+  setSeg('dirSeg', CFG.dir); setSeg('sizeSeg', String(CFG.size));
+  const n = pool().length, k = CFG.size ? Math.min(CFG.size, n) : n;
+  $('start').disabled = !loaded || !k;
+  $('start').innerHTML = !loaded ? 'Загрузка…' : k ? 'Сдача словаря<small>' + words(k) + '</small>' : 'Сдача<small>выберите юнит и раздел</small>';
+  $('readBtn').disabled = !loaded || !n;
+  $('readBtn').innerHTML = 'Подготовка<small>' + (!loaded ? '…' : n ? 'читать ' + words(n) : 'нет слов') + '</small>';
+  const h = loaded ? hardList().length : 0;
+  $('hardN').textContent = h; $('hardBtn').disabled = !h;
+  $('ownN').textContent = OWN.length;
+  $('sayQ').checked = !!CFG.sayQ; $('sayA').checked = !!CFG.sayA; $('sayEx').checked = !!CFG.sayEx;
+  $('rate').value = CFG.rate; $('rateV').textContent = CFG.rate.toFixed(2).replace(/0$/, '') + '×'; $('vState').textContent = vStateText();
+  const sv = loadSession();
+  $('resume').hidden = !sv;
+  if (sv) $('resumeT').textContent = sv.done ? `Незавершённая сессия (${sv.lv}): круг ${sv.round} пройден, ждёт повтора.` : `Незавершённая сессия (${sv.lv}): круг ${sv.round}, слово ${Math.min(sv.i + 1, sv.q.length)} из ${sv.q.length}.`;
+}
+function selectLevel(l) {
+  CFG.lv = l; saveCfg(); renderSetup();
+  loadLevel(l).then(() => { rebuildOwn(); renderSetup(); }, () => { $('uChips').innerHTML = '<div class="load">Не удалось загрузить слова. Проверьте интернет и обновите страницу.</div>'; });
+}
+function toSetup() { renderSetup(); show('vSetup'); }
+
+/* ---------- подготовка: чтение словаря ---------- */
+let RD = [], rdPlaying = false, rdTimer = 0;
+const pause = ms => new Promise(r => setTimeout(r, ms));
+const fold = s => String(s).toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
+function setPlayBtn() { const b = $('rdPlay'); if (b) b.textContent = rdPlaying ? 'Стоп' : 'Слушать подряд'; }
+function unitsLabel(us) {
+  const a = us.filter(u => u > 0).sort((x, y) => x - y);
+  return (a.length ? (a.length === 1 ? 'юнит ' : 'юниты ') + a.join(', ') : '') + (us.includes(0) ? (a.length ? ' + ' : '') + 'свои слова' : '');
+}
+function openRead() {
+  RD = pool();
+  $('rdQ').value = '';
+  $('rdHide').checked = !!CFG.rdHide;
+  $('rdSub').textContent = CFG.lv + ' · ' + unitsLabel(selUnits()) + ' · ' + words(RD.length) + '. Нажмите на слово, чтобы увидеть пример.';
+  show('vRead');
+  renderRead();
+}
+function rdFiltered() {
+  const q = fold($('rdQ').value.trim());
+  return q ? RD.filter(w => fold(w.tr + ' ' + w.ru + ' ' + w.kaa).indexOf(q) >= 0) : RD;
+}
+function renderRead() {
+  const list = rdFiltered(), groups = new Map();
+  for (const w of list) { if (!groups.has(w.u)) groups.set(w.u, []); groups.get(w.u).push(w); }
+  let h = '';
+  for (const [u, ws] of groups) {
+    h += `<h3 class="uh">${u ? 'Юнит ' + u : 'Свои слова'} · ${ws.length}</h3><ul class="rl${CFG.rdHide ? ' hide' : ''}">` + ws.map(w => `<li data-k="${esc(w.k)}"><button type="button" class="say" aria-label="Произнести ${esc(w.tr)}"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button><div class="rw"><b class="t" lang="tr">${esc(w.tr)}</b><span class="r">${esc(w.ru)}</span>${w.kaa ? `<span class="q" lang="kaa">${esc(w.kaa)}</span>` : ''}</div></li>`).join('') + '</ul>';
+  }
+  $('rdList').innerHTML = h || '<p class="load">Ничего не найдено.</p>';
+  const n = CFG.size ? Math.min(CFG.size, list.length) : list.length;
+  $('rdGo').disabled = !list.length;
+  $('rdGo').innerHTML = list.length ? 'Сдача словаря<small>' + words(n) + (n < list.length ? ' из ' + list.length : '') + '</small>' : 'Сдача словаря';
+}
+function exHTML(w) {
+  if (!w.ex || !w.ex[0]) return '';
+  const sp = k => `<button type="button" class="say" data-ex="${k}" aria-label="Произнести пример"><svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button>`;
+  return `<div class="rex"><p><span class="tag">TR</span><span lang="tr">${hl(w.ex[0])}</span>${sp('tr')}</p><p><span class="tag">RU</span><span lang="ru">${hl(w.ex[1])}</span>${sp('ru')}</p>${w.ex[2] ? `<p><span class="tag">QQ</span><span lang="kaa">${hl(w.ex[2])}</span><span></span></p>` : ''}</div>`;
+}
+async function playRead() {
+  stopSpeech(); const my = tok; rdPlaying = true; setPlayBtn();
+  const rows = Array.from($('rdList').querySelectorAll('li[data-k]'));
+  let prev = null;
+  for (const li of rows) {
+    if (my !== tok) break;
+    const w = MAP.get(li.dataset.k); if (!w) continue;
+    if (prev) prev.classList.remove('now');
+    li.classList.add('now'); prev = li;
+    try { li.scrollIntoView({block: 'center', behavior: 'smooth'}); } catch (e) {}
+    if (CFG.rdHide && !li.classList.contains('shown')) {
+      await speakOne({text: w.ru, lang: 'ru'}, my); if (my !== tok) break;
+      await pause(1600); if (my !== tok) break;
+      li.classList.add('shown');
+      await speakOne({text: w.tr, lang: 'tr', btn: li.querySelector('.say')}, my);
+    } else {
+      await speakOne({text: w.tr, lang: 'tr', btn: li.querySelector('.say')}, my); if (my !== tok) break;
+      await pause(300);
+      await speakOne({text: w.ru, lang: 'ru'}, my);
+    }
+    if (my !== tok) break;
+    await pause(700);
+  }
+  if (prev) prev.classList.remove('now');
+  if (my === tok) { rdPlaying = false; setPlayBtn(); }
+}
+
+/* ---------- сессия ---------- */
+let S = null;
+function loadSession() { if (S) return S; const s = store.get('session', null); return s && Array.isArray(s.q) && s.q.length && Array.isArray(s.d) && s.lv ? s : null; }
+function persist() { if (S) store.set('session', S); }
+function dropSession() { S = null; store.del('session'); }
+function dirFor() { return S.dir === 'mix' ? (Math.random() < 0.5 ? 'tr' : 'ru') : S.dir; }
+function begin(list, limit) {
+  let keys = shuffle(list.map(w => w.k));
+  if (limit) keys = keys.slice(0, limit);
+  if (!keys.length) return;
+  S = {lv: CFG.lv, dir: CFG.dir, round: 1, all: keys.slice(), q: keys, d: [], i: 0, rev: false, res: {}, hist: [], undo: [], done: false};
+  S.d = S.q.map(dirFor);
+  show('vCard'); renderCard(true);
+}
+function sizeCls(t) { return t.length > 22 ? ' xl' : t.length > 12 ? ' l' : ''; }
+function lineHTML(x, id, sub) {
+  return `<div class="ln${sub ? ' sub' : ''}"><div class="lh"><span class="lang">${LANG[x.lang]}</span>${x.lang !== 'kaa' ? `<button type="button" class="say" id="${id}" aria-label="Произнести"><svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button>` : ''}</div><div class="word${sizeCls(x.t)}" lang="${x.lang}">${esc(x.t)}</div></div>`;
+}
+function parts(w, d) {
+  const tr = [{t: w.tr, lang: 'tr'}];
+  const rk = [{t: w.ru, lang: 'ru'}].concat(w.kaa ? [{t: w.kaa, lang: 'kaa'}] : []);
+  return d === 'tr' ? {q: tr, a: rk} : {q: rk, a: tr};
+}
+function renderCard(say) {
+  while (S.i < S.q.length && !MAP.has(S.q[S.i])) S.i++;
+  if (S.i >= S.q.length) { endRound(); return; }
+  const w = MAP.get(S.q[S.i]), d = S.d[S.i] || 'ru', P = parts(w, d);
+  $('pRound').textContent = 'Круг ' + S.round;
+  $('pCount').textContent = (S.i + 1) + ' / ' + S.q.length;
+  $('pFill').style.width = (S.i / S.q.length * 100) + '%';
+  $('cMeta').textContent = w.l + ' · ' + (w.own ? 'свои слова' : 'юнит ' + w.u) + ' · ' + CAT1[w.c];
+  $('qBox').innerHTML = P.q.map((x, i) => lineHTML(x, 'qs' + i, i > 0)).join('');
+  $('aBox').innerHTML = P.a.map((x, i) => lineHTML(x, 'as' + i, i > 0)).join('');
+  const ex = w.ex && w.ex.length === 3 && w.ex[0] ? w.ex : null;
+  $('exBox').innerHTML = ex ? '<div class="exh">Пример</div>' +
+    `<p class="exl"><span class="tag">TR</span><span class="ext" lang="tr">${hl(ex[0])}</span><button type="button" class="say" id="exTr" aria-label="Произнести пример"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button></p>` +
+    `<p class="exl"><span class="tag">RU</span><span class="ext" lang="ru">${hl(ex[1])}</span><button type="button" class="say" id="exRu" aria-label="Произнести перевод примера"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button></p>` +
+    (ex[2] ? `<p class="exl nos"><span class="tag">QQ</span><span class="ext" lang="kaa">${hl(ex[2])}</span></p>` : '') : '';
+  $('aBox').hidden = !S.rev; $('exBox').hidden = !S.rev || !ex;
+  $('reveal').hidden = S.rev; $('rate3').hidden = !S.rev;
+  $('tile').classList.toggle('rev', S.rev);
+  $('undo').disabled = !S.undo.length;
+  persist();
+  if (say && !S.rev && CFG.sayQ) speak(P.q[0].t, P.q[0].lang, $('qs0'));
+}
+function revealSpeech() {
+  const w = MAP.get(S.q[S.i]), P = parts(w, S.d[S.i] || 'ru'), seq = [];
+  if (CFG.sayA) seq.push({text: P.a[0].t, lang: P.a[0].lang, btn: $('as0')});
+  if (CFG.sayEx && w.ex && w.ex[0]) seq.push({text: w.ex[0], lang: 'tr', btn: $('exTr')});
+  if (seq.length) speakSeq(seq); else stopSpeech();
+}
+function reveal() { if (!S || S.rev || S.done) return; S.rev = true; renderCard(false); revealSpeech(); }
+function rate(r) {
+  if (!S || !S.rev || S.done) return;
+  const k = S.q[S.i];
+  S.undo.push({i: S.i, k, prev: ST[k] ? Object.assign({}, ST[k]) : null});
+  S.res[k] = r;
+  const s = ST[k] || (ST[k] = {p: 0, s: 0, f: 0, last: ''});
+  s[r]++; s.last = r; store.set('stats', ST);
+  S.i++; S.rev = false; stopSpeech();
+  if (S.i >= S.q.length) endRound(); else renderCard(true);
+}
+function undo() {
+  if (!S || !S.undo.length) return;
+  const u = S.undo.pop();
+  if (u.prev) ST[u.k] = u.prev; else delete ST[u.k];
+  store.set('stats', ST);
+  delete S.res[u.k];
+  S.i = u.i; S.rev = true; S.done = false;
+  show('vCard'); renderCard(false);
+}
+
+/* ---------- итоги круга ---------- */
+function tally() { const c = {p: 0, s: 0, f: 0, n: 0}; for (const k of S.q) { if (!MAP.has(k)) continue; c.n++; const r = S.res[k]; if (r) c[r]++; } return c; }
+function keysBy(r) { return S.q.filter(k => MAP.has(k) && S.res[k] === r); }
+function nextKeys() { return S.q.filter(k => MAP.has(k) && (S.res[k] === 'f' || (CFG.syn && S.res[k] === 's'))); }
+function endRound() { S.done = true; persist(); renderRes(); show('vRes'); }
+function wordRows(keys) {
+  return keys.map(k => { const w = MAP.get(k); return `<li><button type="button" class="say" data-say="${esc(w.tr)}" aria-label="Произнести ${esc(w.tr)}"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button><div><b lang="tr">${esc(w.tr)}</b><span>${esc(w.ru)}${w.kaa ? ' · <i lang="kaa">' + esc(w.kaa) + '</i>' : ''}</span></div></li>`; }).join('');
+}
+function renderRes() {
+  const c = tally(), fk = keysBy('f'), sk = keysBy('s');
+  const rounds = S.hist.concat([{r: S.round, n: c.n, p: c.p, s: c.s, f: c.f}]);
+  $('rTitle').textContent = !fk.length
+    ? (S.round === 1 ? 'Все слова сданы с первого раза' : `Все слова сданы за ${S.round} ${plural(S.round, 'круг', 'круга', 'кругов')}`)
+    : `Круг ${S.round}: ${words(fk.length)} на повтор`;
+  const f0 = rounds[0];
+  $('rLead').hidden = rounds.length < 2;
+  $('rLead').textContent = `В сессии ${words(f0.n)}, с первого раза сдано ${f0.p + f0.s}.`;
+  const pc = x => c.n ? (x / c.n * 100).toFixed(2) : 0;
+  $('rBar').innerHTML = `<i class="p" style="width:${pc(c.p)}%"></i><i class="s" style="width:${pc(c.s)}%"></i><i class="f" style="width:${pc(c.f)}%"></i>`;
+  $('rP').textContent = c.p; $('rS').textContent = c.s; $('rF').textContent = c.f;
+  $('rHist').innerHTML = rounds.length > 1 ? '<h3 class="h3">По кругам</h3>' + rounds.map(h => `<div class="hr"><span>Круг ${h.r}</span><div class="hb"><i style="width:${h.n ? ((h.p + h.s) / h.n * 100).toFixed(2) : 0}%"></i></div><span class="num">${h.p + h.s} из ${h.n}</span></div>`).join('') : '';
+  $('rLists').innerHTML = (fk.length ? `<h3 class="h3">Не сдал</h3><ul class="wl">${wordRows(fk)}</ul>` : '') + (sk.length ? `<h3 class="h3">Сказал синоним</h3><ul class="wl">${wordRows(sk)}</ul>` : '');
+  $('incSyn').checked = !!CFG.syn; $('synWrap').hidden = !sk.length;
+  $('rUndo').hidden = !S.undo.length;
+  updAgain();
+}
+function updAgain() {
+  const n = nextKeys().length, f = keysBy('f').length;
+  $('again').textContent = n ? (f === n ? 'Повторить несданные · ' + n : f ? 'Повторить · ' + n : 'Повторить синонимы · ' + n) : 'Ещё раз все слова сессии';
+}
+function again() {
+  const nx = nextKeys(), c = tally();
+  if (nx.length) { S.hist.push({r: S.round, n: c.n, p: c.p, s: c.s, f: c.f}); S.round++; S.q = shuffle(nx.slice()); }
+  else { S.hist = []; S.round = 1; S.q = shuffle(S.all.filter(k => MAP.has(k))); }
+  if (!S.q.length) { dropSession(); toSetup(); return; }
+  S.d = S.q.map(dirFor); S.i = 0; S.rev = false; S.res = {}; S.undo = []; S.done = false;
+  show('vCard'); renderCard(true);
+}
+function resume() {
+  const s = loadSession(); if (!s) { renderSetup(); return; }
+  loadLevel(s.lv).then(() => { rebuildOwn(); S = s; if (S.done) { renderRes(); show('vRes'); } else { show('vCard'); renderCard(true); } }, () => {});
+}
+
+/* ---------- свои слова ---------- */
+function parseOwn(text, l, c) {
+  const out = [], bad = [], names = {'существ': 'n', 'глагол': 'v', 'прилагат': 'a', 'фраз': 'o', 'друг': 'o'};
+  for (const raw of String(text).split(/\r?\n/)) {
+    const line = raw.trim(); if (!line) continue;
+    if (line[0] === '#') {
+      const m = line.match(/(A1|A2|B1|B2|C1)/i); if (m) l = m[1].toUpperCase();
+      const low = line.toLowerCase(); for (const nm in names) if (low.indexOf(nm) >= 0) c = names[nm];
+      continue;
+    }
+    const p = line.split(/\s*\t\s*|\s+[–—-]\s+|\s*=\s*|\s*\|\s*/).map(s => s.trim()).filter(Boolean);
+    if (p.length < 2) { bad.push(line); continue; }
+    out.push({l, c, tr: p[0], ru: p[1], kaa: p.slice(2).join(' ')});
+  }
+  return {out, bad};
+}
+function ownText() {
+  const g = {};
+  for (const w of OWN) (g[w.l + '|' + w.c] = g[w.l + '|' + w.c] || []).push(w);
+  return Object.keys(g).sort().map(k => { const [l, c] = k.split('|'); return `# ${l} · ${CAT[c]}\n` + g[k].map(w => w.tr + ' - ' + w.ru + (w.kaa ? ' - ' + w.kaa : '')).join('\n'); }).join('\n\n');
+}
+function renderOwn() {
+  $('oCount').textContent = OWN.length;
+  if (!OWN.length) { $('oList').innerHTML = '<p class="small">Пока нет своих слов.</p>'; return; }
+  const g = {};
+  OWN.forEach((w, i) => { const k = w.l + ' · ' + CAT[w.c]; (g[k] = g[k] || []).push([w, i]); });
+  $('oList').innerHTML = Object.keys(g).sort().map(k => `<h3 class="oh">${esc(k)} <small>${g[k].length}</small></h3><ul class="wl own">` + g[k].map(([w, i]) => `<li><div><b lang="tr">${esc(w.tr)}</b><span>${esc(w.ru)}${w.kaa ? ' · <i lang="kaa">' + esc(w.kaa) + '</i>' : ''}</span></div><button type="button" class="x" data-del="${i}" aria-label="Удалить ${esc(w.tr)}">×</button></li>`).join('') + '</ul>').join('');
+}
+
+/* ---------- события ---------- */
+$('lvChips').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (b) selectLevel(b.dataset.lv); });
+$('uChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-u]'); if (!b) return;
+  const us = selUnits().slice(); tog(us, Number(b.dataset.u)); CFG.units[CFG.lv] = us; saveCfg(); renderSetup();
+});
+$('uAll').addEventListener('click', () => {
+  const info = INDEX.find(x => x.l === CFG.lv); if (!info) return;
+  const all = info.units.map(x => x[0]).concat(ownWords(CFG.lv).length ? [0] : []);
+  CFG.units[CFG.lv] = selUnits().length >= all.length ? [all[0]] : all; saveCfg(); renderSetup();
+});
+$('catChips').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; tog(CFG.cats, b.dataset.cat); saveCfg(); renderSetup(); });
+$('dirSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; CFG.dir = b.dataset.v; saveCfg(); renderSetup(); });
+$('sizeSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; CFG.size = Number(b.dataset.v); saveCfg(); renderSetup(); });
+for (const id of ['sayQ', 'sayA', 'sayEx']) $(id).addEventListener('change', e => { CFG[id] = e.target.checked; saveCfg(); $('vState').textContent = vStateText(); });
+$('vTr').addEventListener('change', e => { CFG.vtr = e.target.value; saveCfg(); voiceNote(); speak('Merhaba! Bugün hava çok güzel.', 'tr', $('tTr')); });
+$('vRu').addEventListener('change', e => { CFG.vru = e.target.value; saveCfg(); voiceNote(); speak('Привет! Сегодня прекрасная погода.', 'ru', $('tRu')); });
+$('rate').addEventListener('input', e => { CFG.rate = Number(e.target.value) || 1; saveCfg(); $('rateV').textContent = CFG.rate.toFixed(2).replace(/0$/, '') + '×'; $('vState').textContent = vStateText(); });
+$('tTr').addEventListener('click', e => speak('Merhaba! Bugün hava çok güzel.', 'tr', e.currentTarget));
+$('tRu').addEventListener('click', e => speak('Привет! Сегодня прекрасная погода.', 'ru', e.currentTarget));
+$('start').addEventListener('click', () => begin(pool(), CFG.size));
+$('readBtn').addEventListener('click', openRead);
+$('rdBack').addEventListener('click', toSetup);
+$('rdGo').addEventListener('click', () => begin(rdFiltered(), CFG.size));
+$('rdQ').addEventListener('input', () => { clearTimeout(rdTimer); rdTimer = setTimeout(() => { if (rdPlaying) { stopSpeech(); rdPlaying = false; setPlayBtn(); } renderRead(); }, 180); });
+$('rdHide').addEventListener('change', e => {
+  CFG.rdHide = e.target.checked; saveCfg();
+  for (const ul of $('rdList').querySelectorAll('.rl')) ul.classList.toggle('hide', CFG.rdHide);
+  for (const li of $('rdList').querySelectorAll('li.shown')) li.classList.remove('shown');
+});
+$('rdPlay').addEventListener('click', () => { if (rdPlaying) { stopSpeech(); rdPlaying = false; setPlayBtn(); } else playRead(); });
+$('rdList').addEventListener('click', e => {
+  const li = e.target.closest('li[data-k]'); if (!li) return;
+  const w = MAP.get(li.dataset.k); if (!w) return;
+  const sb = e.target.closest('.say');
+  if (sb) {
+    if (sb.dataset.ex === 'tr') speak(w.ex[0], 'tr', sb);
+    else if (sb.dataset.ex === 'ru') speak(w.ex[1], 'ru', sb);
+    else { li.classList.add('shown'); speak(w.tr, 'tr', sb); }
+    return;
+  }
+  if (e.target.closest('.rex')) return;
+  if (li.closest('.rl.hide') && !li.classList.contains('shown')) { li.classList.add('shown'); return; }
+  const ex = li.querySelector('.rex');
+  if (ex) ex.remove(); else li.insertAdjacentHTML('beforeend', exHTML(w));
+});
+$('hardBtn').addEventListener('click', () => begin(hardList(), 0));
+$('ownBtn').addEventListener('click', () => { renderOwn(); $('oMsg').textContent = ''; $('oLvl').value = CFG.lv; show('vOwn'); });
+$('resumeGo').addEventListener('click', resume);
+$('resumeDrop').addEventListener('click', () => { dropSession(); renderSetup(); });
+let rsAt = 0;
+$('resetSt').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (Date.now() - rsAt < 4000) { ST = {}; store.set('stats', ST); rsAt = 0; b.textContent = 'Статистика сброшена'; renderSetup(); return; }
+  rsAt = Date.now(); b.textContent = 'Нажмите ещё раз, чтобы сбросить';
+  setTimeout(() => { if (rsAt && Date.now() - rsAt >= 3900) { rsAt = 0; b.textContent = 'Сбросить статистику'; } }, 4000);
+});
+$('exit').addEventListener('click', () => { persist(); toSetup(); });
+$('undo').addEventListener('click', undo);
+$('reveal').addEventListener('click', reveal);
+$('rate3').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) rate(b.dataset.r); });
+$('tile').addEventListener('click', e => {
+  const b = e.target.closest('.say');
+  if (b) { const ln = b.closest('.ln'), wd = ln && ln.querySelector('.word'); if (wd) speak(wd.textContent, wd.lang, b); return; }
+  if (S && !S.rev) reveal();
+});
+$('exBox').addEventListener('click', e => {
+  const b = e.target.closest('.say'); if (!b || !S) return;
+  const w = MAP.get(S.q[S.i]); if (!w || !w.ex) return;
+  if (b.id === 'exTr') speak(w.ex[0], 'tr', b); else speak(w.ex[1], 'ru', b);
+});
+$('incSyn').addEventListener('change', e => { CFG.syn = e.target.checked; saveCfg(); updAgain(); });
+$('again').addEventListener('click', again);
+$('rUndo').addEventListener('click', undo);
+$('rNew').addEventListener('click', () => { dropSession(); toSetup(); });
+$('rLists').addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) speak(b.dataset.say, 'tr', b); });
+$('oBack').addEventListener('click', toSetup);
+$('oAdd').addEventListener('click', () => {
+  const r = parseOwn($('oText').value, $('oLvl').value, $('oCat').value);
+  let added = 0, dup = 0;
+  const have = new Set(OWN.map(w => w.l + '|' + w.tr.toLowerCase()));
+  for (const w of r.out) { const k = w.l + '|' + w.tr.toLowerCase(); if (have.has(k)) { dup++; continue; } have.add(k); OWN.push(w); added++; }
+  store.set('own', OWN); rebuildOwn();
+  const msg = ['Добавлено: ' + added];
+  if (dup) msg.push('уже были: ' + dup);
+  if (r.bad.length) msg.push('не распознано: ' + r.bad.length + ' (нужен разделитель « - »)');
+  $('oMsg').textContent = r.out.length || r.bad.length ? msg.join(' · ') : 'Вставьте слова в поле выше.';
+  $('oText').value = r.bad.join('\n');
+  renderOwn();
+});
+$('oList').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; OWN.splice(Number(b.dataset.del), 1); store.set('own', OWN); rebuildOwn(); renderOwn(); });
+$('oCopy').addEventListener('click', () => {
+  if (!OWN.length) { $('oMsg').textContent = 'Список пуст.'; return; }
+  const txt = ownText(), fallback = () => { $('oOut').hidden = false; $('oOut').value = txt; try { $('oOut').select(); } catch (e) {} $('oMsg').textContent = 'Скопируйте текст из поля ниже.'; };
+  try { navigator.clipboard.writeText(txt).then(() => { $('oMsg').textContent = 'Список скопирован — можно отправить ученикам.'; }, fallback); } catch (e) { fallback(); }
+});
+document.addEventListener('keydown', e => {
+  if (document.body.dataset.view !== 'vCard' || !S || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  if (t && t.closest && t.closest('input,textarea,select')) return;
+  const onBtn = !!(t && t.closest && t.closest('button')), k = e.key, code = e.code;
+  if ((k === ' ' || k === 'Enter') && !onBtn) { e.preventDefault(); if (!S.rev) reveal(); return; }
+  if (code === 'KeyS') { e.preventDefault(); if (S.rev) revealSpeech(); else { const q = $('qs0'); if (q) q.click(); } return; }
+  if (code === 'KeyZ' || k === 'Backspace') { e.preventDefault(); undo(); return; }
+  if (!S.rev) return;
+  const m = {'1': 'f', '2': 's', '3': 'p', ArrowLeft: 'f', ArrowDown: 's', ArrowRight: 'p'};
+  if (m[k]) { e.preventDefault(); rate(m[k]); }
+});
+
+/* ---------- запуск ---------- */
+$('oCat').innerHTML = CATS.map(c => `<option value="${c}">${CAT[c]}</option>`).join('');
+try { if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({S})); } catch (e) {}
+function boot(data) {
+  if (data && data.S && Array.isArray(data.S.q) && !S) S = data.S;
+  renderSetup(); show('vSetup'); loadV(); setTimeout(loadV, 800);
+  (window.__YI ? Promise.resolve(window.__YI.index) : fetch('data/index.json').then(r => r.json())).then(ix => {
+    INDEX = Array.isArray(ix) ? ix : [];
+    if (!INDEX.find(x => x.l === CFG.lv) && INDEX[0]) CFG.lv = INDEX[0].l;
+    $('oLvl').innerHTML = INDEX.map(x => `<option value="${x.l}">${x.l}</option>`).join('');
+    rebuildOwn(); selectLevel(CFG.lv);
+  }).catch(() => { IXFAIL = true; $('uChips').innerHTML = '<div class="load">Не удалось загрузить словарь. Проверьте интернет и обновите страницу.</div>'; $('start').textContent = 'Нет данных'; });
+}
+try {
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data ? hot.data : {});
+} catch (e) { boot({}); }
+}
+</script>
+</body>
+</html>
