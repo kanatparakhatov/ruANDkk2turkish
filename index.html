@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yeni İstanbul словарь</title>
-<meta name="description" content="Повторение словаря Yeni İstanbul A1–B2: турецкий, русский, каракалпакский — карточки с озвучкой и примерами.">
+<meta name="description" content="Повторение словаря Yeni İstanbul A1–B2: турецкий, русский, каракалпакский, узбекский — карточки с озвучкой и примерами.">
 <meta name="author" content="Парахатов Канат">
 <meta name="theme-color" content="#1d49b8">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -62,6 +62,7 @@ body[data-view=vCard] .emb{width:36px;height:36px}
 .seg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .seg button{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:15px;cursor:pointer;white-space:nowrap;padding:0 4px}
+.seg button.wrap{white-space:normal;line-height:1.15;font-size:14px}
 .chip.on,.pill.on,.uchip.on,.seg button.on{background:var(--cobB);border-color:var(--cobB);color:#fff}
 .chip.on small,.pill.on small,.uchip.on small{color:#fff;opacity:.85}
 .vbox{border:1.5px solid var(--line);border-radius:14px;padding:0 14px}
@@ -189,6 +190,7 @@ select{min-height:44px;flex:1;width:100%}
 .rw .t{display:block;font-size:19px;font-weight:600;line-height:1.25}
 .rw .r{display:block;font-size:15px}
 .rw .q{display:block;font-size:15px;color:var(--tq)}
+.rw .u{display:block;font-size:15px;color:var(--warn)}
 .rl.hide li:not(.shown) .t{filter:blur(7px);user-select:none;-webkit-user-select:none}
 .rex{grid-column:2;background:var(--soft);border-radius:12px;padding:4px 10px;margin-top:4px;cursor:default}
 .rex p{margin:0;padding:5px 0;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px;border-top:1px solid var(--line)}
@@ -209,7 +211,7 @@ select{min-height:44px;flex:1;width:100%}
 </svg>
 
 <header class="hdr">
-  <div><h1>Yeni İstanbul</h1><p>Словарь по юнитам · турецкий · русский · qaraqalpaqsha</p></div>
+  <div><h1>Yeni İstanbul</h1><p>Словарь по юнитам · TR · RU · QQ · UZ</p></div>
   <svg class="emb" aria-hidden="true" focusable="false"><use href="#ros"/></svg>
 </header>
 
@@ -222,6 +224,9 @@ select{min-height:44px;flex:1;width:100%}
   <div class="grp"><div class="lbl">Уровень</div><div class="chips" id="lvChips"></div></div>
   <div class="grp"><div class="lbl"><span>Юниты</span><button type="button" id="uAll">Выбрать все</button></div><div class="uchips" id="uChips"><div class="load">Загружаю словарь…</div></div></div>
   <div class="grp"><div class="lbl">Раздел</div><div class="pills" id="catChips"></div></div>
+  <div class="grp"><div class="lbl">Языки перевода</div>
+    <div class="seg c3" id="lngSeg"><button type="button" data-v="rq">RU + QQ</button><button type="button" data-v="qu">QQ + UZ</button><button type="button" data-v="all">RU+QQ+UZ</button></div>
+  </div>
   <div class="grp"><div class="lbl">Вопрос → ответ</div>
     <div class="seg c3" id="dirSeg"><button type="button" data-v="ru">RU+QQ → TR</button><button type="button" data-v="tr">TR → RU+QQ</button><button type="button" data-v="mix">Вперемешку</button></div>
   </div>
@@ -295,7 +300,7 @@ select{min-height:44px;flex:1;width:100%}
   <div class="top"><button type="button" class="gh sm" id="rdBack">Назад</button><b>Подготовка</b><span style="width:60px"></span></div>
   <p class="small" id="rdSub" style="margin-top:0"></p>
   <div class="rdbar">
-    <input type="search" id="rdQ" placeholder="Поиск: türkçe, русский, qaraqalpaqsha" aria-label="Поиск по словарю" autocomplete="off">
+    <input type="search" id="rdQ" placeholder="Поиск: TR · RU · QQ · UZ" aria-label="Поиск по словарю" autocomplete="off">
     <div class="rdrow"><label class="tg"><input type="checkbox" id="rdHide"> Прятать турецкий</label><button type="button" class="gh sm" id="rdPlay">Слушать подряд</button></div>
   </div>
   <div id="rdList"></div>
@@ -321,7 +326,7 @@ select{min-height:44px;flex:1;width:100%}
 const CATS = ['n', 'v', 'a', 'o'];
 const CAT = {n: 'Существительные', v: 'Глаголы', a: 'Прилагательные', o: 'Фразы и другое'};
 const CAT1 = {n: 'существительное', v: 'глагол', a: 'прилагательное', x: 'выражение', o: 'другое'};
-const LANG = {tr: 'Türkçe', ru: 'Русский', kaa: 'Qaraqalpaqsha'};
+const LANG = {tr: 'Türkçe', ru: 'Русский', kaa: 'Qaraqalpaqsha', uz: 'Oʻzbekcha'};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 const hl = s => esc(s).replace(/\{([^{}]+)\}/g, '<mark>$1</mark>');
@@ -352,6 +357,12 @@ const CFG = Object.assign({lv: 'A1', units: {}, cats: ['n', 'v', 'a', 'o'], dir:
 if (!CFG.units || typeof CFG.units !== 'object') CFG.units = {};
 CFG.cats = (Array.isArray(CFG.cats) ? CFG.cats : []).filter(c => CATS.includes(c));
 if (!['tr', 'ru', 'mix'].includes(CFG.dir)) CFG.dir = 'ru';
+if (!['rq', 'qu', 'all'].includes(CFG.langs)) CFG.langs = 'rq';
+const LSETS = {rq: ['ru', 'kaa'], qu: ['kaa', 'uz'], all: ['ru', 'kaa', 'uz']}, LTAG = {ru: 'RU', kaa: 'QQ', uz: 'UZ'};
+function tlangs() { return LSETS[CFG.langs] || LSETS.rq; }
+function tlabel() { return tlangs().map(l => LTAG[l]).join('+'); }
+function trans(w) { const r = tlangs().filter(l => w[l]).map(l => ({t: w[l], lang: l})); return r.length ? r : [{t: w.ru, lang: 'ru'}]; }
+const SPEAK = l => l === 'tr' || l === 'ru';
 if (![10, 20, 30, 0].includes(CFG.size)) CFG.size = 20;
 CFG.rate = Math.min(1.2, Math.max(0.7, Number(CFG.rate) || 1));
 const saveCfg = () => store.set('cfg', CFG);
@@ -494,7 +505,10 @@ function renderSetup() {
   }
   const lw = levelWords(CFG.lv).filter(w => us.includes(w.u));
   $('catChips').innerHTML = CATS.map(c => { const on = CFG.cats.includes(c), n = lw.filter(w => catOf(w.c) === c).length; return `<button type="button" class="pill${on ? ' on' : ''}" data-cat="${c}" aria-pressed="${on}">${CAT[c]}<small>${loaded ? n : '…'}</small></button>`; }).join('');
-  setSeg('dirSeg', CFG.dir); setSeg('sizeSeg', String(CFG.size));
+  const tl = tlabel(), db = $('dirSeg').querySelectorAll('button');
+  db[0].textContent = tl + ' → TR'; db[1].textContent = 'TR → ' + tl;
+  db[0].classList.toggle('wrap', tl.length > 5); db[1].classList.toggle('wrap', tl.length > 5);
+  setSeg('lngSeg', CFG.langs); setSeg('dirSeg', CFG.dir); setSeg('sizeSeg', String(CFG.size));
   const n = pool().length, k = CFG.size ? Math.min(CFG.size, n) : n;
   $('start').disabled = !loaded || !k;
   $('start').innerHTML = !loaded ? 'Загрузка…' : k ? 'Сдача словаря<small>' + words(k) + '</small>' : 'Сдача<small>выберите юнит и раздел</small>';
@@ -518,7 +532,7 @@ function toSetup() { renderSetup(); show('vSetup'); }
 /* ---------- подготовка: чтение словаря ---------- */
 let RD = [], rdPlaying = false, rdTimer = 0;
 const pause = ms => new Promise(r => setTimeout(r, ms));
-const fold = s => String(s).toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
+const fold = s => String(s).toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').replace(/[ʻʼ'‘’`]/g, '');
 function setPlayBtn() { const b = $('rdPlay'); if (b) b.textContent = rdPlaying ? 'Стоп' : 'Слушать подряд'; }
 function unitsLabel(us) {
   const a = us.filter(u => u > 0).sort((x, y) => x - y);
@@ -534,14 +548,14 @@ function openRead() {
 }
 function rdFiltered() {
   const q = fold($('rdQ').value.trim());
-  return q ? RD.filter(w => fold(w.tr + ' ' + w.ru + ' ' + w.kaa).indexOf(q) >= 0) : RD;
+  return q ? RD.filter(w => fold(w.tr + ' ' + w.ru + ' ' + w.kaa + ' ' + (w.uz || '')).indexOf(q) >= 0) : RD;
 }
 function renderRead() {
   const list = rdFiltered(), groups = new Map();
   for (const w of list) { if (!groups.has(w.u)) groups.set(w.u, []); groups.get(w.u).push(w); }
   let h = '';
   for (const [u, ws] of groups) {
-    h += `<h3 class="uh">${u ? 'Юнит ' + u : 'Свои слова'} · ${ws.length}</h3><ul class="rl${CFG.rdHide ? ' hide' : ''}">` + ws.map(w => `<li data-k="${esc(w.k)}"><button type="button" class="say" aria-label="Произнести ${esc(w.tr)}"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button><div class="rw"><b class="t" lang="tr">${esc(w.tr)}</b><span class="r">${esc(w.ru)}</span>${w.kaa ? `<span class="q" lang="kaa">${esc(w.kaa)}</span>` : ''}</div></li>`).join('') + '</ul>';
+    h += `<h3 class="uh">${u ? 'Юнит ' + u : 'Свои слова'} · ${ws.length}</h3><ul class="rl${CFG.rdHide ? ' hide' : ''}">` + ws.map(w => `<li data-k="${esc(w.k)}"><button type="button" class="say" aria-label="Произнести ${esc(w.tr)}"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button><div class="rw"><b class="t" lang="tr">${esc(w.tr)}</b>${trans(w).map(x => `<span class="${x.lang === 'ru' ? 'r' : x.lang === 'kaa' ? 'q' : 'u'}" lang="${x.lang}">${esc(x.t)}</span>`).join('')}</div></li>`).join('') + '</ul>';
   }
   $('rdList').innerHTML = h || '<p class="load">Ничего не найдено.</p>';
   const n = CFG.size ? Math.min(CFG.size, list.length) : list.length;
@@ -563,15 +577,15 @@ async function playRead() {
     if (prev) prev.classList.remove('now');
     li.classList.add('now'); prev = li;
     try { li.scrollIntoView({block: 'center', behavior: 'smooth'}); } catch (e) {}
+    const tx = trans(w).find(x => SPEAK(x.lang));
     if (CFG.rdHide && !li.classList.contains('shown')) {
-      await speakOne({text: w.ru, lang: 'ru'}, my); if (my !== tok) break;
+      if (tx) { await speakOne({text: tx.t, lang: tx.lang}, my); if (my !== tok) break; }
       await pause(1600); if (my !== tok) break;
       li.classList.add('shown');
       await speakOne({text: w.tr, lang: 'tr', btn: li.querySelector('.say')}, my);
     } else {
       await speakOne({text: w.tr, lang: 'tr', btn: li.querySelector('.say')}, my); if (my !== tok) break;
-      await pause(300);
-      await speakOne({text: w.ru, lang: 'ru'}, my);
+      if (tx) { await pause(300); await speakOne({text: tx.t, lang: tx.lang}, my); }
     }
     if (my !== tok) break;
     await pause(700);
@@ -596,11 +610,11 @@ function begin(list, limit) {
 }
 function sizeCls(t) { return t.length > 22 ? ' xl' : t.length > 12 ? ' l' : ''; }
 function lineHTML(x, id, sub) {
-  return `<div class="ln${sub ? ' sub' : ''}"><div class="lh"><span class="lang">${LANG[x.lang]}</span>${x.lang !== 'kaa' ? `<button type="button" class="say" id="${id}" aria-label="Произнести"><svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button>` : ''}</div><div class="word${sizeCls(x.t)}" lang="${x.lang}">${esc(x.t)}</div></div>`;
+  return `<div class="ln${sub ? ' sub' : ''}"><div class="lh"><span class="lang">${LANG[x.lang]}</span>${SPEAK(x.lang) ? `<button type="button" class="say" id="${id}" aria-label="Произнести"><svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button>` : ''}</div><div class="word${sizeCls(x.t)}" lang="${x.lang}">${esc(x.t)}</div></div>`;
 }
 function parts(w, d) {
   const tr = [{t: w.tr, lang: 'tr'}];
-  const rk = [{t: w.ru, lang: 'ru'}].concat(w.kaa ? [{t: w.kaa, lang: 'kaa'}] : []);
+  const rk = trans(w);
   return d === 'tr' ? {q: tr, a: rk} : {q: rk, a: tr};
 }
 function renderCard(say) {
@@ -616,18 +630,18 @@ function renderCard(say) {
   const ex = w.ex && w.ex.length === 3 && w.ex[0] ? w.ex : null;
   $('exBox').innerHTML = ex ? '<div class="exh">Пример</div>' +
     `<p class="exl"><span class="tag">TR</span><span class="ext" lang="tr">${hl(ex[0])}</span><button type="button" class="say" id="exTr" aria-label="Произнести пример"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button></p>` +
-    `<p class="exl"><span class="tag">RU</span><span class="ext" lang="ru">${hl(ex[1])}</span><button type="button" class="say" id="exRu" aria-label="Произнести перевод примера"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button></p>` +
+    (tlangs().includes('ru') ? `<p class="exl"><span class="tag">RU</span><span class="ext" lang="ru">${hl(ex[1])}</span><button type="button" class="say" id="exRu" aria-label="Произнести перевод примера"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button></p>` : '') +
     (ex[2] ? `<p class="exl nos"><span class="tag">QQ</span><span class="ext" lang="kaa">${hl(ex[2])}</span></p>` : '') : '';
   $('aBox').hidden = !S.rev; $('exBox').hidden = !S.rev || !ex;
   $('reveal').hidden = S.rev; $('rate3').hidden = !S.rev;
   $('tile').classList.toggle('rev', S.rev);
   $('undo').disabled = !S.undo.length;
   persist();
-  if (say && !S.rev && CFG.sayQ) speak(P.q[0].t, P.q[0].lang, $('qs0'));
+  if (say && !S.rev && CFG.sayQ) { const i = P.q.findIndex(x => SPEAK(x.lang)); if (i >= 0) speak(P.q[i].t, P.q[i].lang, $('qs' + i)); }
 }
 function revealSpeech() {
   const w = MAP.get(S.q[S.i]), P = parts(w, S.d[S.i] || 'ru'), seq = [];
-  if (CFG.sayA) seq.push({text: P.a[0].t, lang: P.a[0].lang, btn: $('as0')});
+  if (CFG.sayA) { const i = P.a.findIndex(x => SPEAK(x.lang)); if (i >= 0) seq.push({text: P.a[i].t, lang: P.a[i].lang, btn: $('as' + i)}); }
   if (CFG.sayEx && w.ex && w.ex[0]) seq.push({text: w.ex[0], lang: 'tr', btn: $('exTr')});
   if (seq.length) speakSeq(seq); else stopSpeech();
 }
@@ -658,7 +672,7 @@ function keysBy(r) { return S.q.filter(k => MAP.has(k) && S.res[k] === r); }
 function nextKeys() { return S.q.filter(k => MAP.has(k) && (S.res[k] === 'f' || (CFG.syn && S.res[k] === 's'))); }
 function endRound() { S.done = true; persist(); renderRes(); show('vRes'); }
 function wordRows(keys) {
-  return keys.map(k => { const w = MAP.get(k); return `<li><button type="button" class="say" data-say="${esc(w.tr)}" aria-label="Произнести ${esc(w.tr)}"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button><div><b lang="tr">${esc(w.tr)}</b><span>${esc(w.ru)}${w.kaa ? ' · <i lang="kaa">' + esc(w.kaa) + '</i>' : ''}</span></div></li>`; }).join('');
+  return keys.map(k => { const w = MAP.get(k); return `<li><button type="button" class="say" data-say="${esc(w.tr)}" aria-label="Произнести ${esc(w.tr)}"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button><div><b lang="tr">${esc(w.tr)}</b><span>${trans(w).map(x => x.lang === 'ru' ? esc(x.t) : '<i lang="' + x.lang + '">' + esc(x.t) + '</i>').join(' · ')}</span></div></li>`; }).join('');
 }
 function renderRes() {
   const c = tally(), fk = keysBy('f'), sk = keysBy('s');
@@ -736,6 +750,7 @@ $('uAll').addEventListener('click', () => {
   CFG.units[CFG.lv] = selUnits().length >= all.length ? [all[0]] : all; saveCfg(); renderSetup();
 });
 $('catChips').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; tog(CFG.cats, b.dataset.cat); saveCfg(); renderSetup(); });
+$('lngSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; CFG.langs = b.dataset.v; saveCfg(); renderSetup(); });
 $('dirSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; CFG.dir = b.dataset.v; saveCfg(); renderSetup(); });
 $('sizeSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; CFG.size = Number(b.dataset.v); saveCfg(); renderSetup(); });
 for (const id of ['sayQ', 'sayA', 'sayEx']) $(id).addEventListener('change', e => { CFG[id] = e.target.checked; saveCfg(); $('vState').textContent = vStateText(); });
