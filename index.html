@@ -435,7 +435,7 @@ function hardList() { return levelWords(CFG.lv).filter(w => { const s = ST[w.k];
 
 /* ---------- голос ---------- */
 const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
-let VO = [], T = null, tok = 0, curBtn = null;
+let VO = [], T = null, TL = null, tok = 0, curBtn = null;
 const BAD = /eloquence|compact|reed|rocko|shelley|grandma|grandpa|sandy|flo\b|eddy|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|fred|kathy/i;
 function voicesFor(lang) { return VO.filter(v => String(v.lang || '').toLowerCase().replace('_', '-').indexOf(lang) === 0); }
 function score(v) {
@@ -449,25 +449,26 @@ function score(v) {
   return s;
 }
 function bestVoice(lang) { const L = voicesFor(lang); return L.length ? L.slice().sort((a, b) => score(b) - score(a))[0] : null; }
+function tOK(lang) { return !!T && (!TL || TL.has(lang)); }
 function chosen(lang) {
   const want = CFG['v' + lang];
   if (want === 'claude' && T) return 'claude';
   if (want && want !== 'claude') { const v = voicesFor(lang).find(x => x.voiceURI === want || x.name === want); if (v) return v; }
-  if (T) return 'claude';
+  if (tOK(lang)) return 'claude';
   return bestVoice(lang) || null;
 }
 function loadV() { try { VO = synth ? (synth.getVoices() || []) : []; } catch (e) { VO = []; } fillVoiceSel(); voiceNote(); }
 if (synth) { try { synth.addEventListener('voiceschanged', loadV); } catch (e) { try { synth.onvoiceschanged = loadV; } catch (e2) {} } }
 try {
   const p = window.claude && typeof window.claude.use === 'function' ? window.claude.use('tts') : null;
-  if (p && typeof p.then === 'function') p.then(t => { T = t || null; fillVoiceSel(); voiceNote(); }, () => {});
+  if (p && typeof p.then === 'function') p.then(t => { T = t || null; fillVoiceSel(); voiceNote(); if (T && typeof T.languages === 'function') Promise.resolve().then(() => T.languages()).then(a => { if (Array.isArray(a) && a.length) { TL = new Set(a.map(x => String(x).toLowerCase().split('-')[0])); fillVoiceSel(); voiceNote(); } }, () => {}); }, () => {});
 } catch (e) {}
 function fillVoiceSel() {
   for (const lang of ['tr', 'ru']) {
     const sel = $('v' + lang[0].toUpperCase() + lang[1]); if (!sel) continue;
     const L = voicesFor(lang).slice().sort((a, b) => score(b) - score(a));
     const b = L[0];
-    let h = `<option value="">${ui('vAuto')}${T ? ': ' + ui('vClaudeLow') : b ? ': ' + esc(b.name) : ''}</option>`;
+    let h = `<option value="">${ui('vAuto')}${tOK(lang) ? ': ' + ui('vClaudeLow') : b ? ': ' + esc(b.name) : ''}</option>`;
     if (T) h += '<option value="claude">' + ui('vClaude') + '</option>';
     h += L.map(v => `<option value="${esc(v.voiceURI || v.name)}">${esc(v.name)}${v.localService === false ? ' · ' + ui('vOnline') : ''}</option>`).join('');
     sel.innerHTML = h;
@@ -482,24 +483,34 @@ function speakOne(it, my) {
   return new Promise(res => {
     const text = cleanSay(it.text); if (!text || my !== tok) return res();
     const v = chosen(it.lang);
-    const done = () => { clearTimeout(to); if (my === tok && curBtn === it.btn) unmark(); res(); };
-    const to = setTimeout(done, 4000 + text.length * 180);
+    let fin = false, to = 0;
+    const done = () => { if (fin) return; fin = true; clearTimeout(to); if (my === tok && curBtn === it.btn) unmark(); res(); };
+    const arm = ms => { clearTimeout(to); to = setTimeout(done, ms + text.length * 180); };
+    arm(v === 'claude' ? 9000 : 4000);
     if (my === tok) { unmark(); if (it.btn) { curBtn = it.btn; it.btn.classList.add('on'); } }
+    const web = w => {
+      if (!synth) return done();
+      try {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = it.lang === 'tr' ? 'tr-TR' : 'ru-RU';
+        if (w) u.voice = w;
+        u.rate = CFG.rate; u.pitch = 1;
+        u.onend = u.onerror = done;
+        window.__yiU = u;
+        if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(() => { if (my === tok) { try { synth.speak(u); } catch (e) { done(); } } else done(); }, 90); }
+        else synth.speak(u);
+      } catch (e) { done(); }
+    };
     if (v === 'claude') {
-      Promise.resolve().then(() => T.speak(text, {language: it.lang, rate: Math.min(1.5, Math.max(0.7, CFG.rate))})).then(done, done);
+      Promise.resolve().then(() => T.speak(text, {language: it.lang, rate: Math.min(1.5, Math.max(0.7, CFG.rate))})).then(done, err => {
+        const c = err && err.code;
+        if (fin || my !== tok || /^(stopped|busy|not_granted|no_gesture)$/.test(c)) return done();
+        if (c === 'unavailable') { T = null; fillVoiceSel(); voiceNote(); }
+        arm(4000); web(bestVoice(it.lang));
+      });
       return;
     }
-    if (!synth) return done();
-    try {
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = it.lang === 'tr' ? 'tr-TR' : 'ru-RU';
-      if (v) u.voice = v;
-      u.rate = CFG.rate; u.pitch = 1;
-      u.onend = u.onerror = done;
-      window.__yiU = u;
-      if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(() => { if (my === tok) { try { synth.speak(u); } catch (e) { done(); } } else done(); }, 90); }
-      else synth.speak(u);
-    } catch (e) { done(); }
+    web(v);
   });
 }
 async function speakSeq(items) {
@@ -802,7 +813,7 @@ $('lngChips').addEventListener('click', e => { const b = e.target.closest('[data
 $('uiBtn').addEventListener('click', e => { e.stopPropagation(); uiPickOpen($('uiList').hidden); });
 $('uiList').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; uiPickOpen(false); if (b.dataset.v === CFG.ui) return; CFG.ui = b.dataset.v; if (!CFG.lsx) CFG.tl = CFG.ui === 'ru' ? ['ru', 'kaa'] : ['kaa', 'uz']; saveCfg(); applyI18n(); fillVoiceSel(); voiceNote(); renderSetup(); });
 document.addEventListener('click', e => { if (!$('uiList').hidden && !e.target.closest('#uiPick')) uiPickOpen(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('uiList').hidden) uiPickOpen(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('uiList').hidden) { e.preventDefault(); uiPickOpen(false); } });
 $('dirSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; CFG.dir = b.dataset.v; saveCfg(); renderSetup(); });
 $('sizeSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; CFG.size = Number(b.dataset.v); saveCfg(); renderSetup(); });
 for (const id of ['sayQ', 'sayA', 'sayEx']) $(id).addEventListener('change', e => { CFG[id] = e.target.checked; saveCfg(); $('vState').textContent = vStateText(); });
