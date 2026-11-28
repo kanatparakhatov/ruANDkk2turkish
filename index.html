@@ -62,6 +62,9 @@ body[data-view=vCard] .emb{width:36px;height:36px}
 .seg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .seg button{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:15px;cursor:pointer;white-space:nowrap;padding:0 4px}
+.uil{display:flex;gap:6px;margin:0 0 16px}
+.uil button{flex:1 1 0;min-width:0;min-height:40px;padding:0 6px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uil button.on{background:var(--cobB);border-color:var(--cobB);color:#fff}
 .seg button.wrap{white-space:normal;line-height:1.15;font-size:14px}
 .chip.on,.pill.on,.uchip.on,.seg button.on{background:var(--cobB);border-color:var(--cobB);color:#fff}
 .chip.on small,.pill.on small,.uchip.on small{color:#fff;opacity:.85}
@@ -211,54 +214,55 @@ select{min-height:44px;flex:1;width:100%}
 </svg>
 
 <header class="hdr">
-  <div><h1>Yeni İstanbul</h1><p>Словарь по юнитам · TR · RU · QQ · UZ</p></div>
+  <div><h1>Yeni İstanbul</h1><p data-i18n="sub">Словарь по юнитам · TR · RU · QQ · UZ</p></div>
   <svg class="emb" aria-hidden="true" focusable="false"><use href="#ros"/></svg>
 </header>
 
 <main class="panel">
 <section id="vSetup">
+  <div class="uil" id="uiSeg" role="group" data-i18n-aria="uiLang" aria-label="Язык интерфейса"><button type="button" data-v="ru" lang="ru">Русский</button><button type="button" data-v="kaa" lang="kaa">Qaraqalpaqsha</button><button type="button" data-v="uz" lang="uz">Oʻzbekcha</button></div>
   <div class="resume" id="resume" hidden>
     <p id="resumeT"></p>
-    <div class="row"><button type="button" class="pri" id="resumeGo">Продолжить</button><button type="button" class="gh" id="resumeDrop">Сбросить</button></div>
+    <div class="row"><button type="button" class="pri" id="resumeGo" data-i18n="resumeGo">Продолжить</button><button type="button" class="gh" id="resumeDrop" data-i18n="resumeDrop">Сбросить</button></div>
   </div>
-  <div class="grp"><div class="lbl">Уровень</div><div class="chips" id="lvChips"></div></div>
-  <div class="grp"><div class="lbl"><span>Юниты</span><button type="button" id="uAll">Выбрать все</button></div><div class="uchips" id="uChips"><div class="load">Загружаю словарь…</div></div></div>
-  <div class="grp"><div class="lbl">Раздел</div><div class="pills" id="catChips"></div></div>
-  <div class="grp"><div class="lbl">Языки перевода</div>
-    <div class="seg c3" id="lngSeg"><button type="button" data-v="rq">RU + QQ</button><button type="button" data-v="qu">QQ + UZ</button><button type="button" data-v="all">RU+QQ+UZ</button></div>
+  <div class="grp"><div class="lbl" data-i18n="level">Уровень</div><div class="chips" id="lvChips"></div></div>
+  <div class="grp"><div class="lbl"><span data-i18n="units">Юниты</span><button type="button" id="uAll" data-i18n="selAll">Выбрать все</button></div><div class="uchips" id="uChips"><div class="load" data-i18n="loading">Загружаю словарь…</div></div></div>
+  <div class="grp"><div class="lbl" data-i18n="cat">Раздел</div><div class="pills" id="catChips"></div></div>
+  <div class="grp"><div class="lbl" data-i18n="qa">Вопрос → ответ</div>
+    <div class="seg c3" id="dirSeg"><button type="button" data-v="ru">RU+QQ → TR</button><button type="button" data-v="tr">TR → RU+QQ</button><button type="button" data-v="mix" data-i18n="mix">Вперемешку</button></div>
   </div>
-  <div class="grp"><div class="lbl">Вопрос → ответ</div>
-    <div class="seg c3" id="dirSeg"><button type="button" data-v="ru">RU+QQ → TR</button><button type="button" data-v="tr">TR → RU+QQ</button><button type="button" data-v="mix">Вперемешку</button></div>
+  <div class="grp"><div class="lbl" id="lngLbl">Языки перевода</div>
+    <div class="pills" id="lngChips"><button type="button" class="pill" data-l="ru" lang="ru">Русский</button><button type="button" class="pill" data-l="kaa" lang="kaa">Qaraqalpaqsha</button><button type="button" class="pill" data-l="uz" lang="uz">Oʻzbekcha</button></div>
   </div>
-  <div class="grp"><div class="lbl">Слов в круге</div>
-    <div class="seg c4" id="sizeSeg"><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button><button type="button" data-v="30">30</button><button type="button" data-v="0">Все</button></div>
+  <div class="grp"><div class="lbl" data-i18n="size">Слов в круге</div>
+    <div class="seg c4" id="sizeSeg"><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button><button type="button" data-v="30">30</button><button type="button" data-v="0" data-i18n="all">Все</button></div>
   </div>
   <details class="grp vbox" id="vbox">
-    <summary>Озвучка <span id="vState"></span></summary>
+    <summary><span data-i18n="voice">Озвучка</span> <span id="vState"></span></summary>
     <div class="vin">
-      <label class="tg"><input type="checkbox" id="sayQ"> Читать вопрос вслух</label>
-      <label class="tg"><input type="checkbox" id="sayA"> Читать ответ после «Показать ответ»</label>
-      <label class="tg"><input type="checkbox" id="sayEx"> Читать турецкий пример после ответа</label>
-      <label class="vsel" for="vTr">Турецкий голос<select id="vTr"></select></label>
-      <label class="vsel" for="vRu">Русский голос<select id="vRu"></select></label>
-      <div><label class="rg" for="rate">Скорость речи <output id="rateV">1.0×</output></label><input type="range" id="rate" min="0.7" max="1.2" step="0.05" value="1"></div>
-      <div class="row"><button type="button" class="gh" id="tTr">Проверить: Merhaba!</button><button type="button" class="gh" id="tRu">Проверить: Привет!</button></div>
+      <label class="tg"><input type="checkbox" id="sayQ"> <span data-i18n="sayQ">Читать вопрос вслух</span></label>
+      <label class="tg"><input type="checkbox" id="sayA"> <span data-i18n="sayA">Читать ответ после «Показать ответ»</span></label>
+      <label class="tg"><input type="checkbox" id="sayEx"> <span data-i18n="sayEx">Читать турецкий пример после ответа</span></label>
+      <label class="vsel" for="vTr"><span data-i18n="vTr">Турецкий голос</span><select id="vTr"></select></label>
+      <label class="vsel" for="vRu" id="vRuWrap"><span data-i18n="vRu">Русский голос</span><select id="vRu"></select></label>
+      <div><label class="rg" for="rate"><span data-i18n="rate">Скорость речи</span> <output id="rateV">1.0×</output></label><input type="range" id="rate" min="0.7" max="1.2" step="0.05" value="1"></div>
+      <div class="row"><button type="button" class="gh" id="tTr" data-i18n="tTr">Проверить: Merhaba!</button><button type="button" class="gh" id="tRu" data-i18n="tRu">Проверить: Привет!</button></div>
       <p class="note" id="vNote"></p>
-      <p class="small" style="margin:0">Голос зависит от устройства. Самые живые: на компьютере — браузер Microsoft Edge (голоса «Online (Natural)»); на iPhone — Настройки → Универсальный доступ → Устный контент → Голоса → скачайте турецкий голос «улучшенный»; на Android — Настройки → Синтез речи → Google → скачайте турецкий. Для каракалпакского языка голосов нет, он только показывается.</p>
+      <p class="small" style="margin:0" data-i18n="vHelp"></p>
     </div>
   </details>
   <div class="go go2"><button type="button" class="big alt" id="readBtn" disabled>Подготовка<small id="readN">…</small></button><button type="button" class="big" id="start" disabled>Загрузка…</button></div>
-  <div class="row2"><button type="button" class="gh" id="hardBtn">Трудные слова<b id="hardN">0</b></button><button type="button" class="gh" id="ownBtn">Свои слова<b id="ownN">0</b></button></div>
-  <p class="small">Слова и каракалпакский перевод — из словаря UMU Mektebi к учебнику Yeni İstanbul. Русский перевод и примеры составлены с помощью ИИ: в них возможны неточности. Прогресс хранится в этом браузере.</p>
-  <button type="button" class="link" id="resetSt">Сбросить статистику</button>
-  <div class="foot">Автор: <b>Парахатов Канат</b><br>Telegram: <a href="https://t.me/kanat_parakhatov" target="_blank" rel="noopener">@kanat_parakhatov</a></div>
+  <div class="row2"><button type="button" class="gh" id="hardBtn"><span data-i18n="hard">Трудные слова</span><b id="hardN">0</b></button><button type="button" class="gh" id="ownBtn"><span data-i18n="own">Свои слова</span><b id="ownN">0</b></button></div>
+  <p class="small" data-i18n="note"></p>
+  <button type="button" class="link" id="resetSt" data-i18n="resetSt">Сбросить статистику</button>
+  <div class="foot"><span data-i18n="author">Автор:</span> <b data-i18n="authorName">Парахатов Канат</b><br>Telegram: <a href="https://t.me/kanat_parakhatov" target="_blank" rel="noopener">@kanat_parakhatov</a></div>
 </section>
 
 <section id="vCard" hidden>
   <div class="top">
-    <button type="button" class="gh sm" id="exit">Выйти</button>
+    <button type="button" class="gh sm" id="exit" data-i18n="exit">Выйти</button>
     <div class="cnt" aria-live="polite"><b id="pRound">Круг 1</b> · <span id="pCount">1 / 20</span></div>
-    <button type="button" class="gh sm" id="undo">Отменить</button>
+    <button type="button" class="gh sm" id="undo" data-i18n="undo">Отменить</button>
   </div>
   <div class="prog"><i id="pFill"></i></div>
   <article class="tile" id="tile">
@@ -272,11 +276,11 @@ select{min-height:44px;flex:1;width:100%}
   </article>
   <div class="ex" id="exBox" hidden></div>
   <div class="acts">
-    <button type="button" class="big" id="reveal">Показать ответ<kbd>пробел</kbd></button>
+    <button type="button" class="big" id="reveal"><span data-i18n="reveal">Показать ответ</span><kbd data-i18n="space">пробел</kbd></button>
     <div class="r3" id="rate3" hidden>
-      <button type="button" class="f" data-r="f">Не сдал<kbd>1</kbd></button>
-      <button type="button" class="s" data-r="s">Синоним<kbd>2</kbd></button>
-      <button type="button" class="p" data-r="p">Сдал<kbd>3</kbd></button>
+      <button type="button" class="f" data-r="f"><span data-i18n="bF">Не сдал</span><kbd>1</kbd></button>
+      <button type="button" class="s" data-r="s"><span data-i18n="bS">Синоним</span><kbd>2</kbd></button>
+      <button type="button" class="p" data-r="p"><span data-i18n="bP">Сдал</span><kbd>3</kbd></button>
     </div>
   </div>
 </section>
@@ -285,11 +289,11 @@ select{min-height:44px;flex:1;width:100%}
   <h2 class="h2" id="rTitle"></h2>
   <p class="lead" id="rLead" hidden></p>
   <div class="sbar" id="rBar"></div>
-  <div class="figs"><div class="p"><b id="rP">0</b><span>сдал</span></div><div class="s"><b id="rS">0</b><span>синоним</span></div><div class="f"><b id="rF">0</b><span>не сдал</span></div></div>
+  <div class="figs"><div class="p"><b id="rP">0</b><span data-i18n="figP">сдал</span></div><div class="s"><b id="rS">0</b><span data-i18n="figS">синоним</span></div><div class="f"><b id="rF">0</b><span data-i18n="figF">не сдал</span></div></div>
   <div class="acts st">
-    <label class="tg" id="synWrap"><input type="checkbox" id="incSyn"> Повторить и слова-синонимы</label>
+    <label class="tg" id="synWrap"><input type="checkbox" id="incSyn"> <span data-i18n="incSyn">Повторить и слова-синонимы</span></label>
     <button type="button" class="big" id="again"></button>
-    <div class="row2"><button type="button" class="gh" id="rUndo">Отменить отметку</button><button type="button" class="gh" id="rNew">Новая сессия</button></div>
+    <div class="row2"><button type="button" class="gh" id="rUndo" data-i18n="rUndo">Отменить отметку</button><button type="button" class="gh" id="rNew" data-i18n="rNew">Новая сессия</button></div>
   </div>
   <div id="rHist"></div>
   <div id="rLists"></div>
@@ -297,26 +301,26 @@ select{min-height:44px;flex:1;width:100%}
 </section>
 
 <section id="vRead" hidden>
-  <div class="top"><button type="button" class="gh sm" id="rdBack">Назад</button><b>Подготовка</b><span style="width:60px"></span></div>
+  <div class="top"><button type="button" class="gh sm" id="rdBack" data-i18n="back">Назад</button><b data-i18n="read">Подготовка</b><span style="width:60px"></span></div>
   <p class="small" id="rdSub" style="margin-top:0"></p>
   <div class="rdbar">
-    <input type="search" id="rdQ" placeholder="Поиск: TR · RU · QQ · UZ" aria-label="Поиск по словарю" autocomplete="off">
-    <div class="rdrow"><label class="tg"><input type="checkbox" id="rdHide"> Прятать турецкий</label><button type="button" class="gh sm" id="rdPlay">Слушать подряд</button></div>
+    <input type="search" id="rdQ" placeholder="Поиск: TR · RU · QQ · UZ" aria-label="Поиск по словарю" data-i18n-ph="searchPh" data-i18n-aria="searchAria" autocomplete="off">
+    <div class="rdrow"><label class="tg"><input type="checkbox" id="rdHide"> <span data-i18n="rdHide">Прятать турецкий</span></label><button type="button" class="gh sm" id="rdPlay">Слушать подряд</button></div>
   </div>
   <div id="rdList"></div>
-  <div class="acts"><button type="button" class="big" id="rdGo">Сдача словаря</button></div>
+  <div class="acts"><button type="button" class="big" id="rdGo" data-i18n="test">Сдача словаря</button></div>
 </section>
 
 <section id="vOwn" hidden>
-  <div class="top"><button type="button" class="gh sm" id="oBack">Назад</button><b>Свои слова · <span id="oCount">0</span></b><span style="width:60px"></span></div>
-  <p class="small" style="margin-top:0">По одному слову на строке: <b>турецкий - русский - каракалпакский</b>, например <b>kitap - книга - kitap</b>. Каракалпакский можно не писать. Строка «# A2 · Глаголы» переключает уровень и раздел для строк под ней.</p>
-  <div class="row" style="margin-top:12px"><select id="oLvl" aria-label="Уровень" style="width:auto"></select><select id="oCat" aria-label="Раздел" style="width:auto"></select></div>
-  <textarea id="oText" rows="6" placeholder="kitap - книга - kitap&#10;okumak - читать - oqıw"></textarea>
-  <div class="row"><button type="button" class="pri" id="oAdd">Добавить</button><button type="button" class="gh" id="oCopy">Скопировать список</button></div>
+  <div class="top"><button type="button" class="gh sm" id="oBack" data-i18n="back">Назад</button><b><span data-i18n="own">Свои слова</span> · <span id="oCount">0</span></b><span style="width:60px"></span></div>
+  <p class="small" style="margin-top:0" data-i18n-html="ownHelp"></p>
+  <div class="row" style="margin-top:12px"><select id="oLvl" aria-label="Уровень" data-i18n-aria="level" style="width:auto"></select><select id="oCat" aria-label="Раздел" data-i18n-aria="cat" style="width:auto"></select></div>
+  <textarea id="oText" rows="6" data-i18n-ph="ownPh"></textarea>
+  <div class="row"><button type="button" class="pri" id="oAdd" data-i18n="oAdd">Добавить</button><button type="button" class="gh" id="oCopy" data-i18n="oCopy">Скопировать список</button></div>
   <p class="note" id="oMsg" aria-live="polite" style="margin-top:10px"></p>
-  <textarea id="oOut" rows="5" readonly hidden aria-label="Список своих слов"></textarea>
+  <textarea id="oOut" rows="5" readonly hidden aria-label="Список своих слов" data-i18n-aria="ownListAria"></textarea>
   <div id="oList"></div>
-  <p class="small">Свои слова хранятся только в этом браузере и появляются в выбранном уровне как юнит «Свои». Скопируйте список и отправьте ученикам: они вставят его в это же поле у себя.</p>
+  <p class="small" data-i18n="ownNote"></p>
   <div style="height:24px"></div>
 </section>
 </main>
@@ -324,8 +328,11 @@ select{min-height:44px;flex:1;width:100%}
 <script>
 {
 const CATS = ['n', 'v', 'a', 'o'];
-const CAT = {n: 'Существительные', v: 'Глаголы', a: 'Прилагательные', o: 'Фразы и другое'};
-const CAT1 = {n: 'существительное', v: 'глагол', a: 'прилагательное', x: 'выражение', o: 'другое'};
+const UIS = {"ru":{"title":"Yeni İstanbul словарь","sub":"Словарь по юнитам · TR · RU · QQ · UZ","uiLang":"Язык интерфейса","resumeGo":"Продолжить","resumeDrop":"Сбросить","level":"Уровень","units":"Юниты","selAll":"Выбрать все","loading":"Загружаю словарь…","cat":"Раздел","tlangs":"Языки перевода","tlQ":"Языки вопроса","tlA":"Языки ответа","qa":"Вопрос → ответ","mix":"Вперемешку","size":"Слов в круге","all":"Все","voice":"Озвучка","sayQ":"Читать вопрос вслух","sayA":"Читать ответ после «Показать ответ»","sayEx":"Читать турецкий пример после ответа","vTr":"Турецкий голос","vRu":"Русский голос","rate":"Скорость речи","tTr":"Проверить: Merhaba!","tRu":"Проверить: Привет!","vHelp":"Голос зависит от устройства. Самые живые: на компьютере — браузер Microsoft Edge (голоса «Online (Natural)»); на iPhone — Настройки → Универсальный доступ → Устный контент → Голоса → скачайте турецкий голос «улучшенный»; на Android — Настройки → Синтез речи → Google → скачайте турецкий. Для каракалпакского и узбекского языков голосов нет, они только показываются.","read":"Подготовка","test":"Сдача словаря","testShort":"Сдача","testSub":"выберите юнит и раздел","readN":"читать {w}","noWords":"нет слов","loadingShort":"Загрузка…","hard":"Трудные слова","own":"Свои слова","ownLow":"свои слова","ownChip":"Свои","note":"Слова и каракалпакский перевод — из словаря UMU Mektebi к учебнику Yeni İstanbul. Русский и узбекский перевод и примеры составлены с помощью ИИ: в них возможны неточности. Прогресс хранится в этом браузере.","resetSt":"Сбросить статистику","resetAsk":"Нажмите ещё раз, чтобы сбросить","resetDone":"Статистика сброшена","author":"Автор:","authorName":"Парахатов Канат","exit":"Выйти","undo":"Отменить","reveal":"Показать ответ","space":"пробел","bF":"Не сдал","bS":"Синоним","bP":"Сдал","figP":"сдал","figS":"синоним","figF":"не сдал","incSyn":"Повторить и слова-синонимы","rUndo":"Отменить отметку","rNew":"Новая сессия","back":"Назад","searchPh":"Поиск: TR · RU · QQ · UZ","searchAria":"Поиск по словарю","rdHide":"Прятать турецкий","play":"Слушать подряд","stop":"Стоп","ownHelp":"По одному слову на строке: <b>турецкий - русский - каракалпакский - узбекский</b>, например <b>kitap - книга - kitap - kitob</b>. Не все переводы обязательны (русский узнаётся по кириллице), например <b>kitap - книга - kitap</b>. Строка «# A2 · Глаголы» переключает уровень и раздел для строк под ней.","ownPh":"kitap - книга - kitap - kitob\nokumak - читать - oqıw - oʻqimoq","oAdd":"Добавить","oCopy":"Скопировать список","ownListAria":"Список своих слов","ownNote":"Свои слова хранятся только в этом браузере и появляются в выбранном уровне как юнит «Свои». Скопируйте список и отправьте ученикам: они вставят его в это же поле у себя.","ownEmpty":"Пока нет своих слов.","del":"Удалить {w}","added":"Добавлено: {n}","dupl":"уже были: {n}","bad":"не распознано: {n} (нужен разделитель « - »)","pasteHint":"Вставьте слова в поле выше.","listEmpty":"Список пуст.","copyHint":"Скопируйте текст из поля ниже.","copied":"Список скопирован — можно отправить ученикам.","loadFail":"Словарь не загрузился. Обновите страницу.","loadFailNet":"Не удалось загрузить словарь. Проверьте интернет и обновите страницу.","loadFailWords":"Не удалось загрузить слова. Проверьте интернет и обновите страницу.","noData":"Нет данных","resumeDone":"Незавершённая сессия ({lv}): круг {r} пройден, ждёт повтора.","resumeAt":"Незавершённая сессия ({lv}): круг {r}, слово {i} из {n}.","vsAuto":"авто","vsQ":"вопрос","vsA":"ответ","vsEx":"пример","vsBtn":"по кнопке","vAuto":"Авто","vClaude":"Голос Claude","vOnline":"онлайн","vNoSynth":"В этом окне озвучка недоступна. Откройте ссылку в браузере Chrome, Safari или Edge.","vPress":"Нажмите «Проверить», чтобы услышать голос.","vNowTr":"Сейчас: турецкий — {tr}","vNowRu":"; русский — {ru}","vNoneTr":" Турецкого голоса на устройстве нет — установите его (см. ниже).","vClaudeLow":"голос Claude","vNone":"нет голоса","unit1":"юнит {u}","unitsN":"юниты {u}","rdSub":"{lv} · {units} · {w}. Нажмите на слово, чтобы увидеть пример.","unitH":"Юнит {u}","notFound":"Ничего не найдено.","ofN":" из {n}","sayW":"Произнести {w}","say":"Произнести","sayEx2":"Произнести пример","sayExRu":"Произнести перевод примера","example":"Пример","round":"Круг {r}","allFirst":"Все слова сданы с первого раза","allIn":"Все слова сданы за {rounds}","roundLeft":"Круг {r}: {w} на повтор","lead":"В сессии {w}, с первого раза сдано {p}.","byRounds":"По кругам","xOfY":"{a} из {b}","failedH":"Не сдал","synH":"Сказал синоним","againF":"Повторить несданные · {n}","againN":"Повторить · {n}","againS":"Повторить синонимы · {n}","againAll":"Ещё раз все слова сессии","cat_n":"Существительные","cat_v":"Глаголы","cat_a":"Прилагательные","cat_o":"Фразы и другое","c1_n":"существительное","c1_v":"глагол","c1_a":"прилагательное","c1_x":"выражение","c1_o":"другое"},"kaa":{"title":"Yeni İstanbul sózligi","sub":"Ünite boyınsha sózlik · TR · RU · QQ · UZ","uiLang":"Interfeys tili","resumeGo":"Dawam etiw","resumeDrop":"Óshiriw","level":"Dáreje","units":"Ünite","selAll":"Barlıǵın tańlaw","loading":"Sózlik júklenbekte…","cat":"Bólim","tlangs":"Awdarma tilleri","tlQ":"Soraw tilleri","tlA":"Juwap tilleri","qa":"Soraw → juwap","mix":"Aralas","size":"Aynalımdaǵı sózler","all":"Barlıǵı","voice":"Dawıs","sayQ":"Sorawdı dawıslap oqıw","sayA":"«Juwaptı kórsetiw» basılǵannan keyin juwaptı oqıw","sayEx":"Juwaptan keyin túrkshe mısaldı oqıw","vTr":"Túrkshe dawıs","vRu":"Orıssha dawıs","rate":"Sóylew tezligi","tTr":"Tekseriw: Merhaba!","tRu":"Tekseriw: Привет!","vHelp":"Dawıs qurılmaǵa baylanıslı. Eń jaqsı dawıslar: kompyuterde — Microsoft Edge brauzeri («Online (Natural)» dawısları); iPhone-da — Settings → Accessibility → Spoken Content → Voices → Turkish dawısın («Enhanced») júklep alıń; Android-ta — Settings → Text-to-speech → Google → Turkish tilin júklep alıń. Qaraqalpaq hám ózbek tilleri ushın dawıs joq, olar tek jazıwda kórsetiledi.","read":"Tayarlıq","test":"Sózlik tapsırıw","testShort":"Tapsırıw","testSub":"ünite hám bólimdi tańlań","readN":"{w}di oqıw","noWords":"sóz joq","loadingShort":"Júklenbekte…","hard":"Qıyın sózler","own":"Óz sózlerim","ownLow":"óz sózlerim","ownChip":"Ózim","note":"Sózler hám qaraqalpaqsha awdarma — Yeni İstanbul sabaqlıǵına arnalǵan UMU Mektebi sózliginen. Orıssha hám ózbekshe awdarma, mısallar jasalma intellekt járdeminde dúzilgen: olarda qátelikler bolıwı múmkin. Nátiyjeler usı brauzerde saqlanadı.","resetSt":"Statistikanı óshiriw","resetAsk":"Óshiriw ushın jáne bir ret basıń","resetDone":"Statistika óshirildi","author":"Avtor:","authorName":"Parakhatov Kanat","exit":"Shıǵıw","undo":"Qaytarıw","reveal":"Juwaptı kórsetiw","space":"probel","bF":"Tapsırmadı","bS":"Sinonim","bP":"Tapsırdı","figP":"tapsırdı","figS":"sinonim","figF":"tapsırmadı","incSyn":"Sinonim aytılǵan sózlerdi de qaytalaw","rUndo":"Belgini biykarlaw","rNew":"Jańa sessiya","back":"Artqa","searchPh":"Izlew: TR · RU · QQ · UZ","searchAria":"Sózlikten izlew","rdHide":"Túrkshesin jasırıw","play":"Izbe-iz tıńlaw","stop":"Toqtatıw","ownHelp":"Hár qatarǵa bir sóz: <b>túrkshe - orıssha - qaraqalpaqsha - ózbekshe</b>, mısalı <b>kitap - книга - kitap - kitob</b>. Barlıq awdarmalardı jazıw shárt emes, mısalı <b>kitap - kitap</b>. «# A2 · Feyiller» qatarı onnan keyingi qatarlar ushın dárejeni hám bólimdi ózgertedi.","ownPh":"kitap - kitap\nokumak - oqıw","oAdd":"Qosıw","oCopy":"Dizimdi kóshiriw","ownListAria":"Óz sózlerim dizimi","ownNote":"Óz sózlerińiz tek usı brauzerde saqlanadı hám tańlanǵan dárejede «Ózim» ünitesi bolıp kórinedi. Dizimdi kóshirip, oqıwshılarǵa jiberiń: olar onı ózlerindegi usı maydanǵa qoyadı.","ownEmpty":"Házirshe óz sózler joq.","del":"Óshiriw: {w}","added":"Qosıldı: {n}","dupl":"burınnan bar edi: {n}","bad":"tanılmadı: {n} (« - » ajıratqıshı kerek)","pasteHint":"Sózlerdi joqarıdaǵı maydanǵa jazıń.","listEmpty":"Dizim bos.","copyHint":"Tómendegi maydannan tekstti kóshirip alıń.","copied":"Dizim kóshirildi — oqıwshılarǵa jiberiwge boladı.","loadFail":"Sózlik júklenbedi. Betti jańalań.","loadFailNet":"Sózlikti júklew múmkin bolmadı. Internetti tekserip, betti jańalań.","loadFailWords":"Sózlerdi júklew múmkin bolmadı. Internetti tekserip, betti jańalań.","noData":"Maǵlıwmat joq","resumeDone":"Tamamlanbaǵan sessiya ({lv}): {r}-aynalım tawsıldı, qaytalawdı kútip tur.","resumeAt":"Tamamlanbaǵan sessiya ({lv}): {r}-aynalım, {n} sózden {i}-si.","vsAuto":"avto","vsQ":"soraw","vsA":"juwap","vsEx":"mısal","vsBtn":"túyme menen","vAuto":"Avto","vClaude":"Claude dawısı","vOnline":"onlayn","vNoSynth":"Bul aynada dawıs islemeydi. Siltemeni Chrome, Safari yamasa Edge brauzerinde ashıń.","vPress":"Dawıstı esitiw ushın «Tekseriw» túymesin basıń.","vNowTr":"Házir: túrkshe — {tr}","vNowRu":"; orıssha — {ru}","vNoneTr":" Qurılmada túrkshe dawıs joq — onı ornatıń (tómende qarań).","vClaudeLow":"Claude dawısı","vNone":"dawıs joq","unit1":"ünite {u}","unitsN":"ünite {u}","rdSub":"{lv} · {units} · {w}. Mısaldı kóriw ushın sózdi basıń.","unitH":"Ünite {u}","notFound":"Hesh nárse tabılmadı.","ofN":" / {n}","sayW":"Esittiriw: {w}","say":"Esittiriw","sayEx2":"Mısaldı esittiriw","sayExRu":"Mısal awdarmasın esittiriw","example":"Mısal","round":"{r}-aynalım","allFirst":"Barlıq sózler birinshi márte tapsırıldı","allIn":"Barlıq sózler {r} aynalımda tapsırıldı","roundLeft":"{r}-aynalım: {w} qaytalawǵa","lead":"Sessiyada {w}, birinshi márte {p} sóz tapsırıldı.","byRounds":"Aynalımlar boyınsha","xOfY":"{a} / {b}","failedH":"Tapsırılmaǵan sózler","synH":"Sinonim aytılǵan","againF":"Tapsırılmaǵanlardı qaytalaw · {n}","againN":"Qaytalaw · {n}","againS":"Sinonimlerdi qaytalaw · {n}","againAll":"Sessiyanıń barlıq sózlerin jáne bir ret","cat_n":"Atlıqlar","cat_v":"Feyiller","cat_a":"Kelbetlikler","cat_o":"Sóz dizbegi hám basqa","c1_n":"atlıq","c1_v":"feyil","c1_a":"kelbetlik","c1_x":"sóz dizbegi","c1_o":"basqa"},"uz":{"title":"Yeni İstanbul lugʻati","sub":"Ünite boʻyicha lugʻat · TR · RU · QQ · UZ","uiLang":"Interfeys tili","resumeGo":"Davom etish","resumeDrop":"Bekor qilish","level":"Daraja","units":"Ünite","selAll":"Hammasini tanlash","loading":"Lugʻat yuklanmoqda…","cat":"Boʻlim","tlangs":"Tarjima tillari","tlQ":"Savol tillari","tlA":"Javob tillari","qa":"Savol → javob","mix":"Aralash","size":"Turdagi soʻzlar","all":"Hammasi","voice":"Ovoz","sayQ":"Savolni ovoz chiqarib oʻqish","sayA":"«Javobni koʻrsatish» bosilgandan keyin javobni oʻqish","sayEx":"Javobdan keyin turkcha misolni oʻqish","vTr":"Turkcha ovoz","vRu":"Ruscha ovoz","rate":"Nutq tezligi","tTr":"Tekshirish: Merhaba!","tRu":"Tekshirish: Привет!","vHelp":"Ovoz qurilmaga bogʻliq. Eng yaxshi ovozlar: kompyuterda — Microsoft Edge brauzeri («Online (Natural)» ovozlari); iPhone’da — Settings → Accessibility → Spoken Content → Voices → Turkish ovozini («Enhanced») yuklab oling; Android’da — Settings → Text-to-speech → Google → Turkish tilini yuklab oling. Qoraqalpoq va oʻzbek tillari uchun ovoz yoʻq, ular faqat yozuvda koʻrsatiladi.","read":"Tayyorgarlik","test":"Lugʻat topshirish","testShort":"Topshirish","testSub":"ünite va boʻlimni tanlang","readN":"{w}ni oʻqish","noWords":"soʻz yoʻq","loadingShort":"Yuklanmoqda…","hard":"Qiyin soʻzlar","own":"Oʻz soʻzlarim","ownLow":"oʻz soʻzlarim","ownChip":"Oʻzim","note":"Soʻzlar va qoraqalpoqcha tarjima — Yeni İstanbul darsligi uchun UMU Mektebi lugʻatidan. Ruscha va oʻzbekcha tarjima hamda misollar sunʼiy intellekt yordamida tuzilgan: ularda xatolar boʻlishi mumkin. Natijalar shu brauzerda saqlanadi.","resetSt":"Statistikani tozalash","resetAsk":"Tozalash uchun yana bir marta bosing","resetDone":"Statistika tozalandi","author":"Muallif:","authorName":"Parakhatov Kanat","exit":"Chiqish","undo":"Bekor qilish","reveal":"Javobni koʻrsatish","space":"probel","bF":"Topshirmadi","bS":"Sinonim","bP":"Topshirdi","figP":"topshirdi","figS":"sinonim","figF":"topshirmadi","incSyn":"Sinonim aytilgan soʻzlarni ham takrorlash","rUndo":"Belgini bekor qilish","rNew":"Yangi sessiya","back":"Orqaga","searchPh":"Qidirish: TR · RU · QQ · UZ","searchAria":"Lugʻatdan qidirish","rdHide":"Turkchasini yashirish","play":"Ketma-ket tinglash","stop":"Toʻxtatish","ownHelp":"Har qatorga bitta soʻz: <b>turkcha - ruscha - qoraqalpoqcha - oʻzbekcha</b>, masalan <b>kitap - книга - kitap - kitob</b>. Hamma tarjimalarni yozish shart emas, masalan <b>kitap - kitap - kitob</b>. «# A2 · Feʼllar» qatori undan keyingi qatorlar uchun daraja va boʻlimni oʻzgartiradi.","ownPh":"kitap - kitap - kitob\nokumak - oqıw - oʻqimoq","oAdd":"Qoʻshish","oCopy":"Roʻyxatni nusxalash","ownListAria":"Oʻz soʻzlarim roʻyxati","ownNote":"Oʻz soʻzlaringiz faqat shu brauzerda saqlanadi va tanlangan darajada «Oʻzim» ünitesi boʻlib chiqadi. Roʻyxatni nusxalab, oʻquvchilarga yuboring: ular uni oʻzlaridagi shu maydonga qoʻyadi.","ownEmpty":"Hozircha oʻz soʻzlar yoʻq.","del":"Oʻchirish: {w}","added":"Qoʻshildi: {n}","dupl":"avvaldan bor edi: {n}","bad":"aniqlanmadi: {n} (« - » ajratgichi kerak)","pasteHint":"Soʻzlarni yuqoridagi maydonga yozing.","listEmpty":"Roʻyxat boʻsh.","copyHint":"Quyidagi maydondan matnni nusxalab oling.","copied":"Roʻyxat nusxalandi — oʻquvchilarga yuborish mumkin.","loadFail":"Lugʻat yuklanmadi. Sahifani yangilang.","loadFailNet":"Lugʻatni yuklab boʻlmadi. Internetni tekshirib, sahifani yangilang.","loadFailWords":"Soʻzlarni yuklab boʻlmadi. Internetni tekshirib, sahifani yangilang.","noData":"Maʼlumot yoʻq","resumeDone":"Tugallanmagan sessiya ({lv}): {r}-tur tugadi, takrorlash kutilmoqda.","resumeAt":"Tugallanmagan sessiya ({lv}): {r}-tur, {n} ta soʻzdan {i}-si.","vsAuto":"avto","vsQ":"savol","vsA":"javob","vsEx":"misol","vsBtn":"tugma orqali","vAuto":"Avto","vClaude":"Claude ovozi","vOnline":"onlayn","vNoSynth":"Bu oynada ovoz ishlamaydi. Havolani Chrome, Safari yoki Edge brauzerida oching.","vPress":"Ovozni eshitish uchun «Tekshirish» tugmasini bosing.","vNowTr":"Hozir: turkcha — {tr}","vNowRu":"; ruscha — {ru}","vNoneTr":" Qurilmada turkcha ovoz yoʻq — uni oʻrnating (pastga qarang).","vClaudeLow":"Claude ovozi","vNone":"ovoz yoʻq","unit1":"ünite {u}","unitsN":"ünite {u}","rdSub":"{lv} · {units} · {w}. Misolni koʻrish uchun soʻzni bosing.","unitH":"Ünite {u}","notFound":"Hech narsa topilmadi.","ofN":" / {n}","sayW":"Eshittirish: {w}","say":"Eshittirish","sayEx2":"Misolni eshittirish","sayExRu":"Misol tarjimasini eshittirish","example":"Misol","round":"{r}-tur","allFirst":"Barcha soʻzlar birinchi urinishda topshirildi","allIn":"Barcha soʻzlar {r} turda topshirildi","roundLeft":"{r}-tur: {w} takrorlashga","lead":"Sessiyada {w}, birinchi urinishda {p} tasi topshirildi.","byRounds":"Turlar boʻyicha","xOfY":"{a} / {b}","failedH":"Topshirilmagan soʻzlar","synH":"Sinonim aytilgan","againF":"Topshirilmaganlarni takrorlash · {n}","againN":"Takrorlash · {n}","againS":"Sinonimlarni takrorlash · {n}","againAll":"Sessiyadagi barcha soʻzlarni yana bir bor","cat_n":"Otlar","cat_v":"Feʼllar","cat_a":"Sifatlar","cat_o":"Iboralar va boshqa","c1_n":"ot","c1_v":"feʼl","c1_a":"sifat","c1_x":"ibora","c1_o":"boshqa"}};
+function ui(k, v) { const d = UIS[CFGUI()] || UIS.ru; let s = d[k] != null ? d[k] : (UIS.ru[k] != null ? UIS.ru[k] : k); if (v) s = s.replace(/\{(\w+)\}/g, (m, n) => v[n] != null ? v[n] : m); return s; }
+function CFGUI() { try { return CFG.ui; } catch (e) { return 'ru'; } }
+const CAT = new Proxy({}, {get: (o, c) => ui('cat_' + String(c))});
+const CAT1 = new Proxy({}, {get: (o, c) => ui('c1_' + String(c))});
 const LANG = {tr: 'Türkçe', ru: 'Русский', kaa: 'Qaraqalpaqsha', uz: 'Oʻzbekcha'};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
@@ -337,7 +344,7 @@ const store = {
   del(k) { try { localStorage.removeItem('yi2:' + k); } catch (e) {} }
 };
 function plural(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : (m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); }
-function words(n) { return n + ' ' + plural(n, 'слово', 'слова', 'слов'); }
+function words(n) { return CFGUI() === 'uz' ? n + ' ta soʻz' : CFGUI() === 'kaa' ? n + ' sóz' : n + ' ' + plural(n, 'слово', 'слова', 'слов'); }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function tog(a, v) { const i = a.indexOf(v); if (i < 0) a.push(v); else a.splice(i, 1); }
 const catOf = c => (c === 'x' ? 'o' : c);
@@ -357,12 +364,28 @@ const CFG = Object.assign({lv: 'A1', units: {}, cats: ['n', 'v', 'a', 'o'], dir:
 if (!CFG.units || typeof CFG.units !== 'object') CFG.units = {};
 CFG.cats = (Array.isArray(CFG.cats) ? CFG.cats : []).filter(c => CATS.includes(c));
 if (!['tr', 'ru', 'mix'].includes(CFG.dir)) CFG.dir = 'ru';
-if (!['rq', 'qu', 'all'].includes(CFG.langs)) CFG.langs = 'rq';
-const LSETS = {rq: ['ru', 'kaa'], qu: ['kaa', 'uz'], all: ['ru', 'kaa', 'uz']}, LTAG = {ru: 'RU', kaa: 'QQ', uz: 'UZ'};
-function tlangs() { return LSETS[CFG.langs] || LSETS.rq; }
+const TLS = ['ru', 'kaa', 'uz'], LTAG = {ru: 'RU', kaa: 'QQ', uz: 'UZ'}, LSETS = {rq: ['ru', 'kaa'], qu: ['kaa', 'uz'], all: ['ru', 'kaa', 'uz']};
+if (!Array.isArray(CFG.tl)) CFG.tl = (LSETS[CFG.langs] || LSETS.rq).slice();
+CFG.tl = TLS.filter(l => CFG.tl.includes(l)); if (!CFG.tl.length) CFG.tl = ['ru', 'kaa'];
+function tlangs() { return TLS.filter(l => CFG.tl.includes(l)); }
 function tlabel() { return tlangs().map(l => LTAG[l]).join('+'); }
 function trans(w) { const r = tlangs().filter(l => w[l]).map(l => ({t: w[l], lang: l})); return r.length ? r : [{t: w.ru, lang: 'ru'}]; }
 const SPEAK = l => l === 'tr' || l === 'ru';
+if (!['ru', 'kaa', 'uz'].includes(CFG.ui)) {
+  let nl = ''; try { nl = (navigator.languages || [navigator.language || '']).join(',').toLowerCase(); } catch (e) {}
+  CFG.ui = /(^|,)uz/.test(nl) ? 'uz' : /(^|,)(kaa|kk)/.test(nl) ? 'kaa' : 'ru';
+  if (CFG.ui !== 'ru' && !CFG.lsx) CFG.tl = ['kaa', 'uz'];
+}
+function applyI18n() {
+  try { document.documentElement.lang = CFG.ui; document.title = ui('title'); } catch (e) {}
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = ui(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = ui(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = ui(el.dataset.i18nPh); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', ui(el.dataset.i18nAria)); });
+  setSeg('uiSeg', CFG.ui);
+  const oc = $('oCat'); if (oc) { const v = oc.value; oc.innerHTML = CATS.map(c => `<option value="${c}">${CAT[c]}</option>`).join(''); if (v) oc.value = v; }
+  setPlayBtn();
+}
 if (![10, 20, 30, 0].includes(CFG.size)) CFG.size = 20;
 CFG.rate = Math.min(1.2, Math.max(0.7, Number(CFG.rate) || 1));
 const saveCfg = () => store.set('cfg', CFG);
@@ -370,7 +393,7 @@ const saveCfg = () => store.set('cfg', CFG);
 if (CFG.cv !== 2) { CFG.sayQ = false; CFG.sayA = false; CFG.sayEx = false; CFG.cv = 2; saveCfg(); }
 
 function addWord(w) { if (!MAP.has(w.k)) MAP.set(w.k, w); }
-function ownWords(l) { return OWN.map((w, i) => ({k: l + '|own|' + w.tr, l: w.l, u: 0, tr: w.tr, ru: w.ru, kaa: w.kaa || '', c: w.c, ex: [], own: true, i})).filter(w => w.l === l); }
+function ownWords(l) { return OWN.map((w, i) => ({k: l + '|own|' + w.tr, l: w.l, u: 0, tr: w.tr, ru: w.ru, kaa: w.kaa || '', uz: w.uz || '', c: w.c, ex: [], own: true, i})).filter(w => w.l === l); }
 function rebuildOwn() {
   for (const [k, w] of MAP) if (w.own) MAP.delete(k);
   for (const l of INDEX.map(x => x.l)) ownWords(l).forEach(addWord);
@@ -425,9 +448,9 @@ function fillVoiceSel() {
     const sel = $('v' + lang[0].toUpperCase() + lang[1]); if (!sel) continue;
     const L = voicesFor(lang).slice().sort((a, b) => score(b) - score(a));
     const b = L[0];
-    let h = `<option value="">Авто${b ? ': ' + esc(b.name) : ''}</option>`;
-    if (T) h += '<option value="claude">Голос Claude</option>';
-    h += L.map(v => `<option value="${esc(v.voiceURI || v.name)}">${esc(v.name)}${v.localService === false ? ' · онлайн' : ''}</option>`).join('');
+    let h = `<option value="">${ui('vAuto')}${b ? ': ' + esc(b.name) : ''}</option>`;
+    if (T) h += '<option value="claude">' + ui('vClaude') + '</option>';
+    h += L.map(v => `<option value="${esc(v.voiceURI || v.name)}">${esc(v.name)}${v.localService === false ? ' · ' + ui('vOnline') : ''}</option>`).join('');
     sel.innerHTML = h;
     sel.value = CFG['v' + lang] || '';
     if (sel.value !== (CFG['v' + lang] || '')) sel.value = '';
@@ -470,12 +493,12 @@ function voiceNote() {
   const el = $('vNote'); if (!el) return;
   document.body.classList.toggle('mute', !synth && !T);
   let s = '', warn = false;
-  if (!synth && !T) { s = 'В этом окне озвучка недоступна. Откройте ссылку в браузере Chrome, Safari или Edge.'; warn = true; }
-  else if (synth && !VO.length && !T) { s = 'Нажмите «Проверить», чтобы услышать голос.'; }
+  if (!synth && !T) { s = ui('vNoSynth'); warn = true; }
+  else if (synth && !VO.length && !T) { s = ui('vPress'); }
   else {
-    const nm = lang => { const v = chosen(lang); return v === 'claude' ? 'голос Claude' : v ? v.name : 'нет голоса'; };
-    s = 'Сейчас: турецкий — ' + nm('tr') + '; русский — ' + nm('ru') + '.';
-    if (!chosen('tr')) { warn = true; s += ' Турецкого голоса на устройстве нет — установите его (см. ниже).'; }
+    const nm = lang => { const v = chosen(lang); return v === 'claude' ? ui('vClaudeLow') : v ? v.name : ui('vNone'); };
+    s = ui('vNowTr', {tr: nm('tr')}) + (tlangs().includes('ru') ? ui('vNowRu', {ru: nm('ru')}) : '') + '.';
+    if (!chosen('tr')) { warn = true; s += ui('vNoneTr'); }
   }
   el.textContent = s; el.className = 'note' + (warn ? ' warn' : '');
   if (warn && !autoOpened) { autoOpened = true; $('vbox').open = true; }
@@ -490,30 +513,33 @@ function show(v) {
   if (v !== 'vCard') stopSpeech();
 }
 function setSeg(id, v) { for (const b of $(id).querySelectorAll('button')) { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } }
-function vStateText() { const a = []; if (CFG.sayQ) a.push('вопрос'); if (CFG.sayA) a.push('ответ'); if (CFG.sayEx) a.push('пример'); return (a.length ? 'авто: ' + a.join(', ') : 'по кнопке') + ' · ' + CFG.rate.toFixed(2).replace(/0$/, '') + '×'; }
+function vStateText() { const a = []; if (CFG.sayQ) a.push(ui('vsQ')); if (CFG.sayA) a.push(ui('vsA')); if (CFG.sayEx) a.push(ui('vsEx')); return (a.length ? ui('vsAuto') + ': ' + a.join(', ') : ui('vsBtn')) + ' · ' + CFG.rate.toFixed(2).replace(/0$/, '') + '×'; }
 
 function renderSetup() {
   $('lvChips').innerHTML = INDEX.map(x => `<button type="button" class="chip${x.l === CFG.lv ? ' on' : ''}" data-lv="${x.l}" aria-pressed="${x.l === CFG.lv}"><b>${x.l}</b><small>${x.n}</small></button>`).join('');
   const lvInfo = INDEX.find(x => x.l === CFG.lv);
   const loaded = !!DATA[CFG.lv];
   const us = selUnits();
-  if (!lvInfo) { $('uChips').innerHTML = IXFAIL ? '<div class="load">Словарь не загрузился. Обновите страницу.</div>' : '<div class="load">Загружаю словарь…</div>'; }
+  if (!lvInfo) { $('uChips').innerHTML = '<div class="load">' + (IXFAIL ? ui('loadFail') : ui('loading')) + '</div>'; }
   else {
     const own = ownWords(CFG.lv).length;
     $('uChips').innerHTML = lvInfo.units.map(([u, n]) => `<button type="button" class="uchip${us.includes(u) ? ' on' : ''}" data-u="${u}" aria-pressed="${us.includes(u)}">${u}<small>${n}</small></button>`).join('') +
-      (own ? `<button type="button" class="uchip${us.includes(0) ? ' on' : ''}" data-u="0" aria-pressed="${us.includes(0)}">Свои<small>${own}</small></button>` : '');
+      (own ? `<button type="button" class="uchip${us.includes(0) ? ' on' : ''}" data-u="0" aria-pressed="${us.includes(0)}">${ui('ownChip')}<small>${own}</small></button>` : '');
   }
   const lw = levelWords(CFG.lv).filter(w => us.includes(w.u));
   $('catChips').innerHTML = CATS.map(c => { const on = CFG.cats.includes(c), n = lw.filter(w => catOf(w.c) === c).length; return `<button type="button" class="pill${on ? ' on' : ''}" data-cat="${c}" aria-pressed="${on}">${CAT[c]}<small>${loaded ? n : '…'}</small></button>`; }).join('');
   const tl = tlabel(), db = $('dirSeg').querySelectorAll('button');
   db[0].textContent = tl + ' → TR'; db[1].textContent = 'TR → ' + tl;
   db[0].classList.toggle('wrap', tl.length > 5); db[1].classList.toggle('wrap', tl.length > 5);
-  setSeg('lngSeg', CFG.langs); setSeg('dirSeg', CFG.dir); setSeg('sizeSeg', String(CFG.size));
+  for (const b of $('lngChips').querySelectorAll('[data-l]')) { const on = CFG.tl.includes(b.dataset.l); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+  $('lngLbl').textContent = ui(CFG.dir === 'ru' ? 'tlQ' : CFG.dir === 'tr' ? 'tlA' : 'tlangs');
+  setSeg('dirSeg', CFG.dir); setSeg('sizeSeg', String(CFG.size));
   const n = pool().length, k = CFG.size ? Math.min(CFG.size, n) : n;
   $('start').disabled = !loaded || !k;
-  $('start').innerHTML = !loaded ? 'Загрузка…' : k ? 'Сдача словаря<small>' + words(k) + '</small>' : 'Сдача<small>выберите юнит и раздел</small>';
+  $('start').innerHTML = !loaded ? ui('loadingShort') : k ? ui('test') + '<small>' + words(k) + '</small>' : ui('testShort') + '<small>' + ui('testSub') + '</small>';
   $('readBtn').disabled = !loaded || !n;
-  $('readBtn').innerHTML = 'Подготовка<small>' + (!loaded ? '…' : n ? 'читать ' + words(n) : 'нет слов') + '</small>';
+  $('readBtn').innerHTML = ui('read') + '<small>' + (!loaded ? '…' : n ? ui('readN', {w: words(n)}) : ui('noWords')) + '</small>';
+  { const ru = tlangs().includes('ru'); $('vRuWrap').hidden = !ru; $('tRu').hidden = !ru; }
   const h = loaded ? hardList().length : 0;
   $('hardN').textContent = h; $('hardBtn').disabled = !h;
   $('ownN').textContent = OWN.length;
@@ -521,11 +547,11 @@ function renderSetup() {
   $('rate').value = CFG.rate; $('rateV').textContent = CFG.rate.toFixed(2).replace(/0$/, '') + '×'; $('vState').textContent = vStateText();
   const sv = loadSession();
   $('resume').hidden = !sv;
-  if (sv) $('resumeT').textContent = sv.done ? `Незавершённая сессия (${sv.lv}): круг ${sv.round} пройден, ждёт повтора.` : `Незавершённая сессия (${sv.lv}): круг ${sv.round}, слово ${Math.min(sv.i + 1, sv.q.length)} из ${sv.q.length}.`;
+  if (sv) $('resumeT').textContent = sv.done ? ui('resumeDone', {lv: sv.lv, r: sv.round}) : ui('resumeAt', {lv: sv.lv, r: sv.round, i: Math.min(sv.i + 1, sv.q.length), n: sv.q.length});
 }
 function selectLevel(l) {
   CFG.lv = l; saveCfg(); renderSetup();
-  loadLevel(l).then(() => { rebuildOwn(); renderSetup(); }, () => { $('uChips').innerHTML = '<div class="load">Не удалось загрузить слова. Проверьте интернет и обновите страницу.</div>'; });
+  loadLevel(l).then(() => { rebuildOwn(); renderSetup(); }, () => { $('uChips').innerHTML = '<div class="load">' + ui('loadFailWords') + '</div>'; });
 }
 function toSetup() { renderSetup(); show('vSetup'); }
 
@@ -533,16 +559,16 @@ function toSetup() { renderSetup(); show('vSetup'); }
 let RD = [], rdPlaying = false, rdTimer = 0;
 const pause = ms => new Promise(r => setTimeout(r, ms));
 const fold = s => String(s).toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').replace(/[ʻʼ'‘’`]/g, '');
-function setPlayBtn() { const b = $('rdPlay'); if (b) b.textContent = rdPlaying ? 'Стоп' : 'Слушать подряд'; }
+function setPlayBtn() { const b = $('rdPlay'); if (b) b.textContent = rdPlaying ? ui('stop') : ui('play'); }
 function unitsLabel(us) {
   const a = us.filter(u => u > 0).sort((x, y) => x - y);
-  return (a.length ? (a.length === 1 ? 'юнит ' : 'юниты ') + a.join(', ') : '') + (us.includes(0) ? (a.length ? ' + ' : '') + 'свои слова' : '');
+  return (a.length ? ui(a.length === 1 ? 'unit1' : 'unitsN', {u: a.join(', ')}) : '') + (us.includes(0) ? (a.length ? ' + ' : '') + ui('ownLow') : '');
 }
 function openRead() {
   RD = pool();
   $('rdQ').value = '';
   $('rdHide').checked = !!CFG.rdHide;
-  $('rdSub').textContent = CFG.lv + ' · ' + unitsLabel(selUnits()) + ' · ' + words(RD.length) + '. Нажмите на слово, чтобы увидеть пример.';
+  $('rdSub').textContent = ui('rdSub', {lv: CFG.lv, units: unitsLabel(selUnits()), w: words(RD.length)});
   show('vRead');
   renderRead();
 }
@@ -555,17 +581,17 @@ function renderRead() {
   for (const w of list) { if (!groups.has(w.u)) groups.set(w.u, []); groups.get(w.u).push(w); }
   let h = '';
   for (const [u, ws] of groups) {
-    h += `<h3 class="uh">${u ? 'Юнит ' + u : 'Свои слова'} · ${ws.length}</h3><ul class="rl${CFG.rdHide ? ' hide' : ''}">` + ws.map(w => `<li data-k="${esc(w.k)}"><button type="button" class="say" aria-label="Произнести ${esc(w.tr)}"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button><div class="rw"><b class="t" lang="tr">${esc(w.tr)}</b>${trans(w).map(x => `<span class="${x.lang === 'ru' ? 'r' : x.lang === 'kaa' ? 'q' : 'u'}" lang="${x.lang}">${esc(x.t)}</span>`).join('')}</div></li>`).join('') + '</ul>';
+    h += `<h3 class="uh">${u ? ui('unitH', {u}) : ui('own')} · ${ws.length}</h3><ul class="rl${CFG.rdHide ? ' hide' : ''}">` + ws.map(w => `<li data-k="${esc(w.k)}"><button type="button" class="say" aria-label="${esc(ui('sayW', {w: w.tr}))}"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button><div class="rw"><b class="t" lang="tr">${esc(w.tr)}</b>${trans(w).map(x => `<span class="${x.lang === 'ru' ? 'r' : x.lang === 'kaa' ? 'q' : 'u'}" lang="${x.lang}">${esc(x.t)}</span>`).join('')}</div></li>`).join('') + '</ul>';
   }
-  $('rdList').innerHTML = h || '<p class="load">Ничего не найдено.</p>';
+  $('rdList').innerHTML = h || '<p class="load">' + ui('notFound') + '</p>';
   const n = CFG.size ? Math.min(CFG.size, list.length) : list.length;
   $('rdGo').disabled = !list.length;
-  $('rdGo').innerHTML = list.length ? 'Сдача словаря<small>' + words(n) + (n < list.length ? ' из ' + list.length : '') + '</small>' : 'Сдача словаря';
+  $('rdGo').innerHTML = list.length ? ui('test') + '<small>' + words(n) + (n < list.length ? ui('ofN', {n: list.length}) : '') + '</small>' : ui('test');
 }
 function exHTML(w) {
   if (!w.ex || !w.ex[0]) return '';
-  const sp = k => `<button type="button" class="say" data-ex="${k}" aria-label="Произнести пример"><svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button>`;
-  return `<div class="rex"><p><span class="tag">TR</span><span lang="tr">${hl(w.ex[0])}</span>${sp('tr')}</p><p><span class="tag">RU</span><span lang="ru">${hl(w.ex[1])}</span>${sp('ru')}</p>${w.ex[2] ? `<p><span class="tag">QQ</span><span lang="kaa">${hl(w.ex[2])}</span><span></span></p>` : ''}</div>`;
+  const sp = k => `<button type="button" class="say" data-ex="${k}" aria-label="${ui('sayEx2')}"><svg width="18" height="18" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button>`;
+  return `<div class="rex"><p><span class="tag">TR</span><span lang="tr">${hl(w.ex[0])}</span>${sp('tr')}</p>${tlangs().includes('ru') ? `<p><span class="tag">RU</span><span lang="ru">${hl(w.ex[1])}</span>${sp('ru')}</p>` : ''}${w.ex[2] && tlangs().includes('kaa') ? `<p><span class="tag">QQ</span><span lang="kaa">${hl(w.ex[2])}</span><span></span></p>` : ''}</div>`;
 }
 async function playRead() {
   stopSpeech(); const my = tok; rdPlaying = true; setPlayBtn();
@@ -610,7 +636,7 @@ function begin(list, limit) {
 }
 function sizeCls(t) { return t.length > 22 ? ' xl' : t.length > 12 ? ' l' : ''; }
 function lineHTML(x, id, sub) {
-  return `<div class="ln${sub ? ' sub' : ''}"><div class="lh"><span class="lang">${LANG[x.lang]}</span>${SPEAK(x.lang) ? `<button type="button" class="say" id="${id}" aria-label="Произнести"><svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button>` : ''}</div><div class="word${sizeCls(x.t)}" lang="${x.lang}">${esc(x.t)}</div></div>`;
+  return `<div class="ln${sub ? ' sub' : ''}"><div class="lh"><span class="lang">${LANG[x.lang]}</span>${SPEAK(x.lang) ? `<button type="button" class="say" id="${id}" aria-label="${ui('say')}"><svg width="22" height="22" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button>` : ''}</div><div class="word${sizeCls(x.t)}" lang="${x.lang}">${esc(x.t)}</div></div>`;
 }
 function parts(w, d) {
   const tr = [{t: w.tr, lang: 'tr'}];
@@ -621,17 +647,17 @@ function renderCard(say) {
   while (S.i < S.q.length && !MAP.has(S.q[S.i])) S.i++;
   if (S.i >= S.q.length) { endRound(); return; }
   const w = MAP.get(S.q[S.i]), d = S.d[S.i] || 'ru', P = parts(w, d);
-  $('pRound').textContent = 'Круг ' + S.round;
+  $('pRound').textContent = ui('round', {r: S.round});
   $('pCount').textContent = (S.i + 1) + ' / ' + S.q.length;
   $('pFill').style.width = (S.i / S.q.length * 100) + '%';
-  $('cMeta').textContent = w.l + ' · ' + (w.own ? 'свои слова' : 'юнит ' + w.u) + ' · ' + CAT1[w.c];
+  $('cMeta').textContent = w.l + ' · ' + (w.own ? ui('ownLow') : ui('unit1', {u: w.u})) + ' · ' + CAT1[w.c];
   $('qBox').innerHTML = P.q.map((x, i) => lineHTML(x, 'qs' + i, i > 0)).join('');
   $('aBox').innerHTML = P.a.map((x, i) => lineHTML(x, 'as' + i, i > 0)).join('');
   const ex = w.ex && w.ex.length === 3 && w.ex[0] ? w.ex : null;
-  $('exBox').innerHTML = ex ? '<div class="exh">Пример</div>' +
-    `<p class="exl"><span class="tag">TR</span><span class="ext" lang="tr">${hl(ex[0])}</span><button type="button" class="say" id="exTr" aria-label="Произнести пример"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button></p>` +
-    (tlangs().includes('ru') ? `<p class="exl"><span class="tag">RU</span><span class="ext" lang="ru">${hl(ex[1])}</span><button type="button" class="say" id="exRu" aria-label="Произнести перевод примера"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button></p>` : '') +
-    (ex[2] ? `<p class="exl nos"><span class="tag">QQ</span><span class="ext" lang="kaa">${hl(ex[2])}</span></p>` : '') : '';
+  $('exBox').innerHTML = ex ? '<div class="exh">' + ui('example') + '</div>' +
+    `<p class="exl"><span class="tag">TR</span><span class="ext" lang="tr">${hl(ex[0])}</span><button type="button" class="say" id="exTr" aria-label="${ui('sayEx2')}"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button></p>` +
+    (tlangs().includes('ru') ? `<p class="exl"><span class="tag">RU</span><span class="ext" lang="ru">${hl(ex[1])}</span><button type="button" class="say" id="exRu" aria-label="${ui('sayExRu')}"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button></p>` : '') +
+    (ex[2] && tlangs().includes('kaa') ? `<p class="exl nos"><span class="tag">QQ</span><span class="ext" lang="kaa">${hl(ex[2])}</span></p>` : '') : '';
   $('aBox').hidden = !S.rev; $('exBox').hidden = !S.rev || !ex;
   $('reveal').hidden = S.rev; $('rate3').hidden = !S.rev;
   $('tile').classList.toggle('rev', S.rev);
@@ -672,29 +698,29 @@ function keysBy(r) { return S.q.filter(k => MAP.has(k) && S.res[k] === r); }
 function nextKeys() { return S.q.filter(k => MAP.has(k) && (S.res[k] === 'f' || (CFG.syn && S.res[k] === 's'))); }
 function endRound() { S.done = true; persist(); renderRes(); show('vRes'); }
 function wordRows(keys) {
-  return keys.map(k => { const w = MAP.get(k); return `<li><button type="button" class="say" data-say="${esc(w.tr)}" aria-label="Произнести ${esc(w.tr)}"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button><div><b lang="tr">${esc(w.tr)}</b><span>${trans(w).map(x => x.lang === 'ru' ? esc(x.t) : '<i lang="' + x.lang + '">' + esc(x.t) + '</i>').join(' · ')}</span></div></li>`; }).join('');
+  return keys.map(k => { const w = MAP.get(k); return `<li><button type="button" class="say" data-say="${esc(w.tr)}" aria-label="${esc(ui('sayW', {w: w.tr}))}"><svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#spk"/></svg></button><div><b lang="tr">${esc(w.tr)}</b><span>${trans(w).map(x => x.lang === 'ru' ? esc(x.t) : '<i lang="' + x.lang + '">' + esc(x.t) + '</i>').join(' · ')}</span></div></li>`; }).join('');
 }
 function renderRes() {
   const c = tally(), fk = keysBy('f'), sk = keysBy('s');
   const rounds = S.hist.concat([{r: S.round, n: c.n, p: c.p, s: c.s, f: c.f}]);
   $('rTitle').textContent = !fk.length
-    ? (S.round === 1 ? 'Все слова сданы с первого раза' : `Все слова сданы за ${S.round} ${plural(S.round, 'круг', 'круга', 'кругов')}`)
-    : `Круг ${S.round}: ${words(fk.length)} на повтор`;
+    ? (S.round === 1 ? ui('allFirst') : ui('allIn', {r: S.round, rounds: S.round + ' ' + plural(S.round, 'круг', 'круга', 'кругов')}))
+    : ui('roundLeft', {r: S.round, w: words(fk.length)});
   const f0 = rounds[0];
   $('rLead').hidden = rounds.length < 2;
-  $('rLead').textContent = `В сессии ${words(f0.n)}, с первого раза сдано ${f0.p + f0.s}.`;
+  $('rLead').textContent = ui('lead', {w: words(f0.n), p: f0.p + f0.s});
   const pc = x => c.n ? (x / c.n * 100).toFixed(2) : 0;
   $('rBar').innerHTML = `<i class="p" style="width:${pc(c.p)}%"></i><i class="s" style="width:${pc(c.s)}%"></i><i class="f" style="width:${pc(c.f)}%"></i>`;
   $('rP').textContent = c.p; $('rS').textContent = c.s; $('rF').textContent = c.f;
-  $('rHist').innerHTML = rounds.length > 1 ? '<h3 class="h3">По кругам</h3>' + rounds.map(h => `<div class="hr"><span>Круг ${h.r}</span><div class="hb"><i style="width:${h.n ? ((h.p + h.s) / h.n * 100).toFixed(2) : 0}%"></i></div><span class="num">${h.p + h.s} из ${h.n}</span></div>`).join('') : '';
-  $('rLists').innerHTML = (fk.length ? `<h3 class="h3">Не сдал</h3><ul class="wl">${wordRows(fk)}</ul>` : '') + (sk.length ? `<h3 class="h3">Сказал синоним</h3><ul class="wl">${wordRows(sk)}</ul>` : '');
+  $('rHist').innerHTML = rounds.length > 1 ? '<h3 class="h3">' + ui('byRounds') + '</h3>' + rounds.map(h => `<div class="hr"><span>${ui('round', {r: h.r})}</span><div class="hb"><i style="width:${h.n ? ((h.p + h.s) / h.n * 100).toFixed(2) : 0}%"></i></div><span class="num">${ui('xOfY', {a: h.p + h.s, b: h.n})}</span></div>`).join('') : '';
+  $('rLists').innerHTML = (fk.length ? `<h3 class="h3">${ui('failedH')}</h3><ul class="wl">${wordRows(fk)}</ul>` : '') + (sk.length ? `<h3 class="h3">${ui('synH')}</h3><ul class="wl">${wordRows(sk)}</ul>` : '');
   $('incSyn').checked = !!CFG.syn; $('synWrap').hidden = !sk.length;
   $('rUndo').hidden = !S.undo.length;
   updAgain();
 }
 function updAgain() {
   const n = nextKeys().length, f = keysBy('f').length;
-  $('again').textContent = n ? (f === n ? 'Повторить несданные · ' + n : f ? 'Повторить · ' + n : 'Повторить синонимы · ' + n) : 'Ещё раз все слова сессии';
+  $('again').textContent = n ? ui(f === n ? 'againF' : f ? 'againN' : 'againS', {n}) : ui('againAll');
 }
 function again() {
   const nx = nextKeys(), c = tally();
@@ -711,31 +737,34 @@ function resume() {
 
 /* ---------- свои слова ---------- */
 function parseOwn(text, l, c) {
-  const out = [], bad = [], names = {'существ': 'n', 'глагол': 'v', 'прилагат': 'a', 'фраз': 'o', 'друг': 'o'};
+  const out = [], bad = [], names = [['n', ['существ', 'atlıq', 'otlar', 'isim']], ['v', ['глагол', 'feyil', 'feʼl', "fe'l", 'fiil']], ['a', ['прилагат', 'kelbetlik', 'sifat', 'sıfat']], ['o', ['фраз', 'друг', 'sóz dizbe', 'ibora', 'basqa', 'boshqa', 'ifade']]];
   for (const raw of String(text).split(/\r?\n/)) {
     const line = raw.trim(); if (!line) continue;
     if (line[0] === '#') {
       const m = line.match(/(A1|A2|B1|B2|C1)/i); if (m) l = m[1].toUpperCase();
-      const low = line.toLowerCase(); for (const nm in names) if (low.indexOf(nm) >= 0) c = names[nm];
+      const low = line.toLowerCase(); for (const [k, ns] of names) if (ns.some(nm => low.indexOf(nm) >= 0)) { c = k; break; }
       continue;
     }
     const p = line.split(/\s*\t\s*|\s+[–—-]\s+|\s*=\s*|\s*\|\s*/).map(s => s.trim()).filter(Boolean);
     if (p.length < 2) { bad.push(line); continue; }
-    out.push({l, c, tr: p[0], ru: p[1], kaa: p.slice(2).join(' ')});
+    const w = {l, c, tr: p[0], ru: '', kaa: '', uz: ''}, lat = [];
+    for (const x of p.slice(1)) { if (/[\u0400-\u04FF]/.test(x)) w.ru = w.ru ? w.ru + ', ' + x : x; else lat.push(x); }
+    w.kaa = lat[0] || ''; w.uz = lat.slice(1).join(', ');
+    out.push(w);
   }
   return {out, bad};
 }
 function ownText() {
   const g = {};
   for (const w of OWN) (g[w.l + '|' + w.c] = g[w.l + '|' + w.c] || []).push(w);
-  return Object.keys(g).sort().map(k => { const [l, c] = k.split('|'); return `# ${l} · ${CAT[c]}\n` + g[k].map(w => w.tr + ' - ' + w.ru + (w.kaa ? ' - ' + w.kaa : '')).join('\n'); }).join('\n\n');
+  return Object.keys(g).sort().map(k => { const [l, c] = k.split('|'); return `# ${l} · ${CAT[c]}\n` + g[k].map(w => [w.tr, w.ru, w.kaa, w.uz].filter(Boolean).join(' - ')).join('\n'); }).join('\n\n');
 }
 function renderOwn() {
   $('oCount').textContent = OWN.length;
-  if (!OWN.length) { $('oList').innerHTML = '<p class="small">Пока нет своих слов.</p>'; return; }
+  if (!OWN.length) { $('oList').innerHTML = '<p class="small">' + ui('ownEmpty') + '</p>'; return; }
   const g = {};
   OWN.forEach((w, i) => { const k = w.l + ' · ' + CAT[w.c]; (g[k] = g[k] || []).push([w, i]); });
-  $('oList').innerHTML = Object.keys(g).sort().map(k => `<h3 class="oh">${esc(k)} <small>${g[k].length}</small></h3><ul class="wl own">` + g[k].map(([w, i]) => `<li><div><b lang="tr">${esc(w.tr)}</b><span>${esc(w.ru)}${w.kaa ? ' · <i lang="kaa">' + esc(w.kaa) + '</i>' : ''}</span></div><button type="button" class="x" data-del="${i}" aria-label="Удалить ${esc(w.tr)}">×</button></li>`).join('') + '</ul>').join('');
+  $('oList').innerHTML = Object.keys(g).sort().map(k => `<h3 class="oh">${esc(k)} <small>${g[k].length}</small></h3><ul class="wl own">` + g[k].map(([w, i]) => `<li><div><b lang="tr">${esc(w.tr)}</b><span>${[w.ru ? esc(w.ru) : '', w.kaa ? '<i lang="kaa">' + esc(w.kaa) + '</i>' : '', w.uz ? '<i lang="uz">' + esc(w.uz) + '</i>' : ''].filter(Boolean).join(' · ')}</span></div><button type="button" class="x" data-del="${i}" aria-label="${esc(ui('del', {w: w.tr}))}">×</button></li>`).join('') + '</ul>').join('');
 }
 
 /* ---------- события ---------- */
@@ -750,7 +779,8 @@ $('uAll').addEventListener('click', () => {
   CFG.units[CFG.lv] = selUnits().length >= all.length ? [all[0]] : all; saveCfg(); renderSetup();
 });
 $('catChips').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; tog(CFG.cats, b.dataset.cat); saveCfg(); renderSetup(); });
-$('lngSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; CFG.langs = b.dataset.v; saveCfg(); renderSetup(); });
+$('lngChips').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; const l = b.dataset.l, on = CFG.tl.includes(l); if (on && CFG.tl.length === 1) return; CFG.tl = on ? CFG.tl.filter(x => x !== l) : TLS.filter(x => x === l || CFG.tl.includes(x)); CFG.lsx = true; saveCfg(); renderSetup(); voiceNote(); });
+$('uiSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b || b.dataset.v === CFG.ui) return; CFG.ui = b.dataset.v; if (!CFG.lsx) CFG.tl = CFG.ui === 'ru' ? ['ru', 'kaa'] : ['kaa', 'uz']; saveCfg(); applyI18n(); fillVoiceSel(); voiceNote(); renderSetup(); });
 $('dirSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; CFG.dir = b.dataset.v; saveCfg(); renderSetup(); });
 $('sizeSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; CFG.size = Number(b.dataset.v); saveCfg(); renderSetup(); });
 for (const id of ['sayQ', 'sayA', 'sayEx']) $(id).addEventListener('change', e => { CFG[id] = e.target.checked; saveCfg(); $('vState').textContent = vStateText(); });
@@ -792,9 +822,9 @@ $('resumeDrop').addEventListener('click', () => { dropSession(); renderSetup(); 
 let rsAt = 0;
 $('resetSt').addEventListener('click', e => {
   const b = e.currentTarget;
-  if (Date.now() - rsAt < 4000) { ST = {}; store.set('stats', ST); rsAt = 0; b.textContent = 'Статистика сброшена'; renderSetup(); return; }
-  rsAt = Date.now(); b.textContent = 'Нажмите ещё раз, чтобы сбросить';
-  setTimeout(() => { if (rsAt && Date.now() - rsAt >= 3900) { rsAt = 0; b.textContent = 'Сбросить статистику'; } }, 4000);
+  if (Date.now() - rsAt < 4000) { ST = {}; store.set('stats', ST); rsAt = 0; b.textContent = ui('resetDone'); renderSetup(); return; }
+  rsAt = Date.now(); b.textContent = ui('resetAsk');
+  setTimeout(() => { if (rsAt && Date.now() - rsAt >= 3900) { rsAt = 0; b.textContent = ui('resetSt'); } }, 4000);
 });
 $('exit').addEventListener('click', () => { persist(); toSetup(); });
 $('undo').addEventListener('click', undo);
@@ -822,18 +852,18 @@ $('oAdd').addEventListener('click', () => {
   const have = new Set(OWN.map(w => w.l + '|' + w.tr.toLowerCase()));
   for (const w of r.out) { const k = w.l + '|' + w.tr.toLowerCase(); if (have.has(k)) { dup++; continue; } have.add(k); OWN.push(w); added++; }
   store.set('own', OWN); rebuildOwn();
-  const msg = ['Добавлено: ' + added];
-  if (dup) msg.push('уже были: ' + dup);
-  if (r.bad.length) msg.push('не распознано: ' + r.bad.length + ' (нужен разделитель « - »)');
-  $('oMsg').textContent = r.out.length || r.bad.length ? msg.join(' · ') : 'Вставьте слова в поле выше.';
+  const msg = [ui('added', {n: added})];
+  if (dup) msg.push(ui('dupl', {n: dup}));
+  if (r.bad.length) msg.push(ui('bad', {n: r.bad.length}));
+  $('oMsg').textContent = r.out.length || r.bad.length ? msg.join(' · ') : ui('pasteHint');
   $('oText').value = r.bad.join('\n');
   renderOwn();
 });
 $('oList').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; OWN.splice(Number(b.dataset.del), 1); store.set('own', OWN); rebuildOwn(); renderOwn(); });
 $('oCopy').addEventListener('click', () => {
-  if (!OWN.length) { $('oMsg').textContent = 'Список пуст.'; return; }
-  const txt = ownText(), fallback = () => { $('oOut').hidden = false; $('oOut').value = txt; try { $('oOut').select(); } catch (e) {} $('oMsg').textContent = 'Скопируйте текст из поля ниже.'; };
-  try { navigator.clipboard.writeText(txt).then(() => { $('oMsg').textContent = 'Список скопирован — можно отправить ученикам.'; }, fallback); } catch (e) { fallback(); }
+  if (!OWN.length) { $('oMsg').textContent = ui('listEmpty'); return; }
+  const txt = ownText(), fallback = () => { $('oOut').hidden = false; $('oOut').value = txt; try { $('oOut').select(); } catch (e) {} $('oMsg').textContent = ui('copyHint'); };
+  try { navigator.clipboard.writeText(txt).then(() => { $('oMsg').textContent = ui('copied'); }, fallback); } catch (e) { fallback(); }
 });
 document.addEventListener('keydown', e => {
   if (document.body.dataset.view !== 'vCard' || !S || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -849,17 +879,17 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- запуск ---------- */
-$('oCat').innerHTML = CATS.map(c => `<option value="${c}">${CAT[c]}</option>`).join('');
+applyI18n();
 try { if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({S})); } catch (e) {}
 function boot(data) {
   if (data && data.S && Array.isArray(data.S.q) && !S) S = data.S;
-  renderSetup(); show('vSetup'); loadV(); setTimeout(loadV, 800);
+  applyI18n(); renderSetup(); show('vSetup'); loadV(); setTimeout(loadV, 800);
   (window.__YI ? Promise.resolve(window.__YI.index) : fetch('data/index.json').then(r => r.json())).then(ix => {
     INDEX = Array.isArray(ix) ? ix : [];
     if (!INDEX.find(x => x.l === CFG.lv) && INDEX[0]) CFG.lv = INDEX[0].l;
     $('oLvl').innerHTML = INDEX.map(x => `<option value="${x.l}">${x.l}</option>`).join('');
     rebuildOwn(); selectLevel(CFG.lv);
-  }).catch(() => { IXFAIL = true; $('uChips').innerHTML = '<div class="load">Не удалось загрузить словарь. Проверьте интернет и обновите страницу.</div>'; $('start').textContent = 'Нет данных'; });
+  }).catch(() => { IXFAIL = true; $('uChips').innerHTML = '<div class="load">' + ui('loadFailNet') + '</div>'; $('start').textContent = ui('noData'); });
 }
 try {
   const hot = window.claude && window.claude.hot;
