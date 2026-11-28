@@ -123,7 +123,7 @@
 {"u":3,"tr":"oruç","kaa":"oraza","ru":"пост","uz":"roʻza","c":"n","ex":["Ramazanda {oruç} tutuyoruz.","В Рамадан мы держим {пост}.","Ramazanda {oraza} tutamız."]},
 {"u":3,"tr":"ozan","kaa":"jırshı, shayır","ru":"народный поэт-певец","uz":"baxshi-shoir","c":"n","ex":["Yunus Emre büyük bir Türk {ozanıdır}.","Юнус Эмре — великий турецкий {поэт}.","Yunus Emre — úlken túrk {shayırı}."]},
 {"u":3,"tr":"parça","kaa":"bólek; shıǵarma","ru":"часть; произведение (музыкальное)","uz":"boʻlak; asar","c":"n","ex":["Konserde en sevdiğim {parçayı} çaldılar.","На концерте сыграли моё любимое {произведение}.","Konsertte eń jaqsı kóretuǵın {bólegimdi} shertti."]},
-{"u":3,"tr":"sıla","kaa":"tuwǵan jerge saǵınısh","ru":"родные места","uz":"ona yurt (sogʻinchi)","c":"n","ex":["Bayramda herkes {sılaya} gider.","На праздник все едут в {родные края}.","Bayramda hámme {tuwǵan jerine} baradı."]},
+{"u":3,"tr":"sıla","kaa":"tuwǵan jer, tuwǵan el","ru":"родные места","uz":"ona yurt, tugʻilgan joy","c":"n","ex":["Bayramda herkes {sılaya} gider.","На праздник все едут в {родные края}.","Bayramda hámme {tuwǵan jerine} baradı."]},
 {"u":3,"tr":"temsilci","kaa":"wákil","ru":"представитель","uz":"vakil","c":"n","ex":["Okulumuzun {temsilcisi} yarışmaya katıldı.","{Представитель} нашей школы участвовал в конкурсе.","Mektebimizdiń {wákili} jarısqa qatnastı."]},
 {"u":3,"tr":"tohum","kaa":"tuqım","ru":"семя","uz":"urugʻ","c":"n","ex":["Bahçeye domates {tohumu} ektik.","Мы посеяли в огороде {семена} помидоров.","Baqshaǵa pomidor {tuqımın} ektik."]},
 {"u":3,"tr":"ürün","kaa":"ónim","ru":"продукт","uz":"mahsulot","c":"n","ex":["Bu bölgenin en ünlü {ürünü} fındık.","Самый известный {продукт} этого региона — фундук.","Bul aymaqtıń eń belgili {ónimi} — funduk."]},
