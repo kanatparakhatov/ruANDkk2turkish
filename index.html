@@ -459,10 +459,6 @@ function chosen(lang) {
 }
 function loadV() { try { VO = synth ? (synth.getVoices() || []) : []; } catch (e) { VO = []; } fillVoiceSel(); voiceNote(); }
 if (synth) { try { synth.addEventListener('voiceschanged', loadV); } catch (e) { try { synth.onvoiceschanged = loadV; } catch (e2) {} } }
-try {
-  const p = window.claude && typeof window.claude.use === 'function' ? window.claude.use('tts') : null;
-  if (p && typeof p.then === 'function') p.then(t => { T = t || null; fillVoiceSel(); voiceNote(); if (T && typeof T.languages === 'function') Promise.resolve().then(() => T.languages()).then(a => { if (Array.isArray(a) && a.length) { TL = new Set(a.map(x => String(x).toLowerCase().split('-')[0])); fillVoiceSel(); voiceNote(); } }, () => {}); }, () => {});
-} catch (e) {}
 function fillVoiceSel() {
   for (const lang of ['tr', 'ru']) {
     const sel = $('v' + lang[0].toUpperCase() + lang[1]); if (!sel) continue;
