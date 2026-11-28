@@ -77,7 +77,7 @@ body[data-view=vCard] .emb{width:36px;height:36px}
 .pill.fl{display:inline-flex;align-items:center;gap:8px}
 .pill.fl .flag{width:21px;height:14px}
 summary .sl{font-weight:500}
-.foot{margin:4px 0 0;padding:16px 0 12px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.foot{margin:22px 0 0;padding:22px 0 calc(96px + env(safe-area-inset-bottom, 0px));border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .foot-l{font-size:13px;color:var(--mute);letter-spacing:.02em}
 .foot-n{font-size:19px;font-weight:600;color:var(--ink)}
 .foot-t{margin-top:6px;font-size:15px;font-weight:500;color:var(--cob);text-decoration:none}
@@ -246,11 +246,11 @@ select{min-height:44px;flex:1;width:100%}
   <div class="grp"><div class="lbl" data-i18n="level">Уровень</div><div class="chips" id="lvChips"></div></div>
   <div class="grp"><div class="lbl"><span data-i18n="units">Юниты</span><button type="button" id="uAll" data-i18n="selAll">Выбрать все</button></div><div class="uchips" id="uChips"><div class="load" data-i18n="loading">Загружаю словарь…</div></div></div>
   <div class="grp"><div class="lbl" data-i18n="cat">Раздел</div><div class="pills" id="catChips"></div></div>
-  <div class="grp"><div class="lbl" data-i18n="qa">Вопрос → ответ</div>
-    <div class="seg c3" id="dirSeg"><button type="button" data-v="ru">RU+QQ → TR</button><button type="button" data-v="tr">TR → RU+QQ</button><button type="button" data-v="mix" data-i18n="mix">Вперемешку</button></div>
-  </div>
   <div class="grp"><div class="lbl" id="lngLbl">Языки перевода</div>
     <div class="pills" id="lngChips"><button type="button" class="pill fl" data-l="ru" lang="ru"><svg class="flag" aria-hidden="true" focusable="false"><use href="#fl-ru"/></svg>Русский</button><button type="button" class="pill fl" data-l="kaa" lang="kaa"><svg class="flag" aria-hidden="true" focusable="false"><use href="#fl-kaa"/></svg>Qaraqalpaqsha</button><button type="button" class="pill fl" data-l="uz" lang="uz"><svg class="flag" aria-hidden="true" focusable="false"><use href="#fl-uz"/></svg>Oʻzbekcha</button></div>
+  </div>
+  <div class="grp"><div class="lbl" data-i18n="qa">Вопрос → ответ</div>
+    <div class="seg c3" id="dirSeg"><button type="button" data-v="ru">RU+QQ → TR</button><button type="button" data-v="tr">TR → RU+QQ</button><button type="button" data-v="mix" data-i18n="mix">Вперемешку</button></div>
   </div>
   <div class="grp"><div class="lbl" data-i18n="size">Слов в круге</div>
     <div class="seg c4" id="sizeSeg"><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button><button type="button" data-v="30">30</button><button type="button" data-v="0" data-i18n="all">Все</button></div>
