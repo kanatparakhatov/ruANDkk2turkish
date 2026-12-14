@@ -1,9 +1,9 @@
-/* Yeni İstanbul словарь — работа без интернета.
-   Страница и словарь: сначала сеть (свежая версия), без сети или при очень медленной сети — сохранённая копия.
+/* Yeni İstanbul: словарь и грамматика — работа без интернета.
+   Страница, словарь и грамматика: сначала сеть (свежая версия), без сети или при очень медленной сети — сохранённая копия.
    Шрифты: из сохранённой копии. */
-const V = 'yi-v1', VF = 'yi-v1-fonts';
+const V = 'yi-v2', VF = 'yi-v1-fonts';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
-  'data/index.json', 'data/A1.json', 'data/A2.json', 'data/B1.json', 'data/B2.json'];
+  'data/index.json', 'data/A1.json', 'data/A2.json', 'data/B1.json', 'data/B2.json', 'data/grammar.json'];
 const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 
 self.addEventListener('install', e => {

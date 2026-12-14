@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yeni İstanbul словарь</title>
-<meta name="description" content="Повторение словаря Yeni İstanbul A1–B2: турецкий, русский, каракалпакский, узбекский — карточки с озвучкой и примерами.">
+<meta name="description" content="Yeni İstanbul: словарь A1–B2 (турецкий, русский, каракалпакский, узбекский) с карточками и озвучкой и грамматика A1–C1 с упражнениями.">
 <meta name="author" content="Парахатов Канат">
 <meta name="theme-color" content="#1d49b8">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -248,6 +248,123 @@ select{min-height:44px;flex:1;width:100%}
 .tv mark{background:none;color:var(--red);font-weight:700;padding:0;border-radius:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .tv mark.gap{text-decoration:none}
 .r3 button.sug{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--ink)}
+:root{--sf:#c2410c;--vio:#6d28d9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sf:#ffad73;--vio:#c9b8ff}}
+:root[data-theme=dark]{--sf:#ffad73;--vio:#c9b8ff}
+#homeTop{margin:0 0 18px}
+.mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:5px}
+.mode button{min-height:54px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:17px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 6px}
+.mode svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mode button[aria-selected=true]{background:var(--cobB);color:#fff}
+body[data-view=vTopic] .hdr{padding-top:12px;padding-bottom:12px}
+body[data-view=vTopic] .hdr p{display:none}
+body[data-view=vTopic] .hdr h1{font-size:24px}
+body[data-view=vTopic] .emb{width:36px;height:36px}
+.gresume{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 18px;color:var(--ink);font:inherit;cursor:pointer}
+.gresume .gr-l{font-size:13px;color:var(--mute)}
+.gresume .gr-t{font-size:16px;line-height:1.3}
+.gresume .gr-t b{color:var(--cob);margin-right:6px}
+#gLv{grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}
+#gLv .chip{min-height:54px}
+.chip .gic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;vertical-align:-4px}
+.gsearch input{width:100%;min-height:48px;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.glvh{font-size:21px;line-height:1.2;font-weight:700;margin:18px 0 4px;text-wrap:balance}
+.glvs{margin:0 0 4px;color:var(--mute);font-size:14px}
+.gdone{margin:0 0 6px;font-size:13px;color:var(--mute)}
+.gresh{font-size:14px;font-weight:600;color:var(--mute);margin:18px 0 2px}
+.glist{list-style:none;margin:0;padding:0}
+.gti{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;min-height:56px;padding:10px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;line-height:1.3;cursor:pointer;border-radius:10px}
+.gti:hover{background:var(--soft)}
+.gti .gn{font-size:14px;font-weight:600;color:var(--cob)}
+.gti .gst{font-size:13px;color:var(--mute);white-space:nowrap}
+.gti .gst.ok{color:var(--tq);font-weight:700;font-size:16px}
+.gsnip{display:block;font-size:13px;color:var(--mute);margin-top:3px;overflow-wrap:anywhere}
+.nb{white-space:nowrap}
+.glegend{margin-top:22px}
+.glegend .gc{padding:0 0 12px}
+.gpdf{display:flex;align-items:center;gap:10px;min-height:48px;margin:12px 0 0;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;color:var(--cob);font-weight:500;text-decoration:none}
+.gpdf svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.gfoot{padding-bottom:calc(32px + env(safe-area-inset-bottom, 0px))}
+.gtl{font-size:15px;color:var(--mute);font-weight:600}
+.gh2{font-size:24px;font-size:clamp(22px,5.6vw,28px);line-height:1.2;letter-spacing:-.01em;font-weight:700;margin:2px 0 14px;text-wrap:balance}
+.gc{font-size:16px;line-height:1.55;overflow-wrap:break-word}
+.gc p{margin:0 0 10px}
+.gc b{font-weight:600}
+.gt{color:var(--cob);font-weight:500}
+.gs{color:var(--sf);font-weight:700}
+.gh2 .gt{font-weight:700}
+.gh3{font-size:17px;line-height:1.3;font-weight:600;margin:22px 0 8px}
+.gtw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 14px;border:1px solid var(--line);border-radius:12px}
+.gtab{border-collapse:collapse;width:100%;font-size:14px;line-height:1.38}
+.gtab.w5{min-width:540px}
+.gtab.w7{min-width:660px}
+.gtab th{background:var(--cobB);color:#fff;font-weight:600;text-align:left;vertical-align:bottom;padding:7px 9px}
+.gtab th .gt,.gtab th .gs{color:#fff}
+.gtab td{padding:7px 9px;border-top:1px solid var(--line);vertical-align:top}
+.gtab td+td,.gtab th+th{border-left:1px solid var(--line)}
+.gtab tbody tr:nth-child(even) td{background:var(--soft)}
+.gtab td:first-child{font-weight:500}
+.gtab.nh td:first-child{font-weight:400}
+.gtab.w5 td:first-child,.gtab.w5 th:first-child,.gtab.w7 td:first-child,.gtab.w7 th:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--line),4px 0 6px -3px rgba(10,22,64,.22)}
+.gtab.w5 td:first-child,.gtab.w7 td:first-child{background:var(--bg)}
+.gtab.w5 tbody tr:nth-child(even) td:first-child,.gtab.w7 tbody tr:nth-child(even) td:first-child{background:var(--soft)}
+.ghint{font-size:13px;color:var(--mute);margin:8px 0 -4px}
+.gex{list-style:none;margin:6px 0 14px;padding:0}
+.gex li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:start;padding:4px 0}
+.gtx{padding-top:5px}
+.gru{color:var(--mute)}
+.gsay{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--cob);display:grid;place-items:center;cursor:pointer;padding:0}
+.gsay svg{width:18px;height:18px}
+.gsay.on{background:var(--cobB);border-color:var(--cobB);color:#fff}
+body.mute .gsay{display:none}
+body.mute .gex li{grid-template-columns:minmax(0,1fr)}
+.gbl{margin:4px 0 12px;padding-left:22px}
+.gbl li{margin:0 0 6px}
+.gbox{margin:12px 0 14px;padding:10px 14px 2px;border-radius:14px;border-left:4px solid;font-size:15px;line-height:1.5}
+.gbox p{margin:0 0 8px}
+.gbt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+.gbox.exc{background:rgba(201,58,36,.09);border-color:var(--redB)}
+.gbox.exc .gbt{color:var(--red)}
+.gbox.tip{background:rgba(8,122,117,.1);border-color:var(--tqB)}
+.gbox.tip .gbt{color:var(--tq)}
+.gbox.err{background:rgba(196,110,0,.11);border-color:#c46e00}
+.gbox.err .gbt{color:var(--warn)}
+.gbox.cmp{background:rgba(109,40,217,.09);border-color:var(--vio)}
+.gbox.cmp .gbt{color:var(--vio)}
+.gx{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;font-weight:600;color:var(--cob);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
+.gexr{margin:18px 0;border:1.5px dashed var(--line);border-radius:16px;padding:12px 14px 14px;background:var(--bg)}
+.gexh{margin:0 0 6px;font-size:15px;line-height:1.45}
+.gitems{list-style:none;margin:0;padding:0;counter-reset:gi}
+.gitems li{counter-increment:gi;padding:9px 0;border-top:1px solid var(--line)}
+.gitems li:first-child{border-top:0}
+.gq{display:flex;gap:6px;font-size:16px;line-height:1.4;margin:0 0 6px}
+.gitems li.il{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px 10px;align-items:center}
+.gitems li.il .gq{margin:0}
+.gitems li.il .gfb{grid-column:1/-1}
+.gq::before{content:counter(gi) ".";color:var(--mute);min-width:24px;flex:none}
+.gin{width:100%;min-height:46px;font-size:17px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:0 12px}
+.gin:focus{outline:none;border-color:var(--cobB);box-shadow:0 0 0 3px rgba(47,93,224,.25)}
+.gin.ok{border-color:var(--tqB);background:rgba(8,122,117,.07)}
+.gin.bad{border-color:var(--redB)}
+.gfb{font-size:14px;line-height:1.45;margin-top:5px}
+.gfb:empty{display:none}
+.gfb.ok{color:var(--tq);font-weight:600}
+.gfb.bad{color:var(--red)}
+.gfb.self,.gfb.rev{color:var(--mute)}
+.gfb .ga{color:var(--ink);font-weight:500}
+.gexr .tkeys{margin-top:10px}
+.gbtns{display:flex;gap:8px;margin-top:12px}
+.gbtns .pri{flex:1 1 auto;padding:0 12px}
+.gbtns .gh{flex:none;padding:0 12px}
+.gbtns .gre{width:44px;padding:0;display:grid;place-items:center}
+.gre svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gscore{margin:10px 0 0;font-weight:600;color:var(--ink)}
+.gscore:empty{display:none}
+.gnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:24px 0 0;padding:0 0 calc(28px + env(safe-area-inset-bottom, 0px))}
+.gnav button{min-height:62px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;text-align:left;padding:8px 12px;line-height:1.25}
+.gnav button.gnx{align-items:flex-end;text-align:right;grid-column:2}
+.gnav small{font-size:13px;color:var(--cob);font-weight:600}
+.gnav span{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body data-view="vSetup">
@@ -256,20 +373,23 @@ select{min-height:44px;flex:1;width:100%}
 <symbol id="orn" viewBox="0 0 64 64"><path d="M56 0A56 56 0 0 1 0 56" style="fill:none;stroke:var(--cob);stroke-width:1.6;opacity:.55"/><circle r="21" style="fill:var(--cob)"/><circle r="14" style="fill:var(--tile)"/><circle r="8" style="fill:var(--tq)"/><g style="fill:var(--tq)"><ellipse rx="10" ry="4.6" transform="rotate(16) translate(33 0)"/><ellipse rx="10" ry="4.6" transform="rotate(45) translate(34 0)"/><ellipse rx="10" ry="4.6" transform="rotate(74) translate(33 0)"/></g><g style="fill:var(--red)"><circle r="3.2" transform="rotate(30.5) translate(47 0)"/><circle r="3.2" transform="rotate(59.5) translate(47 0)"/></g></symbol>
 <symbol id="ros" viewBox="-32 -32 64 64"><g style="fill:#fff"><ellipse rx="10" ry="5" transform="translate(18 0)"/><ellipse rx="10" ry="5" transform="rotate(45) translate(18 0)"/><ellipse rx="10" ry="5" transform="rotate(90) translate(18 0)"/><ellipse rx="10" ry="5" transform="rotate(135) translate(18 0)"/><ellipse rx="10" ry="5" transform="rotate(180) translate(18 0)"/><ellipse rx="10" ry="5" transform="rotate(225) translate(18 0)"/><ellipse rx="10" ry="5" transform="rotate(270) translate(18 0)"/><ellipse rx="10" ry="5" transform="rotate(315) translate(18 0)"/></g><circle r="9" style="fill:#7fe0d6"/><circle r="4" style="fill:#ff8a70"/></symbol>
 <symbol id="spk" viewBox="0 0 24 24"><path d="M3.5 9.2v5.6h3.9l5 4.2V5l-5 4.2z" style="fill:currentColor"/><path d="M16 8.6a4.8 4.8 0 0 1 0 6.8M18.6 6a8.4 8.4 0 0 1 0 12" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"/></symbol>
-<symbol id="fl-ru" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v6.67H0z"/><path fill="#0039a6" d="M0 6.67h30v6.66H0z"/><path fill="#d52b1e" d="M0 13.33h30V20H0z"/></symbol><symbol id="fl-uz" viewBox="0 0 30 20"><path fill="#0099b5" d="M0 0h30v6.4H0z"/><path fill="#ce1126" d="M0 6.4h30v.6H0z"/><path fill="#fff" d="M0 7h30v6H0z"/><path fill="#ce1126" d="M0 13h30v.6H0z"/><path fill="#1eb53a" d="M0 13.6h30V20H0z"/><circle cx="4.8" cy="3.2" r="2.2" fill="#fff"/><circle cx="5.65" cy="3.2" r="1.85" fill="#0099b5"/><g fill="#fff"><circle cx="9.6" cy="1.5" r=".5"/><circle cx="11.1" cy="1.5" r=".5"/><circle cx="12.6" cy="1.5" r=".5"/><circle cx="8.1" cy="3.1" r=".5"/><circle cx="9.6" cy="3.1" r=".5"/><circle cx="11.1" cy="3.1" r=".5"/><circle cx="12.6" cy="3.1" r=".5"/><circle cx="6.6" cy="4.7" r=".5"/><circle cx="8.1" cy="4.7" r=".5"/><circle cx="9.6" cy="4.7" r=".5"/><circle cx="11.1" cy="4.7" r=".5"/><circle cx="12.6" cy="4.7" r=".5"/></g></symbol><symbol id="fl-kaa" viewBox="0 0 30 20"><path fill="#0099b5" d="M0 0h30v6.2H0z"/><path fill="#fff" d="M0 6.2h30v.8H0z"/><path fill="#ce1126" d="M0 6.35h30v.5H0z"/><path fill="#f6c700" d="M0 7h30v6H0z"/><path fill="#fff" d="M0 13h30v.8H0z"/><path fill="#ce1126" d="M0 13.15h30v.5H0z"/><path fill="#1eb53a" d="M0 13.8h30V20H0z"/><circle cx="4.6" cy="3.1" r="2.15" fill="#fff"/><circle cx="5.45" cy="3.1" r="1.8" fill="#0099b5"/><g fill="#fff"><circle cx="7.9" cy="1.6" r=".55"/><circle cx="9.5" cy="1.6" r=".55"/><circle cx="11.1" cy="1.6" r=".55"/><circle cx="8.7" cy="3.6" r=".55"/><circle cx="10.3" cy="3.6" r=".55"/></g></symbol></svg>
+<symbol id="fl-ru" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v6.67H0z"/><path fill="#0039a6" d="M0 6.67h30v6.66H0z"/><path fill="#d52b1e" d="M0 13.33h30V20H0z"/></symbol><symbol id="fl-uz" viewBox="0 0 30 20"><path fill="#0099b5" d="M0 0h30v6.4H0z"/><path fill="#ce1126" d="M0 6.4h30v.6H0z"/><path fill="#fff" d="M0 7h30v6H0z"/><path fill="#ce1126" d="M0 13h30v.6H0z"/><path fill="#1eb53a" d="M0 13.6h30V20H0z"/><circle cx="4.8" cy="3.2" r="2.2" fill="#fff"/><circle cx="5.65" cy="3.2" r="1.85" fill="#0099b5"/><g fill="#fff"><circle cx="9.6" cy="1.5" r=".5"/><circle cx="11.1" cy="1.5" r=".5"/><circle cx="12.6" cy="1.5" r=".5"/><circle cx="8.1" cy="3.1" r=".5"/><circle cx="9.6" cy="3.1" r=".5"/><circle cx="11.1" cy="3.1" r=".5"/><circle cx="12.6" cy="3.1" r=".5"/><circle cx="6.6" cy="4.7" r=".5"/><circle cx="8.1" cy="4.7" r=".5"/><circle cx="9.6" cy="4.7" r=".5"/><circle cx="11.1" cy="4.7" r=".5"/><circle cx="12.6" cy="4.7" r=".5"/></g></symbol><symbol id="fl-kaa" viewBox="0 0 30 20"><path fill="#0099b5" d="M0 0h30v6.2H0z"/><path fill="#fff" d="M0 6.2h30v.8H0z"/><path fill="#ce1126" d="M0 6.35h30v.5H0z"/><path fill="#f6c700" d="M0 7h30v6H0z"/><path fill="#fff" d="M0 13h30v.8H0z"/><path fill="#ce1126" d="M0 13.15h30v.5H0z"/><path fill="#1eb53a" d="M0 13.8h30V20H0z"/><circle cx="4.6" cy="3.1" r="2.15" fill="#fff"/><circle cx="5.45" cy="3.1" r="1.8" fill="#0099b5"/><g fill="#fff"><circle cx="7.9" cy="1.6" r=".55"/><circle cx="9.5" cy="1.6" r=".55"/><circle cx="11.1" cy="1.6" r=".55"/><circle cx="8.7" cy="3.6" r=".55"/><circle cx="10.3" cy="3.6" r=".55"/></g></symbol><symbol id="ic-dict" viewBox="0 0 24 24"><path d="M3 5.5Q3 4.5 4 4.5H9.5Q12 4.5 12 7V20Q12 18.5 10 18.5H4Q3 18.5 3 17.5ZM21 5.5Q21 4.5 20 4.5H14.5Q12 4.5 12 7V20Q12 18.5 14 18.5H20Q21 18.5 21 17.5Z"/></symbol><symbol id="ic-gram" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2.2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol><symbol id="ic-tab" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M3.5 14.5h17M9.5 5v14"/></symbol><symbol id="ic-redo" viewBox="0 0 24 24"><path d="M4.6 13.5A7.5 7.5 0 1 0 7 6.7"/><path d="M7.4 2.8 7 6.9l4.1.5"/></symbol></svg>
 
 <header class="hdr">
-  <div><h1>Yeni İstanbul</h1><p data-i18n="sub">Словарь по юнитам · TR · RU · QQ · UZ</p></div>
+  <div><h1>Yeni İstanbul</h1><p data-i18n="sub" id="hdrSub">Словарь по юнитам · TR · RU · QQ · UZ</p></div>
   <svg class="emb" aria-hidden="true" focusable="false"><use href="#ros"/></svg>
 </header>
 
 <main class="panel">
-<section id="vSetup">
+<div id="homeTop">
   <div class="lpick"><span class="lpick-l" data-i18n="uiLangL">Язык сайта</span>
     <div class="lsel" id="uiPick"><button type="button" class="lsel-b" id="uiBtn" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="uiLang" aria-label="Язык интерфейса"><span class="lsel-c" id="uiCur"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="lsel-m" id="uiList" role="listbox" hidden><button type="button" role="option" data-v="ru" lang="ru"><svg class="flag" aria-hidden="true" focusable="false"><use href="#fl-ru"/></svg><span>Русский</span></button><button type="button" role="option" data-v="kaa" lang="kaa"><svg class="flag" aria-hidden="true" focusable="false"><use href="#fl-kaa"/></svg><span>Qaraqalpaqsha</span></button><button type="button" role="option" data-v="uz" lang="uz"><svg class="flag" aria-hidden="true" focusable="false"><use href="#fl-uz"/></svg><span>Oʻzbekcha</span></button></div>
     </div>
   </div>
+  <div class="mode" id="modeSeg" role="tablist" data-i18n-aria="modeAria" aria-label="Раздел сайта"><button type="button" role="tab" data-m="dict"><svg aria-hidden="true" focusable="false"><use href="#ic-dict"/></svg><span data-i18n="mDict">Словарь</span></button><button type="button" role="tab" data-m="gram"><svg aria-hidden="true" focusable="false"><use href="#ic-gram"/></svg><span data-i18n="mGram">Грамматика</span></button></div>
+</div>
+<section id="vSetup">
   <div class="resume" id="resume" hidden>
     <p id="resumeT"></p>
     <div class="row"><button type="button" class="pri" id="resumeGo" data-i18n="resumeGo">Продолжить</button><button type="button" class="gh" id="resumeDrop" data-i18n="resumeDrop">Сбросить</button></div>
@@ -383,12 +503,32 @@ select{min-height:44px;flex:1;width:100%}
   <p class="small" data-i18n="ownNote"></p>
   <div style="height:24px"></div>
 </section>
+
+<section id="vGram" hidden>
+  <button type="button" class="gresume" id="gResumeGo" hidden></button>
+  <div class="grp"><div class="lbl" data-i18n="level">Уровень</div><div class="chips" id="gLv"></div></div>
+  <div class="gsearch"><input type="search" id="gQ" autocomplete="off" data-i18n-ph="gSearchPh" data-i18n-aria="gSearchAria" placeholder="Тема или аффикс" aria-label="Поиск по грамматике"></div>
+  <div id="gList"><div class="load" data-i18n="gLoading">Загружаю грамматику…</div></div>
+  <details class="grp vbox glegend" id="gLegend"><summary><b class="sl" data-i18n="gLegend">Условные обозначения</b></summary><div class="gc" id="gLegendBody"></div></details>
+  <p class="small" id="gRuOnly" data-i18n="gRuOnly" hidden></p>
+  <p class="small" data-i18n="gNote"></p>
+  <a class="gpdf" id="gPdf" href="Yeni-Istanbul-Grammatika-A1-C1.pdf" download hidden><svg aria-hidden="true" focusable="false"><use href="#ic-gram"/></svg><span data-i18n="gPdf">Скачать методичку (PDF)</span></a>
+  <button type="button" class="link" id="gResetSt" data-i18n="gResetSt">Сбросить прогресс грамматики</button>
+  <div class="foot gfoot"><span class="foot-l" data-i18n="author">Автор</span><b class="foot-n" data-i18n="authorName">Парахатов Канат</b><a class="foot-t" href="https://t.me/kanat_parakhatov" target="_blank" rel="noopener">Telegram · @kanat_parakhatov</a></div>
+</section>
+
+<section id="vTopic" hidden>
+  <div class="top"><button type="button" class="gh sm" id="gBack">← Темы</button><b class="gtl" id="gTLabel"></b><span style="width:60px"></span></div>
+  <h2 class="gh2" id="gTTitle"></h2>
+  <article class="gc" id="gBody"></article>
+  <nav class="gnav"><button type="button" class="gh gpv" id="gPrev" data-i18n-aria="gPrevA"></button><button type="button" class="gh gnx" id="gNext" data-i18n-aria="gNextA"></button></nav>
+</section>
 </main>
 
 <script>
 {
 const CATS = ['n', 'v', 'a', 'o'];
-const UIS = {"ru":{"title":"Yeni İstanbul словарь","sub":"Словарь по юнитам · TR · RU · QQ · UZ","uiLangL":"Язык сайта","uiLang":"Язык интерфейса","resumeGo":"Продолжить","resumeDrop":"Сбросить","level":"Уровень","units":"Юниты","selAll":"Выбрать все","loading":"Загружаю словарь…","cat":"Раздел","tlangs":"Языки перевода","tlQ":"Языки вопроса","tlA":"Языки ответа","qa":"Вопрос → ответ","mix":"Вперемешку","size":"Слов в круге","all":"Все","voice":"Озвучка","sayQ":"Читать вопрос вслух","sayA":"Читать ответ после «Показать ответ»","sayEx":"Читать турецкий пример после ответа","vTr":"Турецкий голос","vRu":"Русский голос","rate":"Скорость речи","tTr":"Проверить: Merhaba!","tRu":"Проверить: Привет!","vHelp":"Голос зависит от устройства. Самые живые: на компьютере — браузер Microsoft Edge (голоса «Online (Natural)»); на iPhone — Настройки → Универсальный доступ → Устный контент → Голоса → скачайте турецкий голос «улучшенный»; на Android — Настройки → Синтез речи → Google → скачайте турецкий. Для каракалпакского и узбекского языков голосов нет, они только показываются.","read":"Подготовка","test":"Сдача словаря","testShort":"Сдача","testSub":"выберите юнит и раздел","readN":"читать {w}","noWords":"нет слов","loadingShort":"Загрузка…","hard":"Трудные слова","own":"Свои слова","ownLow":"свои слова","ownChip":"Свои","note":"Слова и каракалпакский перевод — из словаря UMU Mektebi к учебнику Yeni İstanbul. Русский и узбекский перевод и примеры составлены с помощью ИИ: в них возможны неточности. Прогресс хранится в этом браузере.","resetSt":"Сбросить статистику","resetAsk":"Нажмите ещё раз, чтобы сбросить","resetDone":"Статистика сброшена","author":"Автор","authorName":"Парахатов Канат","exit":"Выйти","undo":"Отменить","reveal":"Показать ответ","space":"пробел","bF":"Не сдал","bS":"Синоним","bP":"Сдал","figP":"сдал","figS":"синоним","figF":"не сдал","incSyn":"Повторить и слова-синонимы","rUndo":"Отменить отметку","rNew":"Новая сессия","back":"Назад","searchPh":"Поиск: TR · RU · QQ · UZ","searchAria":"Поиск по словарю","rdHide":"Прятать турецкий","play":"Слушать подряд","stop":"Стоп","ownHelp":"По одному слову на строке: <b>турецкий - русский - каракалпакский - узбекский</b>, например <b>kitap - книга - kitap - kitob</b>. Не все переводы обязательны (русский узнаётся по кириллице), например <b>kitap - книга - kitap</b>. Строка «# A2 · Глаголы» переключает уровень и раздел для строк под ней.","ownPh":"kitap - книга - kitap - kitob\nokumak - читать - oqıw - oʻqimoq","oAdd":"Добавить","oCopy":"Скопировать список","ownListAria":"Список своих слов","ownNote":"Свои слова хранятся только в этом браузере и появляются в выбранном уровне как юнит «Свои». Скопируйте список и поделитесь им: другие вставят его в это же поле у себя.","ownEmpty":"Пока нет своих слов.","del":"Удалить {w}","added":"Добавлено: {n}","dupl":"уже были: {n}","bad":"не распознано: {n} (нужен разделитель « - »)","pasteHint":"Вставьте слова в поле выше.","listEmpty":"Список пуст.","copyHint":"Скопируйте текст из поля ниже.","copied":"Список скопирован — можно поделиться.","loadFail":"Словарь не загрузился. Обновите страницу.","loadFailNet":"Не удалось загрузить словарь. Проверьте интернет и обновите страницу.","loadFailWords":"Не удалось загрузить слова. Проверьте интернет и обновите страницу.","noData":"Нет данных","resumeDone":"Незавершённая сессия ({lv}): круг {r} пройден, ждёт повтора.","resumeAt":"Незавершённая сессия ({lv}): круг {r}, слово {i} из {n}.","vsAuto":"авто","vsQ":"вопрос","vsA":"ответ","vsEx":"пример","vsBtn":"по кнопке","vAuto":"Авто","vClaude":"Голос Claude","vOnline":"онлайн","vNoSynth":"В этом окне озвучка недоступна. Откройте ссылку в браузере Chrome, Safari или Edge.","vPress":"Нажмите «Проверить», чтобы услышать голос.","vNowTr":"Сейчас: турецкий — {tr}","vNowRu":"; русский — {ru}","vNoneTr":" Турецкого голоса на устройстве нет — установите его (см. ниже).","vClaudeLow":"голос Claude","vNone":"нет голоса","unit1":"юнит {u}","unitsN":"юниты {u}","rdSub":"{lv} · {units} · {w}. Нажмите на слово, чтобы увидеть пример.","unitH":"Юнит {u}","notFound":"Ничего не найдено.","ofN":" из {n}","sayW":"Произнести {w}","say":"Произнести","sayEx2":"Произнести пример","sayExRu":"Произнести перевод примера","example":"Пример","round":"Круг {r}","allFirst":"Все слова сданы с первого раза","allIn":"Все слова сданы за {rounds}","roundLeft":"Круг {r}: {w} на повтор","lead":"В сессии {w}, с первого раза сдано {p}.","byRounds":"По кругам","xOfY":"{a} из {b}","failedH":"Не сдал","synH":"Сказал синоним","againF":"Повторить несданные · {n}","againN":"Повторить · {n}","againS":"Повторить синонимы · {n}","againAll":"Ещё раз все слова сессии","cat_n":"Существительные","cat_v":"Глаголы","cat_a":"Прилагательные","cat_o":"Фразы и другое","c1_n":"существительное","c1_v":"глагол","c1_a":"прилагательное","c1_x":"выражение","c1_o":"другое","uProg":"Выучено слов: {k} из {n} ({p}%)","knownOf":"выучено {k} из {n}","ansMode":"Как отвечать","ansRecall":"Вспомнить","ansType":"Написать по-турецки","ansHint":"Пишите турецкое слово — сайт сам проверит. Буквы ç ş ğ ı ö ü есть на кнопках.","typPh":"Напишите по-турецки…","typCheck":"Проверить","typNo":"Не знаю","typKeys":"Турецкие буквы","typOk":"Верно!","typNear":"Почти верно — проверьте буквы","typSyn":"Это синоним — тоже верно","typBad":"Неверно","typNone":"Запомните это слово","typYou":"Вы написали","offline":"✓ Работает и без интернета"},"kaa":{"title":"Yeni İstanbul sózligi","sub":"Unit boyınsha sózlik · TR · RU · QQ · UZ","uiLangL":"Sayt tili","uiLang":"Interfeys tili","resumeGo":"Dawam etiw","resumeDrop":"Óshiriw","level":"Dáreje","units":"Unit","selAll":"Barlıǵın tańlaw","loading":"Sózlik júklenbekte…","cat":"Bólim","tlangs":"Awdarma tilleri","tlQ":"Soraw tilleri","tlA":"Juwap tilleri","qa":"Soraw → juwap","mix":"Aralas","size":"Aynalımdaǵı sózler","all":"Barlıǵı","voice":"Dawıs","sayQ":"Sorawdı dawıslap oqıw","sayA":"«Juwaptı kórsetiw» basılǵannan keyin juwaptı oqıw","sayEx":"Juwaptan keyin túrkshe mısaldı oqıw","vTr":"Túrkshe dawıs","vRu":"Orıssha dawıs","rate":"Sóylew tezligi","tTr":"Tekseriw: Merhaba!","tRu":"Tekseriw: Привет!","vHelp":"Dawıs qurılmaǵa baylanıslı. Eń jaqsı dawıslar: kompyuterde — Microsoft Edge brauzeri («Online (Natural)» dawısları); iPhone-da — Settings → Accessibility → Spoken Content → Voices → Turkish dawısın («Enhanced») júklep alıń; Android-ta — Settings → Text-to-speech → Google → Turkish tilin júklep alıń. Qaraqalpaq hám ózbek tilleri ushın dawıs joq, olar tek jazıwda kórsetiledi.","read":"Tayarlıq","test":"Sózlik tapsırıw","testShort":"Tapsırıw","testSub":"unit hám bólimdi tańlań","readN":"{w}di oqıw","noWords":"sóz joq","loadingShort":"Júklenbekte…","hard":"Qıyın sózler","own":"Óz sózlerim","ownLow":"óz sózlerim","ownChip":"Ózim","note":"Sózler hám qaraqalpaqsha awdarma — Yeni İstanbul sabaqlıǵına arnalǵan UMU Mektebi sózliginen. Orıssha hám ózbekshe awdarma, mısallar jasalma intellekt járdeminde dúzilgen: olarda qátelikler bolıwı múmkin. Nátiyjeler usı brauzerde saqlanadı.","resetSt":"Statistikanı óshiriw","resetAsk":"Óshiriw ushın jáne bir ret basıń","resetDone":"Statistika óshirildi","author":"Avtor","authorName":"Qanat Paraxatov","exit":"Shıǵıw","undo":"Qaytarıw","reveal":"Juwaptı kórsetiw","space":"probel","bF":"Tapsırmadı","bS":"Sinonim","bP":"Tapsırdı","figP":"tapsırdı","figS":"sinonim","figF":"tapsırmadı","incSyn":"Sinonim aytılǵan sózlerdi de qaytalaw","rUndo":"Belgini biykarlaw","rNew":"Jańa sessiya","back":"Artqa","searchPh":"Izlew: TR · RU · QQ · UZ","searchAria":"Sózlikten izlew","rdHide":"Túrkshesin jasırıw","play":"Izbe-iz tıńlaw","stop":"Toqtatıw","ownHelp":"Hár qatarǵa bir sóz: <b>túrkshe - orıssha - qaraqalpaqsha - ózbekshe</b>, mısalı <b>kitap - книга - kitap - kitob</b>. Barlıq awdarmalardı jazıw shárt emes, mısalı <b>kitap - kitap</b>. «# A2 · Feyiller» qatarı onnan keyingi qatarlar ushın dárejeni hám bólimdi ózgertedi.","ownPh":"kitap - kitap\nokumak - oqıw","oAdd":"Qosıw","oCopy":"Dizimdi kóshiriw","ownListAria":"Óz sózlerim dizimi","ownNote":"Óz sózlerińiz tek usı brauzerde saqlanadı hám tańlanǵan dárejede «Ózim» uniti bolıp kórinedi. Dizimdi kóshirip, basqalar menen bólisiń: olar onı ózlerindegi usı maydanǵa qoyadı.","ownEmpty":"Házirshe óz sózler joq.","del":"Óshiriw: {w}","added":"Qosıldı: {n}","dupl":"burınnan bar edi: {n}","bad":"tanılmadı: {n} (« - » ajıratqıshı kerek)","pasteHint":"Sózlerdi joqarıdaǵı maydanǵa jazıń.","listEmpty":"Dizim bos.","copyHint":"Tómendegi maydannan tekstti kóshirip alıń.","copied":"Dizim kóshirildi — bólisiwge boladı.","loadFail":"Sózlik júklenbedi. Betti jańalań.","loadFailNet":"Sózlikti júklew múmkin bolmadı. Internetti tekserip, betti jańalań.","loadFailWords":"Sózlerdi júklew múmkin bolmadı. Internetti tekserip, betti jańalań.","noData":"Maǵlıwmat joq","resumeDone":"Tamamlanbaǵan sessiya ({lv}): {r}-aynalım tawsıldı, qaytalawdı kútip tur.","resumeAt":"Tamamlanbaǵan sessiya ({lv}): {r}-aynalım, {n} sózden {i}-si.","vsAuto":"avto","vsQ":"soraw","vsA":"juwap","vsEx":"mısal","vsBtn":"túyme menen","vAuto":"Avto","vClaude":"Claude dawısı","vOnline":"onlayn","vNoSynth":"Bul aynada dawıs islemeydi. Siltemeni Chrome, Safari yamasa Edge brauzerinde ashıń.","vPress":"Dawıstı esitiw ushın «Tekseriw» túymesin basıń.","vNowTr":"Házir: túrkshe — {tr}","vNowRu":"; orıssha — {ru}","vNoneTr":" Qurılmada túrkshe dawıs joq — onı ornatıń (tómende qarań).","vClaudeLow":"Claude dawısı","vNone":"dawıs joq","unit1":"unit {u}","unitsN":"unit {u}","rdSub":"{lv} · {units} · {w}. Mısaldı kóriw ushın sózdi basıń.","unitH":"Unit {u}","notFound":"Hesh nárse tabılmadı.","ofN":" / {n}","sayW":"Esittiriw: {w}","say":"Esittiriw","sayEx2":"Mısaldı esittiriw","sayExRu":"Mısal awdarmasın esittiriw","example":"Mısal","round":"{r}-aynalım","allFirst":"Barlıq sózler birinshi márte tapsırıldı","allIn":"Barlıq sózler {r} aynalımda tapsırıldı","roundLeft":"{r}-aynalım: {w} qaytalawǵa","lead":"Sessiyada {w}, birinshi márte {p} sóz tapsırıldı.","byRounds":"Aynalımlar boyınsha","xOfY":"{a} / {b}","failedH":"Tapsırılmaǵan sózler","synH":"Sinonim aytılǵan","againF":"Tapsırılmaǵanlardı qaytalaw · {n}","againN":"Qaytalaw · {n}","againS":"Sinonimlerdi qaytalaw · {n}","againAll":"Sessiyanıń barlıq sózlerin jáne bir ret","cat_n":"Atlıqlar","cat_v":"Feyiller","cat_a":"Kelbetlikler","cat_o":"Sóz dizbegi hám basqa","c1_n":"atlıq","c1_v":"feyil","c1_a":"kelbetlik","c1_x":"sóz dizbegi","c1_o":"basqa","uProg":"Úyrengen sózler: {k} / {n} ({p}%)","knownOf":"úyrenilgen: {k} / {n}","ansMode":"Qalay juwap beriw","ansRecall":"Eske túsiriw","ansType":"Túrkshe jazıw","ansHint":"Túrkshe sózdi jazıń — sayt ózi tekseredi. ç ş ğ ı ö ü háripleri túymelerde bar.","typPh":"Túrkshe jazıń…","typCheck":"Tekseriw","typNo":"Bilmeymen","typKeys":"Túrk háripleri","typOk":"Durıs!","typNear":"Derlik durıs — háriplerdi tekseriń","typSyn":"Bul sinonim — bul da durıs","typBad":"Qáte","typNone":"Bul sózdi yadlań","typYou":"Siz jazdıńız","offline":"✓ Internetsiz de isleydi"},"uz":{"title":"Yeni İstanbul lugʻati","sub":"Unit boʻyicha lugʻat · TR · RU · QQ · UZ","uiLangL":"Sayt tili","uiLang":"Interfeys tili","resumeGo":"Davom etish","resumeDrop":"Bekor qilish","level":"Daraja","units":"Unit","selAll":"Hammasini tanlash","loading":"Lugʻat yuklanmoqda…","cat":"Boʻlim","tlangs":"Tarjima tillari","tlQ":"Savol tillari","tlA":"Javob tillari","qa":"Savol → javob","mix":"Aralash","size":"Turdagi soʻzlar","all":"Hammasi","voice":"Ovoz","sayQ":"Savolni ovoz chiqarib oʻqish","sayA":"«Javobni koʻrsatish» bosilgandan keyin javobni oʻqish","sayEx":"Javobdan keyin turkcha misolni oʻqish","vTr":"Turkcha ovoz","vRu":"Ruscha ovoz","rate":"Nutq tezligi","tTr":"Tekshirish: Merhaba!","tRu":"Tekshirish: Привет!","vHelp":"Ovoz qurilmaga bogʻliq. Eng yaxshi ovozlar: kompyuterda — Microsoft Edge brauzeri («Online (Natural)» ovozlari); iPhone’da — Settings → Accessibility → Spoken Content → Voices → Turkish ovozini («Enhanced») yuklab oling; Android’da — Settings → Text-to-speech → Google → Turkish tilini yuklab oling. Qoraqalpoq va oʻzbek tillari uchun ovoz yoʻq, ular faqat yozuvda koʻrsatiladi.","read":"Tayyorgarlik","test":"Lugʻat topshirish","testShort":"Topshirish","testSub":"unit va boʻlimni tanlang","readN":"{w}ni oʻqish","noWords":"soʻz yoʻq","loadingShort":"Yuklanmoqda…","hard":"Qiyin soʻzlar","own":"Oʻz soʻzlarim","ownLow":"oʻz soʻzlarim","ownChip":"Oʻzim","note":"Soʻzlar va qoraqalpoqcha tarjima — Yeni İstanbul darsligi uchun UMU Mektebi lugʻatidan. Ruscha va oʻzbekcha tarjima hamda misollar sunʼiy intellekt yordamida tuzilgan: ularda xatolar boʻlishi mumkin. Natijalar shu brauzerda saqlanadi.","resetSt":"Statistikani tozalash","resetAsk":"Tozalash uchun yana bir marta bosing","resetDone":"Statistika tozalandi","author":"Muallif","authorName":"Qanat Paraxatov","exit":"Chiqish","undo":"Bekor qilish","reveal":"Javobni koʻrsatish","space":"probel","bF":"Topshirmadi","bS":"Sinonim","bP":"Topshirdi","figP":"topshirdi","figS":"sinonim","figF":"topshirmadi","incSyn":"Sinonim aytilgan soʻzlarni ham takrorlash","rUndo":"Belgini bekor qilish","rNew":"Yangi sessiya","back":"Orqaga","searchPh":"Qidirish: TR · RU · QQ · UZ","searchAria":"Lugʻatdan qidirish","rdHide":"Turkchasini yashirish","play":"Ketma-ket tinglash","stop":"Toʻxtatish","ownHelp":"Har qatorga bitta soʻz: <b>turkcha - ruscha - qoraqalpoqcha - oʻzbekcha</b>, masalan <b>kitap - книга - kitap - kitob</b>. Hamma tarjimalarni yozish shart emas, masalan <b>kitap - kitap - kitob</b>. «# A2 · Feʼllar» qatori undan keyingi qatorlar uchun daraja va boʻlimni oʻzgartiradi.","ownPh":"kitap - kitap - kitob\nokumak - oqıw - oʻqimoq","oAdd":"Qoʻshish","oCopy":"Roʻyxatni nusxalash","ownListAria":"Oʻz soʻzlarim roʻyxati","ownNote":"Oʻz soʻzlaringiz faqat shu brauzerda saqlanadi va tanlangan darajada «Oʻzim» uniti boʻlib chiqadi. Roʻyxatni nusxalab, boshqalar bilan ulashing: ular uni oʻzlaridagi shu maydonga qoʻyadi.","ownEmpty":"Hozircha oʻz soʻzlar yoʻq.","del":"Oʻchirish: {w}","added":"Qoʻshildi: {n}","dupl":"avvaldan bor edi: {n}","bad":"aniqlanmadi: {n} (« - » ajratgichi kerak)","pasteHint":"Soʻzlarni yuqoridagi maydonga yozing.","listEmpty":"Roʻyxat boʻsh.","copyHint":"Quyidagi maydondan matnni nusxalab oling.","copied":"Roʻyxat nusxalandi — ulashish mumkin.","loadFail":"Lugʻat yuklanmadi. Sahifani yangilang.","loadFailNet":"Lugʻatni yuklab boʻlmadi. Internetni tekshirib, sahifani yangilang.","loadFailWords":"Soʻzlarni yuklab boʻlmadi. Internetni tekshirib, sahifani yangilang.","noData":"Maʼlumot yoʻq","resumeDone":"Tugallanmagan sessiya ({lv}): {r}-tur tugadi, takrorlash kutilmoqda.","resumeAt":"Tugallanmagan sessiya ({lv}): {r}-tur, {n} ta soʻzdan {i}-si.","vsAuto":"avto","vsQ":"savol","vsA":"javob","vsEx":"misol","vsBtn":"tugma orqali","vAuto":"Avto","vClaude":"Claude ovozi","vOnline":"onlayn","vNoSynth":"Bu oynada ovoz ishlamaydi. Havolani Chrome, Safari yoki Edge brauzerida oching.","vPress":"Ovozni eshitish uchun «Tekshirish» tugmasini bosing.","vNowTr":"Hozir: turkcha — {tr}","vNowRu":"; ruscha — {ru}","vNoneTr":" Qurilmada turkcha ovoz yoʻq — uni oʻrnating (pastga qarang).","vClaudeLow":"Claude ovozi","vNone":"ovoz yoʻq","unit1":"unit {u}","unitsN":"unit {u}","rdSub":"{lv} · {units} · {w}. Misolni koʻrish uchun soʻzni bosing.","unitH":"Unit {u}","notFound":"Hech narsa topilmadi.","ofN":" / {n}","sayW":"Eshittirish: {w}","say":"Eshittirish","sayEx2":"Misolni eshittirish","sayExRu":"Misol tarjimasini eshittirish","example":"Misol","round":"{r}-tur","allFirst":"Barcha soʻzlar birinchi urinishda topshirildi","allIn":"Barcha soʻzlar {r} turda topshirildi","roundLeft":"{r}-tur: {w} takrorlashga","lead":"Sessiyada {w}, birinchi urinishda {p} tasi topshirildi.","byRounds":"Turlar boʻyicha","xOfY":"{a} / {b}","failedH":"Topshirilmagan soʻzlar","synH":"Sinonim aytilgan","againF":"Topshirilmaganlarni takrorlash · {n}","againN":"Takrorlash · {n}","againS":"Sinonimlarni takrorlash · {n}","againAll":"Sessiyadagi barcha soʻzlarni yana bir bor","cat_n":"Otlar","cat_v":"Feʼllar","cat_a":"Sifatlar","cat_o":"Iboralar va boshqa","c1_n":"ot","c1_v":"feʼl","c1_a":"sifat","c1_x":"ibora","c1_o":"boshqa","uProg":"Oʻrganilgan soʻzlar: {k} / {n} ({p}%)","knownOf":"oʻrganilgan: {k} / {n}","ansMode":"Qanday javob berish","ansRecall":"Eslab koʻrish","ansType":"Turkcha yozish","ansHint":"Turkcha soʻzni yozing — sayt oʻzi tekshiradi. ç ş ğ ı ö ü harflari tugmalarda bor.","typPh":"Turkcha yozing…","typCheck":"Tekshirish","typNo":"Bilmayman","typKeys":"Turk harflari","typOk":"Toʻgʻri!","typNear":"Deyarli toʻgʻri — harflarni tekshiring","typSyn":"Bu sinonim — bu ham toʻgʻri","typBad":"Notoʻgʻri","typNone":"Bu soʻzni yodlang","typYou":"Siz yozdingiz","offline":"✓ Internetsiz ham ishlaydi"}};
+const UIS = {"ru":{"title":"Yeni İstanbul — словарь и грамматика","sub":"Словарь по юнитам · TR · RU · QQ · UZ","uiLangL":"Язык сайта","uiLang":"Язык интерфейса","resumeGo":"Продолжить","resumeDrop":"Сбросить","level":"Уровень","units":"Юниты","selAll":"Выбрать все","loading":"Загружаю словарь…","cat":"Раздел","tlangs":"Языки перевода","tlQ":"Языки вопроса","tlA":"Языки ответа","qa":"Вопрос → ответ","mix":"Вперемешку","size":"Слов в круге","all":"Все","voice":"Озвучка","sayQ":"Читать вопрос вслух","sayA":"Читать ответ после «Показать ответ»","sayEx":"Читать турецкий пример после ответа","vTr":"Турецкий голос","vRu":"Русский голос","rate":"Скорость речи","tTr":"Проверить: Merhaba!","tRu":"Проверить: Привет!","vHelp":"Голос зависит от устройства. Самые живые: на компьютере — браузер Microsoft Edge (голоса «Online (Natural)»); на iPhone — Настройки → Универсальный доступ → Устный контент → Голоса → скачайте турецкий голос «улучшенный»; на Android — Настройки → Синтез речи → Google → скачайте турецкий. Для каракалпакского и узбекского языков голосов нет, они только показываются.","read":"Подготовка","test":"Сдача словаря","testShort":"Сдача","testSub":"выберите юнит и раздел","readN":"читать {w}","noWords":"нет слов","loadingShort":"Загрузка…","hard":"Трудные слова","own":"Свои слова","ownLow":"свои слова","ownChip":"Свои","note":"Слова и каракалпакский перевод — из словаря UMU Mektebi к учебнику Yeni İstanbul. Русский и узбекский перевод и примеры составлены с помощью ИИ: в них возможны неточности. Прогресс хранится в этом браузере.","resetSt":"Сбросить статистику","resetAsk":"Нажмите ещё раз, чтобы сбросить","resetDone":"Статистика сброшена","author":"Автор","authorName":"Парахатов Канат","exit":"Выйти","undo":"Отменить","reveal":"Показать ответ","space":"пробел","bF":"Не сдал","bS":"Синоним","bP":"Сдал","figP":"сдал","figS":"синоним","figF":"не сдал","incSyn":"Повторить и слова-синонимы","rUndo":"Отменить отметку","rNew":"Новая сессия","back":"Назад","searchPh":"Поиск: TR · RU · QQ · UZ","searchAria":"Поиск по словарю","rdHide":"Прятать турецкий","play":"Слушать подряд","stop":"Стоп","ownHelp":"По одному слову на строке: <b>турецкий - русский - каракалпакский - узбекский</b>, например <b>kitap - книга - kitap - kitob</b>. Не все переводы обязательны (русский узнаётся по кириллице), например <b>kitap - книга - kitap</b>. Строка «# A2 · Глаголы» переключает уровень и раздел для строк под ней.","ownPh":"kitap - книга - kitap - kitob\nokumak - читать - oqıw - oʻqimoq","oAdd":"Добавить","oCopy":"Скопировать список","ownListAria":"Список своих слов","ownNote":"Свои слова хранятся только в этом браузере и появляются в выбранном уровне как юнит «Свои». Скопируйте список и поделитесь им: другие вставят его в это же поле у себя.","ownEmpty":"Пока нет своих слов.","del":"Удалить {w}","added":"Добавлено: {n}","dupl":"уже были: {n}","bad":"не распознано: {n} (нужен разделитель « - »)","pasteHint":"Вставьте слова в поле выше.","listEmpty":"Список пуст.","copyHint":"Скопируйте текст из поля ниже.","copied":"Список скопирован — можно поделиться.","loadFail":"Словарь не загрузился. Обновите страницу.","loadFailNet":"Не удалось загрузить словарь. Проверьте интернет и обновите страницу.","loadFailWords":"Не удалось загрузить слова. Проверьте интернет и обновите страницу.","noData":"Нет данных","resumeDone":"Незавершённая сессия ({lv}): круг {r} пройден, ждёт повтора.","resumeAt":"Незавершённая сессия ({lv}): круг {r}, слово {i} из {n}.","vsAuto":"авто","vsQ":"вопрос","vsA":"ответ","vsEx":"пример","vsBtn":"по кнопке","vAuto":"Авто","vClaude":"Голос Claude","vOnline":"онлайн","vNoSynth":"В этом окне озвучка недоступна. Откройте ссылку в браузере Chrome, Safari или Edge.","vPress":"Нажмите «Проверить», чтобы услышать голос.","vNowTr":"Сейчас: турецкий — {tr}","vNowRu":"; русский — {ru}","vNoneTr":" Турецкого голоса на устройстве нет — установите его (см. ниже).","vClaudeLow":"голос Claude","vNone":"нет голоса","unit1":"юнит {u}","unitsN":"юниты {u}","rdSub":"{lv} · {units} · {w}. Нажмите на слово, чтобы увидеть пример.","unitH":"Юнит {u}","notFound":"Ничего не найдено.","ofN":" из {n}","sayW":"Произнести {w}","say":"Произнести","sayEx2":"Произнести пример","sayExRu":"Произнести перевод примера","example":"Пример","round":"Круг {r}","allFirst":"Все слова сданы с первого раза","allIn":"Все слова сданы за {rounds}","roundLeft":"Круг {r}: {w} на повтор","lead":"В сессии {w}, с первого раза сдано {p}.","byRounds":"По кругам","xOfY":"{a} из {b}","failedH":"Не сдал","synH":"Сказал синоним","againF":"Повторить несданные · {n}","againN":"Повторить · {n}","againS":"Повторить синонимы · {n}","againAll":"Ещё раз все слова сессии","cat_n":"Существительные","cat_v":"Глаголы","cat_a":"Прилагательные","cat_o":"Фразы и другое","c1_n":"существительное","c1_v":"глагол","c1_a":"прилагательное","c1_x":"выражение","c1_o":"другое","uProg":"Выучено слов: {k} из {n} ({p}%)","knownOf":"выучено {k} из {n}","ansMode":"Как отвечать","ansRecall":"Вспомнить","ansType":"Написать по-турецки","ansHint":"Пишите турецкое слово — сайт сам проверит. Буквы ç ş ğ ı ö ü есть на кнопках.","typPh":"Напишите по-турецки…","typCheck":"Проверить","typNo":"Не знаю","typKeys":"Турецкие буквы","typOk":"Верно!","typNear":"Почти верно — проверьте буквы","typSyn":"Это синоним — тоже верно","typBad":"Неверно","typNone":"Запомните это слово","typYou":"Вы написали","offline":"✓ Работает и без интернета","mDict":"Словарь","mGram":"Грамматика","modeAria":"Раздел сайта","subG":"Грамматика A1–C1 · правила и упражнения","gSearchPh":"Тема или аффикс: -DIğI, için…","gSearchAria":"Поиск по грамматике","gResumeL":"Продолжить с того места","gTopicsBack":"Темы","gPrevA":"Предыдущая тема","gNextA":"Следующая тема","gExN":"Упражнение {n}.","gCheck":"Проверить","gShow":"Показать ответы","gReset":"Заново","gScore":"Верно: {k} из {n}","gBest":"Лучший результат: {k} из {n}","gAll":"Все ответы верны!","gAns":"Ответ","gNear":"Почти — проверьте буквы","gEmpty":"Нет ответа","gSelf":"Сравните с ответом","gDoneN":"Пройдено тем: {k} из {n}","gExDone":"Упражнения: {k} из {n}","gLegend":"Условные обозначения","gRuOnly":"Объяснения грамматики пока только на русском языке.","gNote":"Методичка составлена по программе учебника Yeni İstanbul с помощью ИИ: возможны неточности. Прогресс хранится в этом браузере.","gPdf":"Скачать методичку (PDF)","gTitles":"Темы и аффиксы","gInText":"В тексте тем","gLoading":"Загружаю грамматику…","gLoadFail":"Грамматика не загрузилась. Проверьте интернет и обновите страницу.","gApp":"Приложения","gScroll":"таблицу можно прокрутить вбок","gSkip":"без ответа: {n}","gEmptyAll":"Сначала впишите ответы.","gResetSt":"Сбросить прогресс грамматики"},"kaa":{"title":"Yeni İstanbul — sózlik hám grammatika","sub":"Unit boyınsha sózlik · TR · RU · QQ · UZ","uiLangL":"Sayt tili","uiLang":"Interfeys tili","resumeGo":"Dawam etiw","resumeDrop":"Óshiriw","level":"Dáreje","units":"Unit","selAll":"Barlıǵın tańlaw","loading":"Sózlik júklenbekte…","cat":"Bólim","tlangs":"Awdarma tilleri","tlQ":"Soraw tilleri","tlA":"Juwap tilleri","qa":"Soraw → juwap","mix":"Aralas","size":"Aynalımdaǵı sózler","all":"Barlıǵı","voice":"Dawıs","sayQ":"Sorawdı dawıslap oqıw","sayA":"«Juwaptı kórsetiw» basılǵannan keyin juwaptı oqıw","sayEx":"Juwaptan keyin túrkshe mısaldı oqıw","vTr":"Túrkshe dawıs","vRu":"Orıssha dawıs","rate":"Sóylew tezligi","tTr":"Tekseriw: Merhaba!","tRu":"Tekseriw: Привет!","vHelp":"Dawıs qurılmaǵa baylanıslı. Eń jaqsı dawıslar: kompyuterde — Microsoft Edge brauzeri («Online (Natural)» dawısları); iPhone-da — Settings → Accessibility → Spoken Content → Voices → Turkish dawısın («Enhanced») júklep alıń; Android-ta — Settings → Text-to-speech → Google → Turkish tilin júklep alıń. Qaraqalpaq hám ózbek tilleri ushın dawıs joq, olar tek jazıwda kórsetiledi.","read":"Tayarlıq","test":"Sózlik tapsırıw","testShort":"Tapsırıw","testSub":"unit hám bólimdi tańlań","readN":"{w}di oqıw","noWords":"sóz joq","loadingShort":"Júklenbekte…","hard":"Qıyın sózler","own":"Óz sózlerim","ownLow":"óz sózlerim","ownChip":"Ózim","note":"Sózler hám qaraqalpaqsha awdarma — Yeni İstanbul sabaqlıǵına arnalǵan UMU Mektebi sózliginen. Orıssha hám ózbekshe awdarma, mısallar jasalma intellekt járdeminde dúzilgen: olarda qátelikler bolıwı múmkin. Nátiyjeler usı brauzerde saqlanadı.","resetSt":"Statistikanı óshiriw","resetAsk":"Óshiriw ushın jáne bir ret basıń","resetDone":"Statistika óshirildi","author":"Avtor","authorName":"Qanat Paraxatov","exit":"Shıǵıw","undo":"Qaytarıw","reveal":"Juwaptı kórsetiw","space":"probel","bF":"Tapsırmadı","bS":"Sinonim","bP":"Tapsırdı","figP":"tapsırdı","figS":"sinonim","figF":"tapsırmadı","incSyn":"Sinonim aytılǵan sózlerdi de qaytalaw","rUndo":"Belgini biykarlaw","rNew":"Jańa sessiya","back":"Artqa","searchPh":"Izlew: TR · RU · QQ · UZ","searchAria":"Sózlikten izlew","rdHide":"Túrkshesin jasırıw","play":"Izbe-iz tıńlaw","stop":"Toqtatıw","ownHelp":"Hár qatarǵa bir sóz: <b>túrkshe - orıssha - qaraqalpaqsha - ózbekshe</b>, mısalı <b>kitap - книга - kitap - kitob</b>. Barlıq awdarmalardı jazıw shárt emes, mısalı <b>kitap - kitap</b>. «# A2 · Feyiller» qatarı onnan keyingi qatarlar ushın dárejeni hám bólimdi ózgertedi.","ownPh":"kitap - kitap\nokumak - oqıw","oAdd":"Qosıw","oCopy":"Dizimdi kóshiriw","ownListAria":"Óz sózlerim dizimi","ownNote":"Óz sózlerińiz tek usı brauzerde saqlanadı hám tańlanǵan dárejede «Ózim» uniti bolıp kórinedi. Dizimdi kóshirip, basqalar menen bólisiń: olar onı ózlerindegi usı maydanǵa qoyadı.","ownEmpty":"Házirshe óz sózler joq.","del":"Óshiriw: {w}","added":"Qosıldı: {n}","dupl":"burınnan bar edi: {n}","bad":"tanılmadı: {n} (« - » ajıratqıshı kerek)","pasteHint":"Sózlerdi joqarıdaǵı maydanǵa jazıń.","listEmpty":"Dizim bos.","copyHint":"Tómendegi maydannan tekstti kóshirip alıń.","copied":"Dizim kóshirildi — bólisiwge boladı.","loadFail":"Sózlik júklenbedi. Betti jańalań.","loadFailNet":"Sózlikti júklew múmkin bolmadı. Internetti tekserip, betti jańalań.","loadFailWords":"Sózlerdi júklew múmkin bolmadı. Internetti tekserip, betti jańalań.","noData":"Maǵlıwmat joq","resumeDone":"Tamamlanbaǵan sessiya ({lv}): {r}-aynalım tawsıldı, qaytalawdı kútip tur.","resumeAt":"Tamamlanbaǵan sessiya ({lv}): {r}-aynalım, {n} sózden {i}-si.","vsAuto":"avto","vsQ":"soraw","vsA":"juwap","vsEx":"mısal","vsBtn":"túyme menen","vAuto":"Avto","vClaude":"Claude dawısı","vOnline":"onlayn","vNoSynth":"Bul aynada dawıs islemeydi. Siltemeni Chrome, Safari yamasa Edge brauzerinde ashıń.","vPress":"Dawıstı esitiw ushın «Tekseriw» túymesin basıń.","vNowTr":"Házir: túrkshe — {tr}","vNowRu":"; orıssha — {ru}","vNoneTr":" Qurılmada túrkshe dawıs joq — onı ornatıń (tómende qarań).","vClaudeLow":"Claude dawısı","vNone":"dawıs joq","unit1":"unit {u}","unitsN":"unit {u}","rdSub":"{lv} · {units} · {w}. Mısaldı kóriw ushın sózdi basıń.","unitH":"Unit {u}","notFound":"Hesh nárse tabılmadı.","ofN":" / {n}","sayW":"Esittiriw: {w}","say":"Esittiriw","sayEx2":"Mısaldı esittiriw","sayExRu":"Mısal awdarmasın esittiriw","example":"Mısal","round":"{r}-aynalım","allFirst":"Barlıq sózler birinshi márte tapsırıldı","allIn":"Barlıq sózler {r} aynalımda tapsırıldı","roundLeft":"{r}-aynalım: {w} qaytalawǵa","lead":"Sessiyada {w}, birinshi márte {p} sóz tapsırıldı.","byRounds":"Aynalımlar boyınsha","xOfY":"{a} / {b}","failedH":"Tapsırılmaǵan sózler","synH":"Sinonim aytılǵan","againF":"Tapsırılmaǵanlardı qaytalaw · {n}","againN":"Qaytalaw · {n}","againS":"Sinonimlerdi qaytalaw · {n}","againAll":"Sessiyanıń barlıq sózlerin jáne bir ret","cat_n":"Atlıqlar","cat_v":"Feyiller","cat_a":"Kelbetlikler","cat_o":"Sóz dizbegi hám basqa","c1_n":"atlıq","c1_v":"feyil","c1_a":"kelbetlik","c1_x":"sóz dizbegi","c1_o":"basqa","uProg":"Úyrengen sózler: {k} / {n} ({p}%)","knownOf":"úyrenilgen: {k} / {n}","ansMode":"Qalay juwap beriw","ansRecall":"Eske túsiriw","ansType":"Túrkshe jazıw","ansHint":"Túrkshe sózdi jazıń — sayt ózi tekseredi. ç ş ğ ı ö ü háripleri túymelerde bar.","typPh":"Túrkshe jazıń…","typCheck":"Tekseriw","typNo":"Bilmeymen","typKeys":"Túrk háripleri","typOk":"Durıs!","typNear":"Derlik durıs — háriplerdi tekseriń","typSyn":"Bul sinonim — bul da durıs","typBad":"Qáte","typNone":"Bul sózdi yadlań","typYou":"Siz jazdıńız","offline":"✓ Internetsiz de isleydi","mDict":"Sózlik","mGram":"Grammatika","modeAria":"Sayt bólimi","subG":"Grammatika A1–C1 · qaǵıydalar hám shınıǵıwlar","gSearchPh":"Tema yamasa affiks: -DIğI, için…","gSearchAria":"Grammatikadan izlew","gResumeL":"Toqtaǵan jerden dawam etiw","gTopicsBack":"Temalar","gPrevA":"Aldınǵı tema","gNextA":"Keyingi tema","gExN":"{n}-shınıǵıw.","gCheck":"Tekseriw","gShow":"Juwaplardı kórsetiw","gReset":"Qaytadan","gScore":"Durıs: {k} / {n}","gBest":"Eń jaqsı nátiyje: {k} / {n}","gAll":"Barlıq juwaplar durıs!","gAns":"Juwap","gNear":"Derlik — háriplerdi tekseriń","gEmpty":"Juwap joq","gSelf":"Juwap penen salıstırıń","gDoneN":"Ótilgen temalar: {k} / {n}","gExDone":"Shınıǵıwlar: {k} / {n}","gLegend":"Shártli belgiler","gRuOnly":"Grammatika túsindirmeleri házirshe tek orıs tilinde.","gNote":"Qollanba Yeni İstanbul sabaqlıǵınıń baǵdarlaması boyınsha jasalma intellekt járdeminde dúzilgen: qátelikler bolıwı múmkin. Nátiyjeler usı brauzerde saqlanadı.","gPdf":"Qollanbanı júklep alıw (PDF)","gTitles":"Temalar hám affiksler","gInText":"Temalar tekstinde","gLoading":"Grammatika júklenbekte…","gLoadFail":"Grammatika júklenbedi. Internetti tekserip, betti jańalań.","gApp":"Qosımshalar","gScroll":"kesteni qaptalǵa jıljıtıwǵa boladı","gSkip":"juwapsız: {n}","gEmptyAll":"Aldın juwaplardı jazıń.","gResetSt":"Grammatika nátiyjelerin óshiriw"},"uz":{"title":"Yeni İstanbul — lugʻat va grammatika","sub":"Unit boʻyicha lugʻat · TR · RU · QQ · UZ","uiLangL":"Sayt tili","uiLang":"Interfeys tili","resumeGo":"Davom etish","resumeDrop":"Bekor qilish","level":"Daraja","units":"Unit","selAll":"Hammasini tanlash","loading":"Lugʻat yuklanmoqda…","cat":"Boʻlim","tlangs":"Tarjima tillari","tlQ":"Savol tillari","tlA":"Javob tillari","qa":"Savol → javob","mix":"Aralash","size":"Turdagi soʻzlar","all":"Hammasi","voice":"Ovoz","sayQ":"Savolni ovoz chiqarib oʻqish","sayA":"«Javobni koʻrsatish» bosilgandan keyin javobni oʻqish","sayEx":"Javobdan keyin turkcha misolni oʻqish","vTr":"Turkcha ovoz","vRu":"Ruscha ovoz","rate":"Nutq tezligi","tTr":"Tekshirish: Merhaba!","tRu":"Tekshirish: Привет!","vHelp":"Ovoz qurilmaga bogʻliq. Eng yaxshi ovozlar: kompyuterda — Microsoft Edge brauzeri («Online (Natural)» ovozlari); iPhone’da — Settings → Accessibility → Spoken Content → Voices → Turkish ovozini («Enhanced») yuklab oling; Android’da — Settings → Text-to-speech → Google → Turkish tilini yuklab oling. Qoraqalpoq va oʻzbek tillari uchun ovoz yoʻq, ular faqat yozuvda koʻrsatiladi.","read":"Tayyorgarlik","test":"Lugʻat topshirish","testShort":"Topshirish","testSub":"unit va boʻlimni tanlang","readN":"{w}ni oʻqish","noWords":"soʻz yoʻq","loadingShort":"Yuklanmoqda…","hard":"Qiyin soʻzlar","own":"Oʻz soʻzlarim","ownLow":"oʻz soʻzlarim","ownChip":"Oʻzim","note":"Soʻzlar va qoraqalpoqcha tarjima — Yeni İstanbul darsligi uchun UMU Mektebi lugʻatidan. Ruscha va oʻzbekcha tarjima hamda misollar sunʼiy intellekt yordamida tuzilgan: ularda xatolar boʻlishi mumkin. Natijalar shu brauzerda saqlanadi.","resetSt":"Statistikani tozalash","resetAsk":"Tozalash uchun yana bir marta bosing","resetDone":"Statistika tozalandi","author":"Muallif","authorName":"Qanat Paraxatov","exit":"Chiqish","undo":"Bekor qilish","reveal":"Javobni koʻrsatish","space":"probel","bF":"Topshirmadi","bS":"Sinonim","bP":"Topshirdi","figP":"topshirdi","figS":"sinonim","figF":"topshirmadi","incSyn":"Sinonim aytilgan soʻzlarni ham takrorlash","rUndo":"Belgini bekor qilish","rNew":"Yangi sessiya","back":"Orqaga","searchPh":"Qidirish: TR · RU · QQ · UZ","searchAria":"Lugʻatdan qidirish","rdHide":"Turkchasini yashirish","play":"Ketma-ket tinglash","stop":"Toʻxtatish","ownHelp":"Har qatorga bitta soʻz: <b>turkcha - ruscha - qoraqalpoqcha - oʻzbekcha</b>, masalan <b>kitap - книга - kitap - kitob</b>. Hamma tarjimalarni yozish shart emas, masalan <b>kitap - kitap - kitob</b>. «# A2 · Feʼllar» qatori undan keyingi qatorlar uchun daraja va boʻlimni oʻzgartiradi.","ownPh":"kitap - kitap - kitob\nokumak - oqıw - oʻqimoq","oAdd":"Qoʻshish","oCopy":"Roʻyxatni nusxalash","ownListAria":"Oʻz soʻzlarim roʻyxati","ownNote":"Oʻz soʻzlaringiz faqat shu brauzerda saqlanadi va tanlangan darajada «Oʻzim» uniti boʻlib chiqadi. Roʻyxatni nusxalab, boshqalar bilan ulashing: ular uni oʻzlaridagi shu maydonga qoʻyadi.","ownEmpty":"Hozircha oʻz soʻzlar yoʻq.","del":"Oʻchirish: {w}","added":"Qoʻshildi: {n}","dupl":"avvaldan bor edi: {n}","bad":"aniqlanmadi: {n} (« - » ajratgichi kerak)","pasteHint":"Soʻzlarni yuqoridagi maydonga yozing.","listEmpty":"Roʻyxat boʻsh.","copyHint":"Quyidagi maydondan matnni nusxalab oling.","copied":"Roʻyxat nusxalandi — ulashish mumkin.","loadFail":"Lugʻat yuklanmadi. Sahifani yangilang.","loadFailNet":"Lugʻatni yuklab boʻlmadi. Internetni tekshirib, sahifani yangilang.","loadFailWords":"Soʻzlarni yuklab boʻlmadi. Internetni tekshirib, sahifani yangilang.","noData":"Maʼlumot yoʻq","resumeDone":"Tugallanmagan sessiya ({lv}): {r}-tur tugadi, takrorlash kutilmoqda.","resumeAt":"Tugallanmagan sessiya ({lv}): {r}-tur, {n} ta soʻzdan {i}-si.","vsAuto":"avto","vsQ":"savol","vsA":"javob","vsEx":"misol","vsBtn":"tugma orqali","vAuto":"Avto","vClaude":"Claude ovozi","vOnline":"onlayn","vNoSynth":"Bu oynada ovoz ishlamaydi. Havolani Chrome, Safari yoki Edge brauzerida oching.","vPress":"Ovozni eshitish uchun «Tekshirish» tugmasini bosing.","vNowTr":"Hozir: turkcha — {tr}","vNowRu":"; ruscha — {ru}","vNoneTr":" Qurilmada turkcha ovoz yoʻq — uni oʻrnating (pastga qarang).","vClaudeLow":"Claude ovozi","vNone":"ovoz yoʻq","unit1":"unit {u}","unitsN":"unit {u}","rdSub":"{lv} · {units} · {w}. Misolni koʻrish uchun soʻzni bosing.","unitH":"Unit {u}","notFound":"Hech narsa topilmadi.","ofN":" / {n}","sayW":"Eshittirish: {w}","say":"Eshittirish","sayEx2":"Misolni eshittirish","sayExRu":"Misol tarjimasini eshittirish","example":"Misol","round":"{r}-tur","allFirst":"Barcha soʻzlar birinchi urinishda topshirildi","allIn":"Barcha soʻzlar {r} turda topshirildi","roundLeft":"{r}-tur: {w} takrorlashga","lead":"Sessiyada {w}, birinchi urinishda {p} tasi topshirildi.","byRounds":"Turlar boʻyicha","xOfY":"{a} / {b}","failedH":"Topshirilmagan soʻzlar","synH":"Sinonim aytilgan","againF":"Topshirilmaganlarni takrorlash · {n}","againN":"Takrorlash · {n}","againS":"Sinonimlarni takrorlash · {n}","againAll":"Sessiyadagi barcha soʻzlarni yana bir bor","cat_n":"Otlar","cat_v":"Feʼllar","cat_a":"Sifatlar","cat_o":"Iboralar va boshqa","c1_n":"ot","c1_v":"feʼl","c1_a":"sifat","c1_x":"ibora","c1_o":"boshqa","uProg":"Oʻrganilgan soʻzlar: {k} / {n} ({p}%)","knownOf":"oʻrganilgan: {k} / {n}","ansMode":"Qanday javob berish","ansRecall":"Eslab koʻrish","ansType":"Turkcha yozish","ansHint":"Turkcha soʻzni yozing — sayt oʻzi tekshiradi. ç ş ğ ı ö ü harflari tugmalarda bor.","typPh":"Turkcha yozing…","typCheck":"Tekshirish","typNo":"Bilmayman","typKeys":"Turk harflari","typOk":"Toʻgʻri!","typNear":"Deyarli toʻgʻri — harflarni tekshiring","typSyn":"Bu sinonim — bu ham toʻgʻri","typBad":"Notoʻgʻri","typNone":"Bu soʻzni yodlang","typYou":"Siz yozdingiz","offline":"✓ Internetsiz ham ishlaydi","mDict":"Lugʻat","mGram":"Grammatika","modeAria":"Sayt boʻlimi","subG":"Grammatika A1–C1 · qoidalar va mashqlar","gSearchPh":"Mavzu yoki affiks: -DIğI, için…","gSearchAria":"Grammatikadan qidirish","gResumeL":"Toʻxtagan joydan davom etish","gTopicsBack":"Mavzular","gPrevA":"Oldingi mavzu","gNextA":"Keyingi mavzu","gExN":"{n}-mashq.","gCheck":"Tekshirish","gShow":"Javoblarni koʻrsatish","gReset":"Qaytadan","gScore":"Toʻgʻri: {k} / {n}","gBest":"Eng yaxshi natija: {k} / {n}","gAll":"Barcha javoblar toʻgʻri!","gAns":"Javob","gNear":"Deyarli — harflarni tekshiring","gEmpty":"Javob yoʻq","gSelf":"Javob bilan solishtiring","gDoneN":"Oʻtilgan mavzular: {k} / {n}","gExDone":"Mashqlar: {k} / {n}","gLegend":"Shartli belgilar","gRuOnly":"Grammatika tushuntirishlari hozircha faqat rus tilida.","gNote":"Qoʻllanma Yeni İstanbul darsligi dasturi asosida sunʼiy intellekt yordamida tuzilgan: xatolar boʻlishi mumkin. Natijalar shu brauzerda saqlanadi.","gPdf":"Qoʻllanmani yuklab olish (PDF)","gTitles":"Mavzular va affikslar","gInText":"Mavzular matnida","gLoading":"Grammatika yuklanmoqda…","gLoadFail":"Grammatika yuklanmadi. Internetni tekshirib, sahifani yangilang.","gApp":"Ilovalar","gScroll":"jadvalni yon tomonga surish mumkin","gSkip":"javobsiz: {n}","gEmptyAll":"Avval javoblarni yozing.","gResetSt":"Grammatika natijalarini tozalash"}};
 function ui(k, v) { const d = UIS[CFGUI()] || UIS.ru; let s = d[k] != null ? d[k] : (UIS.ru[k] != null ? UIS.ru[k] : k); if (v) s = s.replace(/\{(\w+)\}/g, (m, n) => v[n] != null ? v[n] : m); return s; }
 function CFGUI() { try { return CFG.ui; } catch (e) { return 'ru'; } }
 const CAT = new Proxy({}, {get: (o, c) => ui('cat_' + String(c))});
@@ -447,6 +587,7 @@ function applyI18n() {
   uiPickSync();
   const oc = $('oCat'); if (oc) { const v = oc.value; oc.innerHTML = CATS.map(c => `<option value="${c}">${CAT[c]}</option>`).join(''); if (v) oc.value = v; }
   setPlayBtn();
+  if (typeof gRefresh === 'function') gRefresh();
 }
 if (![10, 20, 30, 0].includes(CFG.size)) CFG.size = 20;
 CFG.rate = Math.min(1.2, Math.max(0.7, Number(CFG.rate) || 1));
@@ -575,7 +716,10 @@ function voiceNote() {
 
 /* ---------- экраны ---------- */
 function show(v) {
-  for (const id of ['vSetup', 'vCard', 'vRes', 'vOwn', 'vRead']) $(id).hidden = id !== v;
+  for (const id of ['vSetup', 'vCard', 'vRes', 'vOwn', 'vRead', 'vGram', 'vTopic']) $(id).hidden = id !== v;
+  $('homeTop').hidden = !(v === 'vSetup' || v === 'vGram');
+  { const m = v === 'vGram' || v === 'vTopic' ? 'gram' : 'dict'; if (CFG.mode !== m) { CFG.mode = m; saveCfg(); } syncMode(); }
+  if (!window.__YI && v !== 'vTopic' && v !== 'vGram' && /^#g/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
   if (v !== 'vRead') { rdPlaying = false; setPlayBtn(); }
   document.body.dataset.view = v;
   try { window.scrollTo(0, 0); } catch (e) {}
@@ -789,7 +933,7 @@ function tySubmit(giveUp) {
   const val = giveUp ? '' : $('typIn').value;
   if (!giveUp && !val.trim()) { $('typIn').focus(); return; }
   S.tv = tyCheck(w, val);
-  try { $('typIn').blur(); } catch (e) {}
+  try { const ae = document.activeElement; if (ae && ae !== document.body && $('typBox').contains(ae)) ae.blur(); } catch (e) {}
   reveal();
 }
 function renderCard(say) {
@@ -1052,12 +1196,224 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { const n = $('offNote'); if (n) n.hidden = false; }).catch(() => {});
   });
 }
+/* ---------- грамматика ---------- */
+if (!['dict', 'gram'].includes(CFG.mode)) CFG.mode = 'dict';
+const GMODE0 = CFG.mode, GHASH0 = location.hash || '';
+let G = null, GLOAD = null, GT = new Map(), GFLAT = [], GHIST = [], gCur = null, gTimer = 0;
+let GP = store.get('gram', {}); if (!GP || typeof GP !== 'object' || Array.isArray(GP)) GP = {};
+if (!GP.ex || typeof GP.ex !== 'object') GP.ex = {};
+if (!GP.seen || typeof GP.seen !== 'object') GP.seen = {};
+const saveGP = () => store.set('gram', GP);
+function syncMode() {
+  for (const b of $('modeSeg').querySelectorAll('[data-m]')) b.setAttribute('aria-selected', b.dataset.m === CFG.mode);
+  const p = $('hdrSub'); if (p) { p.dataset.i18n = CFG.mode === 'gram' ? 'subG' : 'sub'; p.textContent = ui(p.dataset.i18n); }
+}
+function loadGram() {
+  if (G) return Promise.resolve(G);
+  if (GLOAD) return GLOAD;
+  GLOAD = (window.__YI && window.__YI.gram ? Promise.resolve(window.__YI.gram) : fetch('data/grammar.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })).then(d => {
+    GT = new Map(); GFLAT = [];
+    for (const L of d.levels) for (const t of L.topics) { t.lv = L.code; GT.set(t.id, t); GFLAT.push(t); }
+    d.slugs = new Map(GFLAT.map(t => [t.slug, t.id]));
+    G = d;
+    const lg = $('gLegendBody'); if (lg) lg.innerHTML = d.legend || '';
+    return G;
+  }).catch(e => { GLOAD = null; throw e; });
+  return GLOAD;
+}
+function topicsN(n) { const u = CFGUI(); return u === 'uz' ? n + ' ta mavzu' : u === 'kaa' ? n + ' tema' : n + ' ' + plural(n, 'тема', 'темы', 'тем'); }
+const exKey = (t, i) => t.id + ':' + i;
+function topicStat(t) {
+  const n = t.ex.length; let k = 0, any = false;
+  t.ex.forEach((e, i) => { const r = GP.ex[exKey(t, i)]; if (Array.isArray(r) && r[1]) { any = true; if (r[0] / r[1] >= 0.8) k++; } });
+  return {n, k, any, done: n ? k === n : !!GP.seen[t.id]};
+}
+const stripTags = h => String(h).replace(/<\/?(p|li|td|th|h3|div|ul|ol|tr|table|thead|tbody|br)\b[^>]*>/g, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ').trim();
+function gItem(t, s, snip) {
+  s = s || topicStat(t);
+  const st = s.done ? '✓' : s.any ? s.k + '/' + s.n : '';
+  const tip = s.n ? ui('gExDone', {k: s.k, n: s.n}) : '';
+  return `<li><button type="button" class="gti" data-t="${t.id}"><span class="gn">${esc(t.label)}</span><span class="gtt">${t.title}${snip ? `<span class="gsnip">${snip}</span>` : ''}</span><span class="gst${s.done ? ' ok' : ''}"${tip ? ` title="${esc(tip)}" aria-label="${esc(tip)}"` : ''}>${st}</span></button></li>`;
+}
+function gLv() { return G && G.levels.some(L => L.code === GP.lv) ? GP.lv : 'A1'; }
+function renderGram() {
+  syncMode();
+  $('gRuOnly').hidden = CFGUI() === 'ru';
+  $('gPdf').hidden = !!window.__YI;
+  if (!G) {
+    $('gLv').innerHTML = ''; $('gResumeGo').hidden = true;
+    $('gList').innerHTML = '<div class="load">' + esc(ui('gLoading')) + '</div>';
+    loadGram().then(() => { if (document.body.dataset.view === 'vGram') renderGram(); }, () => { $('gList').innerHTML = '<div class="load">' + esc(ui('gLoadFail')) + '</div>'; });
+    return;
+  }
+  const cur = gLv();
+  $('gLv').innerHTML = G.levels.map(L => {
+    const k = L.topics.filter(t => topicStat(t).done).length, on = L.code === cur, app = L.code === 'П';
+    return `<button type="button" class="chip${on ? ' on' : ''}" data-glv="${esc(L.code)}" aria-pressed="${on}" aria-label="${esc((app ? ui('gApp') : L.code) + ' · ' + topicsN(L.topics.length))}"><b>${app ? '<svg class="gic" aria-hidden="true" focusable="false"><use href="#ic-tab"/></svg>' : esc(L.code)}</b><small>${L.topics.length}</small>${pbar(k, L.topics.length)}</button>`;
+  }).join('');
+  const last = GP.last && GT.get(GP.last);
+  $('gResumeGo').hidden = !last;
+  if (last) $('gResumeGo').innerHTML = `<span class="gr-l">${esc(ui('gResumeL'))}</span><span class="gr-t"><b>${esc(last.label)}</b>${last.title}</span>`;
+  const q = $('gQ').value.trim();
+  if (q) { renderGSearch(q); return; }
+  const L = G.levels.find(x => x.code === cur), st = L.topics.map(topicStat), k = st.filter(x => x.done).length;
+  $('gList').innerHTML = `<h2 class="glvh">${esc(L.code)} · ${esc(L.title)}</h2>${L.sub ? `<p class="glvs">${L.sub}</p>` : ''}<p class="gdone">${esc(ui('gDoneN', {k, n: L.topics.length}))}</p><ul class="glist">${L.topics.map((t, i) => gItem(t, st[i])).join('')}</ul>`;
+}
+function renderGSearch(q) {
+  const f = fold(q).trim();
+  if (!f) { $('gList').innerHTML = ''; return; }
+  const hits = new Map();
+  for (const t of GFLAT) if (fold(stripTags(t.title) + ' ' + t.label).indexOf(f) >= 0) hits.set(t.id, {sc: 4, key: ''});
+  for (const [k, id] of G.index) {
+    const p = fold(k).indexOf(f); if (p < 0) continue;
+    const sc = p === 0 ? 3 : 2, h = hits.get(id);
+    if (!h || (h.sc < sc && !(h.sc === 4))) hits.set(id, {sc, key: k});
+    else if (h.sc === 4 && !h.key) h.key = k;
+  }
+  const ord = id => GFLAT.indexOf(GT.get(id));
+  const top = [...hits.entries()].sort((a, b) => b[1].sc - a[1].sc || ord(a[0]) - ord(b[0]));
+  const inText = [];
+  if (f.length >= 3) for (const t of GFLAT) {
+    if (hits.has(t.id)) continue;
+    if (t._p == null) t._p = stripTags(t.html);
+    const p = fold(t._p).indexOf(f); if (p < 0) continue;
+    const a = Math.max(0, p - 40), b = Math.min(t._p.length, p + f.length + 60);
+    inText.push([t, (a ? '…' : '') + esc(t._p.slice(a, b)) + (b < t._p.length ? '…' : '')]);
+    if (inText.length >= 25) break;
+  }
+  let h = '';
+  if (top.length) h += `<h3 class="gresh">${esc(ui('gTitles'))}</h3><ul class="glist">${top.map(([id, x]) => gItem(GT.get(id), null, x.key ? esc(x.key) : '')).join('')}</ul>`;
+  if (inText.length) h += `<h3 class="gresh">${esc(ui('gInText'))}</h3><ul class="glist">${inText.map(([t, sn]) => gItem(t, null, sn)).join('')}</ul>`;
+  $('gList').innerHTML = h || `<p class="load">${esc(ui('notFound'))}</p>`;
+}
+function toGram() {
+  show('vGram'); renderGram();
+  if (!window.__YI) { try { history.replaceState(null, '', '#g'); } catch (e) {} }
+}
+function openTopic(id, opt) {
+  const t = GT.get(id); if (!t) return;
+  opt = opt || {};
+  if (opt.fresh) GHIST = [];
+  if (opt.from && gCur && gCur !== id && document.body.dataset.view === 'vTopic') GHIST.push(gCur);
+  gCur = id; GP.last = id; GP.lv = t.lv; GP.seen[id] = 1; saveGP();
+  $('gTLabel').textContent = t.label;
+  $('gTTitle').innerHTML = t.title;
+  $('gBody').innerHTML = t.html;
+  for (const el of $('gBody').querySelectorAll('.gexr')) renderEx(el, t, Number(el.dataset.ex));
+  for (const b of $('gBody').querySelectorAll('.gsay')) b.setAttribute('aria-label', ui('say'));
+  requestAnimationFrame(() => { for (const w of $('gBody').querySelectorAll('.gtw')) if (w.scrollWidth > w.clientWidth + 4 && !(w.previousElementSibling && w.previousElementSibling.classList.contains('ghint'))) w.insertAdjacentHTML('beforebegin', `<div class="ghint">↔ ${esc(ui('gScroll'))}</div>`); });
+  const i = GFLAT.indexOf(t), pv = GFLAT[i - 1], nx = GFLAT[i + 1];
+  $('gPrev').hidden = !pv; $('gNext').hidden = !nx;
+  if (pv) { $('gPrev').dataset.t = pv.id; $('gPrev').innerHTML = `<small>← ${esc(pv.label)}</small><span>${pv.title}</span>`; }
+  if (nx) { $('gNext').dataset.t = nx.id; $('gNext').innerHTML = `<small>${esc(nx.label)} →</small><span>${nx.title}</span>`; }
+  $('gBack').textContent = '← ' + (GHIST.length ? GT.get(GHIST[GHIST.length - 1]).label : ui('gTopicsBack'));
+  show('vTopic');
+  if (!window.__YI) { try { history.replaceState(null, '', '#g/' + t.slug); } catch (e) {} }
+}
+function renderEx(el, t, i) {
+  const e = t.ex[i]; if (!e) return;
+  const r = GP.ex[exKey(t, i)];
+  el.dataset.t = t.id;
+  el.innerHTML = `<div class="gexh"><b>${esc(ui('gExN', {n: i + 1}))}</b> ${e.instr}</div><ol class="gitems">` +
+    e.items.map((it, j) => `<li${stripTags(it.q).length <= 24 ? ' class="il"' : ''}><div class="gq">${it.q}</div><input type="text" class="gin" data-j="${j}" lang="${it.l}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="${j === e.items.length - 1 ? 'done' : 'next'}" aria-label="${esc(ui('gAns') + ' ' + (j + 1))}"><div class="gfb" aria-live="polite"></div></li>`).join('') + '</ol>' +
+    `<div class="tkeys" role="group" aria-label="${esc(ui('typKeys'))}">${['ç', 'ş', 'ğ', 'ı', 'ö', 'ü'].map(c => `<button type="button" data-c="${c}" lang="tr">${c}</button>`).join('')}</div>` +
+    `<div class="gbtns"><button type="button" class="pri" data-gact="check">${esc(ui('gCheck'))}</button><button type="button" class="gh" data-gact="show">${esc(ui('gShow'))}</button><button type="button" class="gh gre" data-gact="reset" aria-label="${esc(ui('gReset'))}" title="${esc(ui('gReset'))}"><svg aria-hidden="true" focusable="false"><use href="#ic-redo"/></svg></button></div>` +
+    `<p class="gscore" aria-live="polite">${Array.isArray(r) && r[1] ? esc(ui('gBest', {k: r[0], n: r[1]})) : ''}</p>`;
+}
+function gNorm(s, enI) {
+  let x = String(s || '');
+  if (enI) x = x.replace(/I/g, 'i');
+  x = x.toLocaleLowerCase('tr').normalize('NFD').replace(/[́̇]/g, '').normalize('NFC');
+  return x.replace(/â/g, 'a').replace(/î/g, 'i').replace(/û/g, 'u').replace(/[’‘`´ʻʼ']/g, '').replace(/[.,!?;:…"«»()\[\]—–\-→✗/]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function gAct(el, act) {
+  const t = GT.get(el.dataset.t), i = Number(el.dataset.ex), e = t && t.ex[i]; if (!e) return;
+  const lis = el.querySelectorAll('.gitems li');
+  if (act === 'reset') {
+    lis.forEach(li => { const inp = li.querySelector('.gin'); inp.value = ''; inp.classList.remove('ok', 'bad'); const fb = li.querySelector('.gfb'); fb.className = 'gfb'; fb.innerHTML = ''; });
+    el.querySelector('.gscore').textContent = ''; const f = el.querySelector('.gin'); if (f) f.focus(); return;
+  }
+  let k = 0, n = 0, m = 0, filled = 0;
+  lis.forEach((li, j) => {
+    const it = e.items[j], inp = li.querySelector('.gin'), fb = li.querySelector('.gfb'), val = inp.value.trim();
+    const ans = `${esc(ui('gAns'))}: <span class="ga" lang="${it.l}">${it.a}</span>`;
+    inp.classList.remove('ok', 'bad');
+    if (act === 'show') { fb.className = 'gfb rev'; fb.innerHTML = ans; return; }
+    if (val) filled++;
+    if (!it.v) { fb.className = 'gfb self'; fb.innerHTML = esc(ui('gSelf')) + ' · ' + ans; return; }
+    n++;
+    if (!val) { fb.className = 'gfb'; fb.innerHTML = ''; return; }
+    m++;
+    const a1 = gNorm(val), a2 = gNorm(val, true), V = it.v.map(v => gNorm(v));
+    if (V.includes(a1) || V.includes(a2)) { k++; inp.classList.add('ok'); fb.className = 'gfb ok'; fb.textContent = '✓ ' + ui('typOk'); return; }
+    let bd = 1e9, bl = 0; for (const v of V) { const d = lev(a1, v); if (d < bd) { bd = d; bl = v.length; } }
+    const near = bd <= (bl >= 10 ? 2 : bl >= 4 ? 1 : 0);
+    inp.classList.add('bad'); fb.className = 'gfb bad';
+    fb.innerHTML = (near ? esc(ui('gNear')) : '✗') + ' · ' + ans;
+  });
+  const sc = el.querySelector('.gscore');
+  if (act === 'show') { sc.textContent = ''; return; }
+  if (n && filled) { const key = exKey(t, i), old = GP.ex[key]; if (!Array.isArray(old) || !old[1] || k / n >= old[0] / old[1]) { GP.ex[key] = [k, n]; saveGP(); } }
+  sc.textContent = !m ? (n ? ui('gEmptyAll') : '') : (k === n ? ui('gAll') : ui('gScore', {k, n: m}) + (m < n ? ' · ' + ui('gSkip', {n: n - m}) : ''));
+}
+function gRefresh() { if (!$('modeSeg')) return; syncMode(); if (document.body.dataset.view === 'vGram') renderGram(); }
+function gFromHash(h) {
+  const m = /^#g(?:\/([\w-]+))?$/.exec(h != null ? h : (location.hash || ''));
+  if (!m) return false;
+  loadGram().then(() => { const id = m[1] && G.slugs.get(m[1]); if (id) openTopic(id, {fresh: true}); else toGram(); }, () => toGram());
+  return true;
+}
+$('modeSeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  if (b.dataset.m === 'gram') { if (document.body.dataset.view !== 'vGram') toGram(); }
+  else if (document.body.dataset.view !== 'vSetup') toSetup();
+});
+$('gLv').addEventListener('click', e => { const b = e.target.closest('[data-glv]'); if (!b) return; GP.lv = b.dataset.glv; saveGP(); $('gQ').value = ''; renderGram(); });
+$('gList').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) openTopic(b.dataset.t, {fresh: true}); });
+$('gResumeGo').addEventListener('click', () => { if (GP.last) openTopic(GP.last, {fresh: true}); });
+$('gQ').addEventListener('input', () => { clearTimeout(gTimer); gTimer = setTimeout(renderGram, 150); });
+$('gBack').addEventListener('click', () => { if (GHIST.length) { const id = GHIST.pop(); openTopic(id, {}); } else toGram(); });
+for (const id of ['gPrev', 'gNext']) $(id).addEventListener('click', e => { const t = e.currentTarget.dataset.t; if (t) openTopic(t, {fresh: true}); });
+{
+  let armed = 0;
+  $('gResetSt').addEventListener('click', () => {
+    const b = $('gResetSt');
+    if (Date.now() - armed > 4000) { armed = Date.now(); b.textContent = ui('resetAsk'); return; }
+    armed = 0; GP = {ex: {}, seen: {}, lv: GP.lv}; saveGP(); b.textContent = ui('resetDone'); renderGram();
+    setTimeout(() => { b.textContent = ui('gResetSt'); }, 2500);
+  });
+}
+const gBody = $('gBody');
+gBody.addEventListener('click', e => {
+  const x = e.target.closest('.gx'); if (x) { openTopic(x.dataset.t, {from: true}); return; }
+  const sb = e.target.closest('.gsay'); if (sb) { speak(sb.dataset.say, 'tr', sb); return; }
+  const ab = e.target.closest('[data-gact]'); if (ab) { gAct(ab.closest('.gexr'), ab.dataset.gact); return; }
+  const kb = e.target.closest('.tkeys [data-c]');
+  if (kb) {
+    const ex = kb.closest('.gexr'); let inp = ex._last && ex.contains(ex._last) ? ex._last : null;
+    if (!inp) inp = [...ex.querySelectorAll('.gin')].find(x => !x.value) || ex.querySelector('.gin');
+    if (!inp) return;
+    let a = inp.value.length, z = a;
+    try { if (inp.selectionStart != null) { a = inp.selectionStart; z = inp.selectionEnd; } } catch (er) {}
+    inp.setRangeText(kb.dataset.c, a, z, 'end'); inp.focus(); ex._last = inp;
+  }
+});
+for (const ev of ['pointerdown', 'mousedown']) gBody.addEventListener(ev, e => { if (e.target.closest('.tkeys [data-c]')) e.preventDefault(); });
+gBody.addEventListener('focusin', e => { const inp = e.target.closest('.gin'); if (inp) inp.closest('.gexr')._last = inp; });
+gBody.addEventListener('keydown', e => {
+  const inp = e.target.closest('.gin'); if (!inp || e.key !== 'Enter') return;
+  e.preventDefault();
+  const ex = inp.closest('.gexr'), all = [...ex.querySelectorAll('.gin')], i = all.indexOf(inp);
+  if (i < all.length - 1) all[i + 1].focus(); else gAct(ex, 'check');
+});
+window.addEventListener('hashchange', () => { if (!window.__YI) gFromHash(); });
 /* ---------- запуск ---------- */
 applyI18n();
 try { if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({S})); } catch (e) {}
 function boot(data) {
   if (data && data.S && Array.isArray(data.S.q) && !S) S = data.S;
   applyI18n(); renderSetup(); show('vSetup'); loadV(); setTimeout(loadV, 800);
+  if (!(!window.__YI && gFromHash(GHASH0)) && GMODE0 === 'gram') toGram();
   (window.__YI ? Promise.resolve(window.__YI.index) : fetch('data/index.json').then(r => r.json())).then(ix => {
     INDEX = Array.isArray(ix) ? ix : [];
     if (!INDEX.find(x => x.l === CFG.lv) && INDEX[0]) CFG.lv = INDEX[0].l;
