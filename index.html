@@ -1374,9 +1374,9 @@ function gAct(el, act) {
 /* скачать PDF только после ответа на вопрос */
 let GDL = null, GPDF = null;
 const GPDF_NAME = 'Yeni-Istanbul-Grammatika-A1-C1.pdf';
-const GQZ = [3595578100, 1644001756, 3370847265, 733302189, 4052461388, 2437935174, 401368915, 1002227035];
+const GQZ = [3372429830];
 function h32(s) { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
-const gqNorm = s => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[^0-9a-zа-я]/g, '');
+const gqNorm = s => String(s).toLowerCase().replace(/[«»"“”„'’`]/g, ' ').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s*-\s*/g, '-').replace(/\s+/g, ' ').trim();
 if (window.__YI) {
   try {
     const p = window.claude && typeof window.claude.use === 'function' ? window.claude.use('downloads') : null;
