@@ -1239,7 +1239,7 @@ function gLv() { return G && G.levels.some(L => L.code === GP.lv) ? GP.lv : 'A1'
 function renderGram() {
   syncMode();
   $('gRuOnly').hidden = CFGUI() === 'ru';
-  $('gPdf').hidden = !!window.__YI;
+  { const pd = $('gPdf'); if (pd) pd.hidden = !!window.__YI; }
   if (!G) {
     $('gLv').innerHTML = ''; $('gResumeGo').hidden = true;
     $('gList').innerHTML = '<div class="load">' + esc(ui('gLoading')) + '</div>';
